@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Participant guide for the e-learning course Introduction to Ozone Depleting Substances." />
+<title>Introduction to Ozone Depleting Substances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+.pg-ods{ --ink:#102532; --muted:#5c6e75; --paper:#f6f8f5; --white:#fff; --line:#d9e5e1; --teal:#0f766e; --teal-dark:#075e59; --mint:#dff3ee; --yellow:#f2c94c; --navy:#082633; }
+.pg-ods *{ box-sizing:border-box; }
+.pg-ods{ scroll-behavior:smooth; }
+.pg-ods{ margin:0; background:var(--paper); color:var(--ink); font-family:Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.55; }
+.pg-ods a{ color:inherit; text-decoration:none; }
+.pg-ods .wrap{ max-width:1160px; margin:0 auto; padding:0 28px; }
+.pg-ods .topbar{ position:absolute; z-index:5; width:100%; color:#f8fffd; border-bottom:1px solid rgba(255,255,255,.16); }
+.pg-ods .nav{ height:78px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.pg-ods .brand{ display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:-.02em; }
+.pg-ods .brand-mark{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.55); display:grid; place-items:center; font-size:18px; }
+.pg-ods .navlinks{ display:flex; gap:24px; font-size:14px; color:rgba(248,255,253,.78); }
+.pg-ods .navlinks a:hover{ color:#fff; }
+.pg-ods .hero{ min-height:640px; color:#fff; position:relative; overflow:hidden; background:linear-gradient(90deg,rgba(5,22,33,.92) 0%,rgba(5,22,33,.7) 37%,rgba(5,22,33,.18) 75%), url('Protecting_the_ozone_layer_ed30be98.jpg') 60% center/cover; }
+.pg-ods .hero:after{ content:""; position:absolute; inset:auto 0 0; height:180px; background:linear-gradient(transparent,var(--paper)); }
+.pg-ods .hero{ padding:0 0 130px; }
+.pg-ods .hero-content{ position:relative; z-index:1; padding-top:134px; max-width:700px; margin-left:max(0px, calc((100vw - 1160px) / 2)); margin-right:auto; }
+.pg-ods .nav-right{ display:flex; align-items:center; gap:14px; }
+.pg-ods .nav-logo{ height:44px; width:auto; }
+.pg-ods .eyebrow{ color:#8ee0d2; text-transform:uppercase; letter-spacing:.15em; font-size:12px; font-weight:800; }
+.pg-ods h1{ font-size:clamp(40px,5.8vw,70px); letter-spacing:-.065em; line-height:1.02; margin:18px 0 14px; max-width:760px; }
+.pg-ods .hero-subtitle{ font-size:clamp(22px,2.4vw,32px); line-height:1.15; letter-spacing:-.035em; font-weight:600; color:#dff3ee; margin:0 0 22px; max-width:650px; }
+.pg-ods .hero p{ font-size:19px; max-width:650px; color:rgba(255,255,255,.82); margin:0 0 32px; }
+.pg-ods .actions{ display:flex; gap:12px; flex-wrap:wrap; }
+.pg-ods .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:0 20px; border-radius:999px; font-weight:750; font-size:15px; border:1px solid transparent; cursor:pointer; transition:.2s ease; }
+.pg-ods .btn-primary{ background:var(--yellow); color:#17231f; }
+.pg-ods .btn-primary:hover{ transform:translateY(-2px); background:#ffda64; }
+.pg-ods .btn-ghost{ color:#fff; border-color:rgba(255,255,255,.45); }
+.pg-ods .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,.1); }
+.pg-ods .hero-note{ margin-top:44px; display:flex; gap:28px; flex-wrap:wrap; color:rgba(255,255,255,.7); font-size:14px; }
+.pg-ods .hero-note span{ display:flex; align-items:center; gap:8px; }
+.pg-ods .dot{ width:7px; height:7px; border-radius:50%; background:#8ee0d2; }
+.pg-ods section{ padding:100px 0; }
+.pg-ods .intro{ padding-top:74px; }
+.pg-ods .kicker{ color:var(--teal); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:800; }
+.pg-ods h2{ font-size:clamp(34px,4vw,54px); line-height:1.04; letter-spacing:-.05em; margin:14px 0 18px; }
+.pg-ods .lede{ font-size:19px; color:var(--muted); max-width:700px; }
+.pg-ods .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:42px; }
+.pg-ods .stat{ background:var(--white); padding:24px; min-height:130px; }
+.pg-ods .stat strong{ display:block; font-size:31px; letter-spacing:-.05em; color:var(--teal-dark); }
+.pg-ods .stat span{ display:block; color:var(--muted); font-size:14px; margin-top:5px; }
+.pg-ods .dark{ background:var(--navy); color:#eaf7f4; }
+.pg-ods .dark .kicker{ color:#8ee0d2; }
+.pg-ods .dark .lede{ color:#b8c9c8; }
+.pg-ods .modules{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:42px; }
+.pg-ods .module{ background:#103744; border:1px solid rgba(255,255,255,.12); padding:26px; border-radius:18px; min-height:190px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease; }
+.pg-ods .module:hover{ transform:translateY(-7px); box-shadow:0 18px 34px rgba(0,0,0,.22); border-color:rgba(142,224,210,.65); background:#124452; }
+.pg-ods .module-no{ color:#8ee0d2; font-size:13px; font-weight:800; letter-spacing:.12em; }
+.pg-ods .module h3{ margin:15px 0 9px; font-size:22px; letter-spacing:-.03em; }
+.pg-ods .module p{ color:#b8c9c8; font-size:15px; margin:0; }
+.pg-ods .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+.pg-ods .learn-list{ list-style:none; padding:0; margin:30px 0 0; display:grid; gap:16px; }
+.pg-ods .learn-list li{ display:flex; gap:14px; font-size:17px; }
+.pg-ods .check{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; font-weight:900; font-size:14px; margin-top:2px; }
+.pg-ods .callout{ background:var(--mint); border-radius:22px; padding:30px; }
+.pg-ods .callout h3{ margin:0 0 10px; font-size:26px; letter-spacing:-.04em; }
+.pg-ods .callout p{ margin:0; color:#315e5c; }
+.pg-ods .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
+.pg-ods .pill{ padding:8px 12px; border:1px solid #b7d8d1; border-radius:999px; font-size:13px; color:#235a57; background:rgba(255,255,255,.5); }
+.pg-ods .timeline{ margin-top:45px; position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.pg-ods .timeline:before{ content:""; height:2px; background:#7fc8be; position:absolute; top:19px; left:10%; right:10%; }
+.pg-ods .milestone{ position:relative; z-index:1; transition:transform .25s ease, filter .25s ease; }
+.pg-ods .milestone:hover{ transform:translateY(-6px); filter:brightness(1.08); }
+.pg-ods .milestone-dot{ width:40px; height:40px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; color:#112229; font-weight:900; border:6px solid var(--navy); margin-bottom:17px; transition:transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.pg-ods .milestone:hover .milestone-dot{ transform:scale(1.12); background:#ffda64; box-shadow:0 0 0 7px rgba(242,201,76,.16), 0 8px 18px rgba(0,0,0,.18); }
+.pg-ods .milestone strong{ font-size:20px; }
+.pg-ods .milestone p{ color:#b8c9c8; font-size:14px; margin:7px 0 0; }
+.pg-ods .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
+.pg-ods .step{ padding:28px; border:1px solid var(--line); border-radius:18px; background:#fff; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.pg-ods .step:hover{ transform:translateY(-7px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.pg-ods .step em{ display:block; font-style:normal; color:var(--teal); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; }
+.pg-ods .step h3{ font-size:28px; margin:12px 0 8px; letter-spacing:-.04em; }
+.pg-ods .step p{ color:var(--muted); margin:0; }
+.pg-ods .faq{ margin-top:38px; border-top:1px solid var(--line); }
+.pg-ods details{ border-bottom:1px solid var(--line); padding:21px 0; }
+.pg-ods summary{ cursor:pointer; font-weight:750; font-size:17px; list-style:none; display:flex; justify-content:space-between; gap:20px; }
+.pg-ods summary:after{ content:'+'; color:var(--teal); font-size:24px; font-weight:400; line-height:1; }
+.pg-ods details[open] summary:after{ content:'−'; }
+.pg-ods details p{ color:var(--muted); max-width:760px; margin:13px 0 0; }
+.pg-ods .cta{ background:linear-gradient(135deg,#dff3ee,#fff4cb); border-radius:28px; padding:48px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.pg-ods .cta h2{ margin-bottom:8px; }
+.pg-ods .cta p{ color:#42625f; margin:0; max-width:560px; }
+.pg-ods footer{ padding:0; color:#d8ebe8; background:linear-gradient(135deg,#061d28,#0b3a45); font-size:14px; }
+.pg-ods .footer-main{ padding:58px 0 42px; display:grid; grid-template-columns:1fr auto; gap:42px; align-items:start; }
+.pg-ods .footer-brand{ display:flex; gap:14px; align-items:flex-start; }
+.pg-ods .footer-logo{ width:220px; height:auto; flex:none; display:block; object-fit:contain; border-radius:14px; }
+.pg-ods .footer-brand h3{ margin:0; color:#fff; font-size:20px; letter-spacing:-.03em; }
+.pg-ods .footer-brand p{ margin:5px 0 0; color:#a9c3c2; line-height:1.55; }
+.pg-ods .footer-links{ display:grid; gap:8px; color:#c1d7d4; text-align:right; }
+.pg-ods .footer-links a:hover{ color:#fff; }
+.pg-ods footer .footer-row{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,.14); padding:20px 0 24px; color:#94b4b2; font-size:12px; }
+.pg-ods .hook{ margin-top:42px; display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; background:var(--navy); color:#eaf7f4; border-radius:26px; padding:28px; }
+.pg-ods .hook .kicker{ color:#8ee0d2; }
+.pg-ods .hook h3{ font-size:clamp(26px,3vw,36px); letter-spacing:-.045em; line-height:1.08; margin:10px 0 12px; }
+.pg-ods .hook p{ color:#b8c9c8; margin:0 0 22px; }
+.pg-ods .vthumb{ position:relative; display:block; width:100%; padding:0; border:0; border-radius:16px; overflow:hidden; cursor:pointer; background:#000; aspect-ratio:16/9; }
+.pg-ods .vthumb img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease, opacity .3s; opacity:.92; }
+.pg-ods .vthumb:hover img{ transform:scale(1.04); opacity:1; }
+.pg-ods .play{ position:absolute; inset:0; margin:auto; width:76px; height:76px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; box-shadow:0 0 0 10px rgba(242,201,76,.25); transition:transform .25s ease, box-shadow .25s ease; }
+.pg-ods .vthumb:hover .play{ transform:scale(1.08); box-shadow:0 0 0 16px rgba(242,201,76,.22); }
+.pg-ods .play svg{ margin-left:4px; }
+.pg-ods .dur{ position:absolute; right:12px; bottom:12px; background:rgba(8,38,51,.85); color:#fff; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; }
+.pg-ods .fgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; }
+.pg-ods .fcard{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 14px 20px; display:flex; flex-direction:column; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.pg-ods .fcard:hover{ transform:translateY(-6px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.pg-ods .fthumb{ position:relative; display:block; width:100%; padding:0; border:0; border-radius:12px; overflow:hidden; cursor:pointer; aspect-ratio:16/10; background:var(--mint); }
+.pg-ods .fthumb img{ width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .5s ease; }
+.pg-ods .fcard:hover .fthumb img{ transform:scale(1.05); }
+.pg-ods .fno{ position:absolute; left:10px; top:10px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; padding:4px 10px; border-radius:999px; }
+.pg-ods .fcard h3{ font-size:19px; letter-spacing:-.03em; line-height:1.2; margin:16px 6px 6px; }
+.pg-ods .fcard p{ color:var(--muted); font-size:14px; margin:0 6px 18px; flex:1; }
+.pg-ods .fcard .btn{ margin:0 6px; min-height:44px; font-size:14px; letter-spacing:.06em; align-self:flex-start; }
+.pg-ods .btn-try{ background:var(--teal); color:#fff; gap:10px; }
+.pg-ods .btn-try:hover{ background:var(--teal-dark); transform:translateY(-2px); }
+.pg-ods .btn-try:after{ content:"→"; transition:transform .2s; }
+.pg-ods .btn-try:hover:after{ transform:translateX(4px); }
+.pg-ods .infographic{ margin-top:40px; display:block; width:100%; padding:0; border:1px solid var(--line); border-radius:20px; overflow:hidden; cursor:zoom-in; background:#fff; position:relative; }
+.pg-ods .infographic img{ width:100%; height:auto; display:block; }
+.pg-ods .infographic span{ position:absolute; right:14px; bottom:14px; background:rgba(8,38,51,.88); color:#fff; font-size:12px; font-weight:600; padding:7px 14px; border-radius:999px; }
+.pg-ods button:focus-visible{ outline:3px solid var(--yellow); outline-offset:3px; }
+.pg-ods .pop{ position:fixed; inset:0; z-index:100; background:rgba(4,16,22,.88); display:flex; align-items:center; justify-content:center; padding:24px; }
+.pg-ods .pop[hidden]{ display:none; }
+.pg-ods .pop-box{ width:min(1180px,100%); height:min(820px,100%); background:#fff; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 80px rgba(0,0,0,.5); animation:popin .28s ease; }
+.pg-ods .pop-box.is-video{ height:auto; max-height:100%; background:#000; }
+@keyframes popin{ from { opacity:0; transform:translateY(16px) scale(.98); } }
+.pg-ods .pop-bar{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px 10px 20px; background:var(--navy); color:#fff; flex:none; }
+.pg-ods .pop-bar strong{ font-size:15px; letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pg-ods .pop-bar .tools{ display:flex; align-items:center; gap:8px; flex:none; }
+.pg-ods .pop-bar a{ font-size:13px; color:#cfe8e4; padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.28); }
+.pg-ods .pop-bar a:hover{ background:rgba(255,255,255,.12); color:#fff; }
+.pg-ods .pop-close{ width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:24px; line-height:1; cursor:pointer; }
+.pg-ods .pop-close:hover{ background:rgba(255,255,255,.28); }
+.pg-ods .pop-body{ flex:1; min-height:0; position:relative; overflow:auto; }
+.pg-ods .pop-body iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; background:#f4f7fb; }
+.pg-ods .pop-body video{ display:block; width:100%; background:#000; }
+.pg-ods .pop-body img{ width:100%; height:auto; display:block; }
+.pg-ods .pop-loading{ position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:14px; }
+@media (max-width:960px){.pg-ods .hook{grid-template-columns:1fr; padding:20px}
+.pg-ods .fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pg-ods .fgrid{grid-template-columns:1fr}
+.pg-ods .pop{padding:0}
+.pg-ods .pop-box{border-radius:0; height:100%; width:100%}
+.pg-ods .pop-box.is-video{height:auto; margin:auto 0}
+.pg-ods .pop-bar a{display:none}
+.pg-ods .play{width:60px;height:60px}
+.pg-ods .actions .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.pg-ods .pop-box{animation:none}
+.pg-ods .vthumb img,.pg-ods .fthumb img,.pg-ods .fcard,.pg-ods .play{transition:none}}
+.pg-ods .btn-explore{ background:#fff; color:var(--navy); gap:10px; }
+.pg-ods .btn-explore:hover{ background:var(--mint); transform:translateY(-2px); }
+.pg-ods .btn-explore svg{ transition:transform .2s ease; }
+.pg-ods .btn-explore:hover svg{ transform:translateY(3px); }
+.pg-ods .player{ position:relative; border-radius:16px; overflow:hidden; background:#000; aspect-ratio:16/9; box-shadow:0 18px 40px -16px rgba(0,0,0,.6); }
+.pg-ods .player video{ display:block; width:100%; height:100%; object-fit:cover; background:#000; }
+.pg-ods .player video::cue{ background:rgba(5,22,33,.82); color:#fff; font:500 16px Poppins, sans-serif; }
+.pg-ods .cc-btn{ position:absolute; top:12px; right:12px; z-index:2; display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 12px; border-radius:8px; border:1.5px solid rgba(255,255,255,.7); background:rgba(8,38,51,.82); color:#fff; font-size:12px; cursor:pointer; transition:background .2s, color .2s, border-color .2s; }
+.pg-ods .cc-btn b{ font-weight:800; letter-spacing:.04em; }
+.pg-ods .cc-btn[aria-pressed="true"]{ background:var(--yellow); color:#17231f; border-color:var(--yellow); }
+.pg-ods .cc-btn:hover{ border-color:#fff; }
+.pg-ods .journey-sec{ padding:56px 0 40px; background:#fff; border-bottom:1px solid var(--line); }
+.pg-ods .jhead{ display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:end; }
+.pg-ods .jhead h2{ font-size:clamp(26px,3vw,38px); margin:8px 0 0; }
+.pg-ods .jhead .lede{ font-size:15px; margin:0; }
+.pg-ods .journey{ list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); position:relative; --jp:0; }
+.pg-ods .journey:before{ content:""; position:absolute; top:17px; left:calc(100% / 12); right:calc(100% / 12); height:3px; background:var(--line); border-radius:3px; }
+.pg-ods .journey:after{ content:""; position:absolute; top:17px; left:calc(100% / 12); width:calc((100% - 100% / 6) * var(--jp)); height:3px; background:var(--teal); border-radius:3px; transition:width .35s ease; }
+.pg-ods .jstep{ position:relative; z-index:1; text-align:center; padding:0 10px; }
+.pg-ods .jdot{ width:37px; height:37px; margin:0 auto 12px; border-radius:50%; background:#fff; border:3px solid var(--line); color:var(--muted); display:grid; place-items:center; font-weight:800; font-size:14px; transition:background .35s ease, border-color .35s ease, color .35s ease, transform .35s ease, box-shadow .35s ease; }
+.pg-ods .jstep.on .jdot{ background:var(--yellow); border-color:var(--yellow); color:#112229; transform:scale(1.1); box-shadow:0 0 0 6px rgba(242,201,76,.2); }
+.pg-ods .jstep:last-child.on .jdot{ background:var(--teal); border-color:var(--teal); color:#fff; box-shadow:0 0 0 6px rgba(15,118,110,.18); }
+.pg-ods .jtext{ opacity:.55; transform:translateY(6px); transition:opacity .45s ease, transform .45s ease; }
+.pg-ods .jstep.on .jtext{ opacity:1; transform:none; }
+.pg-ods .jstep:hover .jtext{ transform:translateY(-3px); }
+.pg-ods .jtext .module-no{ color:var(--teal); font-size:10.5px; font-weight:800; letter-spacing:.1em; }
+.pg-ods .jtext h3{ margin:4px 0 4px; font-size:15px; line-height:1.25; letter-spacing:-.02em; }
+.pg-ods .jtext p{ margin:0; font-size:12.5px; line-height:1.45; color:var(--muted); }
+.pg-ods .outcomes{ padding:48px 0 52px; background:var(--mint); border-bottom:1px solid #c6e3dc; }
+.pg-ods .outcomes h2{ font-size:clamp(26px,3vw,38px); margin:8px 0 6px; }
+.pg-ods .outcomes .lede{ color:#3d5d5b; font-size:15px; max-width:640px; }
+.pg-ods .olist{ list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.pg-ods .olist li:last-child{ grid-column:1 / -1; }
+.pg-ods .orow{ position:relative; display:grid; grid-template-columns:44px 1fr 30px; align-items:center; gap:12px; background:#fff; border:1px solid #c6e3dc; border-radius:14px; padding:13px 16px 13px 20px; overflow:hidden; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .3s ease, border-color .3s ease; }
+.pg-ods .orow:before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--teal); transform:scaleY(.4); transition:transform .3s ease, background .3s ease; }
+.pg-ods .onum{ font-size:22px; font-weight:800; letter-spacing:-.04em; color:var(--teal); line-height:1; transition:color .3s ease, transform .3s ease; }
+.pg-ods .otext{ font-size:15.5px; line-height:1.4; color:var(--ink); transition:color .3s ease, transform .3s ease; }
+.pg-ods .otext strong{ color:var(--teal-dark); font-weight:700; transition:color .3s ease; }
+.pg-ods .oarrow{ width:28px; height:28px; border-radius:50%; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; font-size:14px; font-weight:800; opacity:.5; transform:translateX(-5px); transition:transform .3s ease, opacity .3s ease, background .3s ease, color .3s ease; }
+.pg-ods .orow:hover{ transform:translateY(-3px) translateX(4px); background:var(--teal-dark); border-color:var(--teal-dark); box-shadow:0 14px 26px -12px rgba(7,94,89,.55); }
+.pg-ods .orow:hover:before{ transform:scaleY(1); background:var(--yellow); }
+.pg-ods .orow:hover .onum{ color:var(--yellow); transform:scale(1.12); }
+.pg-ods .orow:hover .otext{ color:#fff; transform:translateX(3px); }
+.pg-ods .orow:hover .otext strong{ color:#8ee0d2; }
+.pg-ods .orow:hover .oarrow{ opacity:1; transform:none; background:var(--yellow); color:#17231f; }
+.pg-ods .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease; }
+.pg-ods .reveal.in{ opacity:1; transform:none; }
+.pg-ods .orow.reveal.in:hover{ transform:translateY(-3px) translateX(4px); }
+.pg-ods .words{ background:#0a4d44; color:#e6f5f1; padding:72px 0; }
+.pg-ods .words .kicker{ color:#8ee0d2; }
+.pg-ods .words h2{ color:#fff; }
+.pg-ods .words .lede{ color:#b9d9d2; }
+.pg-ods .words .faq{ border-top-color:rgba(255,255,255,.2); margin-top:0; }
+.pg-ods .words details{ border-bottom-color:rgba(255,255,255,.2); }
+.pg-ods .words summary{ color:#fff; }
+.pg-ods .words summary:after{ color:#8ee0d2; }
+.pg-ods .words details p{ color:#bcd9d3; }
+.pg-ods .words details:hover summary{ color:var(--yellow); }
+@media (max-width:960px){.pg-ods .jhead{ grid-template-columns:1fr; gap:10px }
+.pg-ods .journey{ grid-template-columns:1fr; gap:14px; margin-top:22px }
+.pg-ods .journey:before{ top:18px; bottom:18px; left:18px; right:auto; width:3px; height:auto }
+.pg-ods .journey:after{ top:18px; left:18px; width:3px; height:calc((100% - 36px) * var(--jp)); transition:height .35s ease }
+.pg-ods .jstep{ display:grid; grid-template-columns:37px 1fr; column-gap:16px; text-align:left; padding:0 }
+.pg-ods .jdot{ margin:0 }
+.pg-ods .olist{ grid-template-columns:1fr }}
+@media (max-width:760px){.pg-ods .journey-sec{ padding:44px 0 32px }
+.pg-ods .outcomes{ padding:40px 0 44px }
+.pg-ods .orow{ grid-template-columns:36px 1fr; padding:12px 14px 12px 18px }
+.pg-ods .oarrow{ display:none }
+.pg-ods .words{ padding:56px 0 }}
+@media (prefers-reduced-motion:reduce){.pg-ods .jtext,.pg-ods .jdot,.pg-ods .orow,.pg-ods .reveal,.pg-ods .onum,.pg-ods .otext,.pg-ods .oarrow,.pg-ods .journey:after{ transition:none !important; }
+.pg-ods .reveal,.pg-ods .jtext{ opacity:1 !important; transform:none !important; }}
+.pg-ods .vwrap{ position:relative; background:#000; }
+.pg-ods .vwrap video{ display:block; width:100%; max-height:calc(100vh - 140px); background:#000; }
+.pg-ods .vcap{ position:absolute; left:50%; transform:translateX(-50%); bottom:64px; max-width:88%; text-align:center; background:rgba(5,22,33,.86); color:#fff; font:500 clamp(14px,1.9vw,20px)/1.4 Poppins, sans-serif; padding:6px 14px; border-radius:8px; pointer-events:none; display:none; }
+.pg-ods .vbtn{ position:absolute; top:12px; z-index:2; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 13px; border-radius:8px; border:1.5px solid rgba(255,255,255,.7); background:rgba(8,38,51,.82); color:#fff; font-size:12px; cursor:pointer; transition:background .2s, color .2s; }
+.pg-ods .vcc{ right:12px; }
+.pg-ods .vfs{ right:92px; }
+.pg-ods .vbtn:hover{ border-color:#fff; }
+.pg-ods .vcc[aria-pressed="true"]{ background:var(--yellow); color:#17231f; border-color:var(--yellow); }
+.pg-ods .vbtn b{ font-weight:800; letter-spacing:.04em; }
+.pg-ods .vwrap:fullscreen video{ max-height:100vh; height:100%; }
+.pg-ods .vwrap:fullscreen .vcap{ bottom:90px; font-size:clamp(18px,2.2vw,28px); }
+@media (max-width:760px){.pg-ods .wrap{padding:0 20px}
+.pg-ods .navlinks{display:none}
+.pg-ods .nav-logo{height:34px}
+.pg-ods .hero{min-height:0;padding-bottom:110px}
+.pg-ods .hero-content{padding-top:118px}
+.pg-ods .stats,.pg-ods .modules,.pg-ods .grid-2,.pg-ods .timeline,.pg-ods .steps,.pg-ods .footer-main{grid-template-columns:1fr}
+.pg-ods .footer-links{text-align:left}
+.pg-ods .stats{gap:1px}
+.pg-ods .timeline:before{display:none}
+.pg-ods .milestone{display:grid; grid-template-columns:40px 1fr; column-gap:14px}
+.pg-ods .milestone-dot{grid-row:span 2}
+.pg-ods .cta{padding:30px; display:block}
+.pg-ods .cta .btn{margin-top:25px}
+.pg-ods section{padding:72px 0}}
+
+:root { --ink:#102532; --muted:#5c6e75; --paper:#f6f8f5; --white:#fff; --line:#d9e5e1; --teal:#0f766e; --teal-dark:#075e59; --mint:#dff3ee; --yellow:#f2c94c; --navy:#082633; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Poppins, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; overflow-x:clip; -webkit-text-size-adjust:100%; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; }
+button { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+.skip { position:absolute; left:-999px; top:8px; background:var(--yellow); color:#17231f; padding:10px 16px; border-radius:8px; z-index:200; font-weight:700; }
+.skip:focus { left:12px; }
+.wrap { max-width:1160px; margin:0 auto; padding:0 28px; }
+/* shared top bar */
+.topbar { position:fixed; z-index:60; top:0; left:0; right:0; color:#f8fffd; border-bottom:1px solid rgba(255,255,255,.18); transition:background .3s ease, box-shadow .3s ease; }
+.topbar.solid { background:rgba(6,36,43,.96); box-shadow:0 6px 24px rgba(0,0,0,.18); }
+.topbar .nav { height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.topbar .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+.topbar .brand-mark { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.55); display:grid; place-items:center; font-size:15px; }
+.navlinks { display:flex; gap:24px; font-size:14px; color:rgba(248,255,253,.85); }
+.navlinks a { padding:6px 0; border-bottom:2px solid transparent; }
+.navlinks a:hover, .navlinks a.on { color:#fff; border-color:var(--yellow); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.nav-logo { height:44px; width:auto; }
+.menu-btn { display:none; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.45); background:transparent; cursor:pointer; }
+.menu-btn span { display:block; width:18px; height:2px; background:#fff; margin:4px auto; transition:.25s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+/* shared buttons */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 22px; border-radius:999px; font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+.btn-primary { background:var(--yellow); color:#17231f; }
+.btn-primary:hover { transform:translateY(-2px); background:#ffda64; }
+.btn-explore { background:#fff; color:var(--navy); }
+.btn-explore:hover { background:var(--mint); transform:translateY(-2px); }
+.btn-explore svg { transition:transform .2s ease; }
+.btn-explore:hover svg { transform:translateY(3px); }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
+/* one banner design for the programme and for each of the three pages */
+.cb { position:relative; overflow:hidden; color:#fff; padding:0; background:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px) 0 0/16px 16px, linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); }
+.cb-in { position:relative; z-index:2; max-width:640px; margin-left:max(0px, calc((100vw - 1160px) / 2)); margin-right:auto; padding:96px 28px 84px; }
+.cb-hub .cb-in { padding-top:150px; padding-bottom:96px; }
+.cb .tagpill { display:inline-block; background:var(--yellow); color:#1c2b3a; font-weight:700; font-size:14px; padding:9px 22px; border-radius:999px; }
+.cb h1 { font-size:clamp(34px,4.8vw,60px); letter-spacing:-.06em; line-height:1.02; margin:22px 0 14px; max-width:none; color:#fff; }
+.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.2; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
+.cb .cb-lead { font-size:17.5px; color:rgba(255,255,255,.88); margin:0 0 28px; max-width:560px; }
+.cb .cb-note { margin-top:36px; display:flex; gap:12px 28px; flex-wrap:wrap; color:rgba(255,255,255,.8); font-size:14px; }
+.cb .cb-note span { display:flex; align-items:center; gap:8px; }
+.cb .btn-explore { background:#fff; color:var(--navy); }
+.cb .btn-explore:hover { background:var(--mint); }
+.cb .btn-primary { background:var(--yellow); color:#17231f; }
+.cb .btn-primary:hover { background:#ffda64; }
+.cb .dot { width:7px; height:7px; border-radius:50%; background:var(--yellow); display:inline-block; }
+.cb-art { position:absolute; z-index:1; top:0; right:0; bottom:0; width:42%; }
+.cb-hub .cb-art { top:79px; }
+.cb-art .band, .cb-art > img { position:absolute; top:0; bottom:0; clip-path:polygon(26% 0,100% 0,100% 100%,26% 100%,0 50%); }
+.cb-art .band { left:-44px; right:0; background:var(--yellow); }
+.cb-art > img { left:0; right:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left center; }
+.cb-art.flip > img { object-position:58% center; }
+.cb-art .bookwrap { position:absolute; left:60%; top:50%; transform:translate(-50%,-50%); width:min(46%,250px); margin:0; }
+/* programme chooser */
+.choose { padding:80px 0 20px; }
+.choose h2 { font-size:clamp(30px,3.6vw,46px); line-height:1.05; letter-spacing:-.05em; margin:14px 0 8px; }
+.choose .kicker { color:var(--teal); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:800; }
+.choose .lede { font-size:17px; color:var(--muted); max-width:640px; margin:0; }
+.cgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
+.ccard { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px 14px 22px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.ccard .cimg { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--mint); }
+.ccard .cimg img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.ccard:hover .cimg img { transform:scale(1.05); }
+.ccard .chip { position:absolute; left:10px; top:10px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 11px; border-radius:999px; }
+.ccard h3 { font-size:21px; letter-spacing:-.035em; line-height:1.2; margin:18px 8px 8px; }
+.ccard p { color:var(--muted); font-size:14.5px; margin:0 8px 14px; flex:1; }
+.ccard .facts { margin:0 8px 16px; font-size:13px; font-weight:600; color:var(--teal-dark); }
+.ccard .btn { margin:0 8px; min-height:44px; font-size:14px; align-self:flex-start; background:var(--teal); color:#fff; }
+.ccard .btn:hover { background:var(--teal-dark); transform:translateY(-2px); }
+/* shared footer */
+.sfooter { color:#d8ebe8; background:linear-gradient(135deg,#061d28,#0b3a45); font-size:14px; }
+.sfooter .footer-main { padding:58px 0 42px; display:grid; grid-template-columns:1fr auto; gap:42px; align-items:start; }
+.sfooter .footer-brand { display:flex; gap:18px; align-items:flex-start; }
+.sfooter .footer-logo { width:220px; height:auto; flex:none; border-radius:14px; }
+.sfooter h3 { margin:0; color:#fff; font-size:20px; letter-spacing:-.03em; }
+.sfooter p { margin:5px 0 0; color:#a9c3c2; }
+.sfooter .footer-links { display:grid; gap:8px; color:#c1d7d4; text-align:right; }
+.sfooter .footer-links a:hover { color:#fff; }
+.sfooter .footer-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,.14); padding:20px 0 24px; color:#94b4b2; font-size:12px; }
+.pg { background:var(--paper); }
+@media (max-width:960px) {
+  .cb-art { position:relative; top:auto !important; width:100%; height:230px; margin-top:0; }
+  .cb-art .band, .cb-art > img { clip-path:polygon(0 14%,100% 0,100% 100%,0 100%); }
+  .cb-art .band { left:0; top:-10px; }
+  .cb-in { max-width:none; margin:0 auto; }
+  .cb-bk .cb-art { height:440px; }
+  .cb-art .bookwrap { left:50%; width:min(60%,250px); }
+  .cgrid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:760px) {
+  .wrap { padding:0 20px; }
+  .cb-in { padding:84px 20px 40px; } .cb-hub .cb-in { padding-top:118px; }
+  .menu-btn { display:block; } .nav-logo { height:34px; }
+  .navlinks { position:fixed; top:72px; left:0; right:0; background:#06242b; flex-direction:column; gap:0; padding:8px 20px 20px; font-size:17px; transform:translateY(-130%); transition:transform .3s ease; border-bottom:1px solid rgba(255,255,255,.16); }
+  .navlinks.open { transform:none; }
+  .navlinks a { padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+  .topbar { background:rgba(6,36,43,.96); }
+  .actions .btn { flex:1 1 100%; }
+  .cgrid { grid-template-columns:1fr; }
+  .sfooter .footer-main { grid-template-columns:1fr; } .sfooter .footer-brand { flex-direction:column; } .sfooter .footer-links { text-align:left; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+/* guidebook sections follow the same palette: dark bands become the programme green */
+.pg-bk { --navy-2:#0d5f54; }
+.pg-bk .dark { background:#0a4d44; }
+
+.pg .cb .cb-in { padding-top:150px; padding-bottom:96px; }
+.pg .cb .cb-art { top:79px; }
+@media (max-width:960px) { .pg .cb .cb-art { top:auto; } }
+@media (max-width:760px) { .pg .cb .cb-in { padding-top:118px; padding-bottom:40px; } }
+.choose { padding:72px 0 96px; }
+.ccard .cimg { aspect-ratio:16/9; }
+.cb-eyebrow { color:#fff; font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar"><div class="wrap nav">
+  <a class="brand" href="../index.html"><span class="brand-mark">O₃</span><span>Green Customs · Learning</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main"><a href="../green-customs/index.html">Green Customs Course</a><a href="../ods/index.html" class="on">Intro to ODS Course</a><a href="../guidebook/index.html">Guidebook</a></nav>
+  <div class="nav-right"><img class="nav-logo" src="../shared/logo_pill.png" alt="Logos of the Directorate General of Customs and Excise, Kemenkeu Corporate University and the Ministry of Environment" /><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</div></header>
+<main id="main">
+<div class="pg pg-ods" id="p-ods">
+<section class="cb" id="ods-top"><div class="cb-in">
+  <span class="tagpill">E-Learning · Ozone-Depleting Substances</span>
+  <h1>Introduction to Ozone Depleting Substances (ODS)</h1>
+  <div class="cb-sub">Protect the shield that protects us.</div>
+  <p class="cb-lead">Understand the ozone layer, the substances that threaten it, and the practical choices that protect both the atmosphere and our climate.</p>
+  <div class="actions"><a class="btn btn-primary" href="https://klc2.kemenkeu.go.id/course/introduction-to-ozone-depleting-substance-c6ffd59c/overview" target="_blank" rel="noopener noreferrer">Start Learning Experience</a><a class="btn btn-explore" href="#ods-try">Try the interactions<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="cb-note"><span><i class="dot"></i>Self-paced learning</span><span><i class="dot"></i>Videos + activities</span><span><i class="dot"></i>Final assessment</span></div>
+</div><div class="cb-art flip"><div class="band" aria-hidden="true"></div><img src="../shared/ods-hero.jpg" alt="" aria-hidden="true" /></div></section>
+
+    
+    <section class="intro" id="ods-course"><div class="wrap"><div class="kicker">A participant guide</div><div class="grid-2"><div><h2>Make the invisible understandable.</h2><p class="lede">Ozone is a gas, a cycle, and a global responsibility. This course turns the science and policy into a clear learning journey for anyone who works with, buys, uses, or oversees cooling and related equipment.</p></div><div class="callout"><h3>Before you start</h3><p>Set aside focused time, keep the interactive activities open, and be ready to connect the concepts to products and equipment you encounter in everyday life.</p><div class="pill-row"><span class="pill">No prerequisites listed</span><span class="pill">English language</span><span class="pill">Interactive checks</span></div></div></div><div class="stats"><div class="stat"><strong>58</strong><span>pages of guided learning</span></div><div class="stat"><strong>5</strong><span>core learning sections</span></div><div class="stat"><strong>10</strong><span>final assessment questions</span></div><div class="stat"><strong>3</strong><span>actions: know, choose, manage</span></div></div></div></section>
+
+    <section class="journey-sec" id="ods-modules"><div class="wrap"><div class="jhead"><div><div class="kicker">Your learning journey</div><h2>From molecules to meaningful decisions.</h2></div><p class="lede">Move from the natural ozone cycle to the global agreements and everyday choices that shape what happens next.</p></div><ol class="journey" id="ods-journey">
+<li class="jstep"><span class="jdot" aria-hidden="true">1</span><div class="jtext"><div class="module-no">01 · THE SHIELD</div><h3>Understanding the ozone layer</h3><p>Explore ozone’s formation cycle, its place in the stratosphere, and how it absorbs harmful UV radiation.</p></div></li>
+<li class="jstep"><span class="jdot" aria-hidden="true">2</span><div class="jtext"><div class="module-no">02 · THE THREAT</div><h3>Ozone layer depletion</h3><p>See how ODS can reach the stratosphere, release chlorine, and disrupt the balance that protects life.</p></div></li>
+<li class="jstep"><span class="jdot" aria-hidden="true">3</span><div class="jtext"><div class="module-no">03 · THE SUBSTANCES</div><h3>ODS, HFCs, ODP &amp; GWP</h3><p>Recognize CFCs, HCFCs, halons and other substances—and distinguish ozone impact from global-warming impact.</p></div></li>
+<li class="jstep"><span class="jdot" aria-hidden="true">4</span><div class="jtext"><div class="module-no">04 · THE RESPONSE</div><h3>Montreal to Kigali</h3><p>Trace international cooperation, the Montreal Protocol, the Kigali Amendment, and Indonesia’s HPMP journey.</p></div></li>
+<li class="jstep"><span class="jdot" aria-hidden="true">5</span><div class="jtext"><div class="module-no">05 · THE ACTION</div><h3>What can we do?</h3><p>Apply the Know → Choose → Manage approach to equipment, refrigerants, maintenance, and responsible disposal.</p></div></li>
+<li class="jstep"><span class="jdot" aria-hidden="true">✓</span><div class="jtext"><div class="module-no">ASSESSMENT</div><h3>Check your understanding</h3><p>Finish with a 10-question assessment covering the science, substances, policy, and practical decision-making.</p></div></li>
+</ol></div></section>
+    <section class="outcomes" id="ods-outcomes"><div class="wrap"><div class="kicker">Learning outcomes</div><h2>Leave with a sharper eye.</h2><p class="lede">By the end of the course, you should be able to connect what is on a product label to the wider environmental story.</p><ol class="olist">
+<li class="orow reveal"><span class="onum">01</span><span class="otext"><strong>Explain</strong> what the ozone layer is and why it matters to human health and ecosystems.</span><span class="oarrow" aria-hidden="true">→</span></li>
+<li class="orow reveal"><span class="onum">02</span><span class="otext"><strong>Describe</strong> how ozone depletion occurs and why chlorine can drive repeated reactions.</span><span class="oarrow" aria-hidden="true">→</span></li>
+<li class="orow reveal"><span class="onum">03</span><span class="otext"><strong>Compare</strong> ODP and GWP when thinking about refrigerants and alternatives.</span><span class="oarrow" aria-hidden="true">→</span></li>
+<li class="orow reveal"><span class="onum">04</span><span class="otext"><strong>Recognize</strong> the role of the Montreal Protocol, Kigali Amendment, and HPMP.</span><span class="oarrow" aria-hidden="true">→</span></li>
+<li class="orow reveal"><span class="onum">05</span><span class="otext"><strong>Choose and manage</strong> equipment more responsibly, with qualified technical support.</span><span class="oarrow" aria-hidden="true">→</span></li>
+</ol></div></section>
+    <section id="ods-try"><div class="wrap">
+      <div class="kicker">Try the experience</div><h2>See it. Touch it.<br/>Then take the course.</h2><p class="lede">A preview of the interactions you will meet in the course. Each one opens in a pop-up, and you can play with it right here.</p>
+      <div class="hook">
+        <button class="vthumb" type="button" data-open="video" data-src="media/opener.mp4" data-title="Learning Video: The invisible shield" aria-label="Watch the learning video, 53 seconds"><img src="media/opener-poster.jpg" alt="Still from the learning video" loading="lazy" /><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#17231f"/></svg></span><span class="dur">0:53</span></button>
+        <div><div class="kicker">Learning video</div><h3>Have you ever imagined an invisible shield protects us every day?</h3><p>The course opens with a short animated hook on the ozone layer: where it sits, what it blocks and why it matters for life on Earth. It opens in a pop-up player with captions you can switch on or off.</p><button class="btn btn-primary" type="button" data-open="video" data-src="media/opener.mp4" data-title="Learning Video: The invisible shield">Watch</button></div>
+      </div>
+      <div class="fgrid">
+        <article class="fcard"><button class="fthumb" type="button" data-open="iframe" data-src="demos/flip-cards/index.html" data-title="Ozone depletion in five steps" aria-label="Try: Ozone depletion in five steps"><img src="media/thumbs/flip-cards.jpg" alt="Preview of Ozone depletion in five steps" loading="lazy" /><span class="fno">01 · Flip cards</span></button><h3>Ozone depletion in five steps</h3><p>Flip five illustrated cards, from the release of ODS to the UV that reaches the surface.</p><button class="btn btn-try" type="button" data-open="iframe" data-src="demos/flip-cards/index.html" data-title="Ozone depletion in five steps">TRY ME</button></article>
+        <article class="fcard"><button class="fthumb" type="button" data-open="iframe" data-src="demos/hotspot/index.html" data-title="Where ODS hide at home" aria-label="Try: Where ODS hide at home"><img src="media/thumbs/hotspot.jpg" alt="Preview of Where ODS hide at home" loading="lazy" /><span class="fno">02 · Hotspot explorer</span></button><h3>Where ODS hide at home</h3><p>Tap the hotspots in a cutaway house: air conditioner, refrigerator, aerosol, foam, fire suppression.</p><button class="btn btn-try" type="button" data-open="iframe" data-src="demos/hotspot/index.html" data-title="Where ODS hide at home">TRY ME</button></article>
+        <article class="fcard"><button class="fthumb" type="button" data-open="iframe" data-src="demos/odp-explorer/index.html" data-title="BPO Explorer" aria-label="Try: BPO Explorer"><img src="media/thumbs/odp-explorer.jpg" alt="Preview of BPO Explorer" loading="lazy" /><span class="fno">03 · Substance explorer</span></button><h3>BPO Explorer</h3><p>Browse seven substance groups, from CFCs to HFCs, and explore at least eight substances to unlock the next stage.</p><button class="btn btn-try" type="button" data-open="iframe" data-src="demos/odp-explorer/index.html" data-title="BPO Explorer">TRY ME</button></article>
+        <article class="fcard"><button class="fthumb" type="button" data-open="iframe" data-src="demos/odp-gwp-matrix/index.html" data-title="ODP vs GWP matrix" aria-label="Try: ODP vs GWP matrix"><img src="media/thumbs/odp-gwp-matrix.jpg" alt="Preview of ODP vs GWP matrix" loading="lazy" /><span class="fno">04 · Risk matrix</span></button><h3>ODP vs GWP matrix</h3><p>Sort refrigerants into four risk quadrants by ozone-depletion and global-warming potential.</p><button class="btn btn-try" type="button" data-open="iframe" data-src="demos/odp-gwp-matrix/index.html" data-title="ODP vs GWP matrix">TRY ME</button></article>
+        <article class="fcard"><button class="fthumb" type="button" data-open="iframe" data-src="demos/timeline/index.html" data-title="Indonesia’s HPMP journey" aria-label="Try: Indonesia’s HPMP journey"><img src="media/thumbs/timeline.jpg" alt="Preview of Indonesia’s HPMP journey" loading="lazy" /><span class="fno">05 · Interactive timeline</span></button><h3>Indonesia’s HPMP journey</h3><p>Step through the milestones of Indonesia’s plan to phase out HCFCs.</p><button class="btn btn-try" type="button" data-open="iframe" data-src="demos/timeline/index.html" data-title="Indonesia’s HPMP journey">TRY ME</button></article>
+      </div>
+    </div></section>
+    <section class="words" id="ods-words"><div class="wrap"><div class="grid-2"><div><div class="kicker">Words worth knowing</div><h2>Keep these close.</h2><p class="lede">The course returns to these terms as the story moves from science to practice.</p></div><div style="padding-top:8px"><div class="faq"><details open><summary>ODS · Ozone-Depleting Substances</summary><p>Chemicals that can reach the stratosphere and trigger reactions that break down ozone. Examples in the course include CFCs, HCFCs, halons, methyl bromide, carbon tetrachloride, and methyl chloroform.</p></details><details><summary>ODP · Ozone-Depletion Potential</summary><p>A measure of a substance’s potential to deplete the ozone layer.</p></details><details><summary>GWP · Global-Warming Potential</summary><p>A way to consider how strongly a substance can contribute to warming. HFCs have zero ODP but many have high GWP.</p></details><details><summary>HPMP · HCFC Phase-out Management Plan</summary><p>A planned approach that combines technology, licensing, quotas, training, monitoring, and technical assistance to reduce HCFC use.</p></details></div></div></div></div></section>
+    <section id="ods-actions"><div class="wrap"><div class="kicker">Your practical takeaway</div><h2>Know. Choose. Manage.</h2><p class="lede">Three simple verbs turn awareness into responsible action.</p><div class="steps"><article class="step"><em>01 · Know</em><h3>Identify</h3><p>Check the label, product specifications, or manufacturer information to understand the equipment and refrigerant involved.</p></article><article class="step"><em>02 · Choose</em><h3>Compare</h3><p>Consider lower-impact alternatives alongside energy efficiency, safety, performance, suitability, and applicable regulations.</p></article><article class="step"><em>03 · Manage</em><h3>Maintain</h3><p>Follow instructions, use qualified technicians, and ensure refrigerants are recovered and handled responsibly.</p></article></div><button class="infographic" type="button" data-open="image" data-src="media/call-to-action.png" data-title="What can we do? Call to action" aria-label="Enlarge the call-to-action infographic"><img src="media/call-to-action.png" alt="Infographic: Know, Choose, Manage. Identify the refrigerant on the label, compare options by ODP, GWP and efficiency, and have equipment maintained by qualified technicians." loading="lazy" /><span>Click to enlarge</span></button><div class="cta" style="margin-top:40px"><div><h2>Ready to look closer?</h2><p>Start the interactive course and connect the science of ozone protection to the decisions made in homes, workplaces, and industry.</p></div><a class="btn btn-primary" href="https://klc2.kemenkeu.go.id/course/introduction-to-ozone-depleting-substance-c6ffd59c/overview" target="_blank" rel="noreferrer">Start Learning Experience</a></div></div></section>
+  
+  
+  
+<div class="pop" id="ods-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ods-popTitle">
+    <div class="pop-box" id="ods-popBox">
+      <div class="pop-bar"><strong id="ods-popTitle"></strong><span class="tools"><a id="ods-popNew" href="#" target="_blank" rel="noopener">Open in new tab</a><button class="pop-close" id="ods-popClose" type="button" aria-label="Close">×</button></span></div>
+      <div class="pop-body" id="ods-popBody"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="sfooter">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><img class="footer-logo" src="../shared/logo_pill.png" alt="Logos of the Directorate General of Customs and Excise, Kemenkeu Corporate University and the Ministry of Environment" /><div><h3>Customs and Excise Training Center</h3><p>Ministry of Finance of the Republic of Indonesia, in cooperation with the Ministry of Environment</p></div></div>
+    <div class="footer-links"><a href="../index.html">All courses</a><a href="../green-customs/index.html">Introduction to Green Customs</a><a href="../ods/index.html">Introduction to ODS</a><a href="../guidebook/index.html">Guidebook on Controlling ODS &amp; HFCs</a></div>
+  </div>
+  <div class="wrap footer-row"><span>© 2026 Customs and Excise Training Center · Ministry of Finance of the Republic of Indonesia</span><span>Green Customs learning programme</span></div>
+</footer>
+<script>
+
+function scoped(root, pfx, ids) {
+  var fix = function (sel) { return sel.replace(/#([\w-]+)/g, function (m, i) { return ids[i] ? '#' + pfx + '-' + i : m; }); };
+  return new Proxy(document, {
+    get: function (t, p) {
+      if (p === 'getElementById') return function (id) { return root.querySelector('[id="' + id + '"]') || root.querySelector('[id="' + pfx + '-' + id + '"]'); };
+      if (p === 'querySelector') return function (s) { return root.querySelector(fix(s)); };
+      if (p === 'querySelectorAll') return function (s) { return root.querySelectorAll(fix(s)); };
+      var v = t[p]; return typeof v === 'function' ? v.bind(t) : v;
+    },
+    set: function (t, p, v) { t[p] = v; return true; }
+  });
+}
+(function () {
+  var bar = document.getElementById('topbar'), nav = document.getElementById('navlinks'), btn = document.getElementById('menuBtn');
+  function onScroll() { bar.classList.toggle('solid', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+})();
+;(function(document){
+
+(function () {
+  var pop = document.getElementById('pop'), box = document.getElementById('popBox'), body = document.getElementById('popBody'),
+      title = document.getElementById('popTitle'), nw = document.getElementById('popNew'), closeBtn = document.getElementById('popClose'), last = null;
+  /* every embedded interaction starts in English, light mode, sound off */
+  function resetPrefs() {
+    ['bpoExplorerTheme', 'ozone_flip_cards_theme', 'ozone_flip_cards_user_theme', 'ozone_flip_cards_user_lang',
+     'ozone-depletion-flip-cards_user_theme_override', 'ozone-depletion-flip-cards_user_lang_override',
+     'bpo_theme', 'bpo_lang', 'bpo_theme_light', 'bpo_lang_en', 'bpoExplorerLang'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+  }
+  var CUES = [[0, 13.96, "Have you ever imagined that an invisible shield protects us from the sun every day?"], [13.96, 20.46, "We need sunlight to sustain life, but some of the ultraviolet, UV radiation it emits"], [20.46, 27.06, "can be harmful to humans and the environment if too much of it reaches Earth's surface."], [27.06, 32.98, "This is where the ozone layer plays a vital role."], [32.98, 38.94, "In this section, you'll discover what the ozone layer is, where it is located, and why"], [38.94, 41.42, "it is so important for life on Earth."]];
+  function buildVideo(src) {
+    var w = document.createElement('div'); w.className = 'vwrap';
+    var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.poster = 'media/opener-poster.jpg'; v.src = src; v.setAttribute('controlslist', 'nofullscreen');
+    var cap = document.createElement('div'); cap.className = 'vcap';
+    var cc = document.createElement('button'); cc.type = 'button'; cc.className = 'vbtn vcc'; cc.setAttribute('aria-pressed', 'true'); cc.setAttribute('aria-label', 'Toggle subtitles'); cc.innerHTML = '<b>CC</b><span>On</span>';
+    var fs = document.createElement('button'); fs.type = 'button'; fs.className = 'vbtn vfs'; fs.setAttribute('aria-label', 'Full screen'); fs.textContent = 'Full screen';
+    var on = true;
+    function render() {
+      var t = v.currentTime, txt = '';
+      for (var i = 0; i < CUES.length; i++) { if (t >= CUES[i][0] && t < CUES[i][1]) { txt = CUES[i][2]; break; } }
+      cap.textContent = txt; cap.style.display = (on && txt) ? 'block' : 'none';
+    }
+    ['timeupdate', 'seeked', 'play', 'loadedmetadata'].forEach(function (ev) { v.addEventListener(ev, render); });
+    cc.addEventListener('click', function () { on = !on; cc.setAttribute('aria-pressed', on); cc.querySelector('span').textContent = on ? 'On' : 'Off'; render(); });
+    fs.addEventListener('click', function () { var f = w.requestFullscreen || w.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else if (f) f.call(w); });
+    w.appendChild(v); w.appendChild(cap); w.appendChild(cc); w.appendChild(fs); body.appendChild(w);
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  function open(btn) {
+    var type = btn.dataset.open, src = btn.dataset.src; last = btn;
+    if (type === 'iframe') { resetPrefs(); src += (src.indexOf('?') < 0 ? '?' : '&') + 'lang=en&theme=light&sound=off&mute=1'; }
+    title.textContent = btn.dataset.title; body.innerHTML = '';
+    box.className = 'pop-box is-' + type;
+    nw.style.display = type === 'iframe' ? '' : 'none'; nw.href = src;
+    if (type === 'iframe') {
+      var l = document.createElement('div'); l.className = 'pop-loading'; l.textContent = 'Loading interaction…'; body.appendChild(l);
+      var f = document.createElement('iframe'); f.title = btn.dataset.title; f.allow = 'autoplay; fullscreen'; f.src = src;
+      f.addEventListener('load', function () { l.remove(); }); body.appendChild(f);
+    } else if (type === 'video') {
+      buildVideo(src);
+    } else {
+      var im = document.createElement('img'); im.src = src; im.alt = btn.dataset.title; body.appendChild(im);
+    }
+    pop.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus();
+  }
+  function close() { pop.hidden = true; body.innerHTML = ''; document.body.style.overflow = ''; if (last) last.focus(); }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) open(b); });
+  closeBtn.addEventListener('click', close);
+  pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+  document.addEventListener('keydown', function (e) { if (!pop.hidden && e.key === 'Escape') close(); });
+})();
+
+})(scoped(document.getElementById('p-ods'), 'ods', {"outcomes": 1, "popClose": 1, "popTitle": 1, "modules": 1, "try": 1, "popNew": 1, "popBody": 1, "course": 1, "popBox": 1, "actions": 1, "words": 1, "journey": 1, "pop": 1}));
+;(function(document){
+
+(function () {
+  var j = document.getElementById('journey');
+  if (j) {
+    var steps = [].slice.call(j.querySelectorAll('.jstep')), done = false;
+    function run() {
+      if (done) return; done = true;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      steps.forEach(function (st, i) {
+        setTimeout(function () { st.classList.add('on'); j.style.setProperty('--jp', (i / (steps.length - 1)).toFixed(3)); }, reduce ? 0 : i * 380);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { run(); ob.disconnect(); } }, { threshold: .35 }).observe(j);
+    } else run();
+  }
+  var rows = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) * 70) + 'ms'; el.classList.add('in'); setTimeout(function () { el.style.transitionDelay = ''; }, 900); io.unobserve(el); } }); }, { threshold: .15 });
+    rows.forEach(function (r) { io.observe(r); });
+  } else rows.forEach(function (r) { r.classList.add('in'); });
+
+})();
+
+})(scoped(document.getElementById('p-ods'), 'ods', {"outcomes": 1, "popClose": 1, "popTitle": 1, "modules": 1, "try": 1, "popNew": 1, "popBody": 1, "course": 1, "popBox": 1, "actions": 1, "words": 1, "journey": 1, "pop": 1}));
+</script>
+</body>
+</html>

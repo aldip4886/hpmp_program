@@ -1,0 +1,677 @@
+/* ==========================================================================
+   BPO di Sekitar Kita — Main Interactive Application Stylesheet
+   Corporate Identity: Kementerian Keuangan RI & Green Customs
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import url('tokens.css');
+@import url('modal.css');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family);
+  font-size: 16px;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 8%, #0d3257 0%, #07192e 50%, #030a14 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="light"] body {
+  background: radial-gradient(circle at 50% 8%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%);
+}
+
+/* Background Atmosphere Glow */
+.cosmos-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(1.5px 1.5px at 15% 20%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 75% 15%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 45% 40%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 85% 65%, rgba(255, 255, 255, 0.25), transparent);
+  background-size: 350px 350px;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+/* Main Container */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* Header Section */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-header);
+  border: 1px solid var(--surface-header-border);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
+}
+
+.btn-control:hover {
+  background: var(--surface-card-hover);
+  border-color: var(--ozone-cyan);
+  color: var(--ozone-cyan);
+  transform: translateY(-1px);
+}
+
+.btn-control:focus-visible {
+  outline: 2px solid var(--kemenkeu-gold);
+  outline-offset: 2px;
+}
+
+.btn-voice {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-voice.is-playing {
+  border-color: var(--kemenkeu-gold);
+  color: var(--kemenkeu-gold);
+  box-shadow: 0 0 12px var(--kemenkeu-gold-glow);
+  background: rgba(214, 173, 85, 0.14);
+}
+
+.btn-voice.is-playing #voice-icon {
+  animation: pulse-ambient 1.6s ease-in-out infinite alternate;
+}
+
+.btn-voice-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+
+/* Instruction Banner & Progress Action Row */
+.header-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.instruction-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.15rem;
+  background: var(--surface-header);
+  border: 1px solid var(--surface-header-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-main);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  flex: 1 1 auto;
+  max-width: fit-content;
+}
+
+.instruction-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(214, 173, 85, 0.18);
+  border: 1.5px solid var(--kemenkeu-gold);
+  color: var(--text-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--kemenkeu-gold-glow);
+  animation: pulse-ring 2.5s infinite;
+}
+
+/* Header Compact Progress Tracker */
+.header-progress-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface-header);
+  border: 1px solid var(--surface-header-border);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.progress-counter-compact {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-gold);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.progress-track-outer {
+  width: 140px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .progress-track-outer {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.progress-track-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d6ad55 0%, #f5c45e 50%, #eab308 100%);
+  border-radius: var(--radius-pill);
+  transition: width 0.6s cubic-bezier(0.34, 1.25, 0.64, 1);
+  box-shadow: 0 0 14px var(--kemenkeu-gold-glow);
+}
+
+.completion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10b981;
+  color: #10b981;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+}
+
+.completion-badge.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   Interactive Scene & Floating Callout Cards System
+   ========================================================================== */
+
+.scene-container {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--surface-card-border);
+  background: #061527;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), 0 0 35px rgba(54, 197, 232, 0.14);
+}
+
+.scene-aspect-ratio {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 standard video/display aspect ratio */
+}
+
+.scene-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* SVG Leader Lines Layer */
+.leader-lines-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.leader-line {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
+  transition: stroke var(--transition-fast), stroke-width var(--transition-fast);
+}
+
+.leader-line.is-active {
+  stroke: var(--kemenkeu-gold);
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 8px var(--kemenkeu-gold-glow));
+}
+
+/* Hotspot Pins Layer */
+.hotspot-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Target Circle Pin on Equipment */
+.equipment-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(11, 42, 74, 0.9);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 16px var(--ozone-cyan-glow), 0 4px 10px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-normal), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+  padding: 0;
+}
+
+.equipment-pin:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+  border-color: var(--kemenkeu-gold);
+}
+
+.equipment-pin:focus-visible {
+  outline: 3px solid var(--kemenkeu-gold);
+  outline-offset: 3px;
+}
+
+.pin-center-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ozone-cyan);
+  transition: all var(--transition-fast);
+}
+
+.equipment-pin.is-visited .pin-center-dot {
+  background: var(--color-success);
+}
+
+.equipment-pin.is-active {
+  border-color: var(--kemenkeu-gold-bright);
+  box-shadow: 0 0 24px var(--kemenkeu-gold-glow);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.equipment-pin.is-active .pin-center-dot {
+  background: var(--kemenkeu-gold);
+}
+
+.equipment-pin-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--ozone-cyan);
+  animation: pulse-ring 2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  pointer-events: none;
+}
+
+.equipment-pin:not(.is-visited) .equipment-pin-pulse {
+  border-color: var(--kemenkeu-gold-bright);
+  animation: pulse-ring-glow 1.8s infinite;
+}
+
+.equipment-pin.is-active .equipment-pin-pulse {
+  border-color: var(--kemenkeu-gold);
+  animation: pulse-ring-glow 1.4s infinite;
+}
+
+/* Floating Callout Card */
+.callouts-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.floating-callout {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform var(--transition-normal), filter var(--transition-fast);
+  outline: none;
+  user-select: none;
+}
+
+.floating-callout:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.floating-callout:focus-visible {
+  outline: 2px solid var(--kemenkeu-gold);
+  border-radius: var(--radius-md);
+}
+
+/* Alignment Variations */
+.floating-callout.align-left {
+  flex-direction: row;
+}
+
+.floating-callout.align-right {
+  flex-direction: row-reverse;
+}
+
+/* Circular Lens Preview Image */
+.callout-lens {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(54, 197, 232, 0.4);
+  overflow: hidden;
+  background: #081d33;
+  flex-shrink: 0;
+  z-index: 2;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  animation: lens-subtle-pulse 3s ease-in-out infinite alternate;
+}
+
+.floating-callout:hover .callout-lens,
+.floating-callout.is-active .callout-lens {
+  border-color: var(--kemenkeu-gold);
+  transform: scale(1.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 22px var(--kemenkeu-gold-glow);
+}
+
+.callout-lens img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.floating-callout:hover .callout-lens img {
+  transform: scale(1.1);
+}
+
+/* Callout Info Card Body */
+.callout-card-body {
+  position: relative;
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  min-width: 175px;
+  max-width: 225px;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  transition: all var(--transition-fast);
+}
+
+.floating-callout.align-left .callout-card-body {
+  margin-left: -16px;
+  padding-left: 20px;
+}
+
+.floating-callout.align-right .callout-card-body {
+  margin-right: -16px;
+  padding-right: 20px;
+}
+
+.floating-callout.is-active .callout-card-body {
+  border-color: var(--kemenkeu-gold);
+  box-shadow: 0 0 20px var(--kemenkeu-gold-glow), 0 14px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Callout Card Header */
+.callout-header {
+  background: linear-gradient(135deg, #092543 0%, #113963 100%);
+  padding: 0.35rem 0.75rem 0.35rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #ffffff;
+}
+
+.callout-header-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ozone-cyan);
+}
+
+.callout-header-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+/* Callout Card Content */
+.callout-content {
+  padding: 0.45rem 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  background: #ffffff;
+}
+
+[data-theme="dark"] .callout-content {
+  background: #f8fafc;
+}
+
+.callout-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0f2c4d;
+  line-height: 1.25;
+}
+
+.callout-tags {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.25;
+}
+
+.callout-learn-btn {
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #0284c7;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.callout-learn-btn svg {
+  transition: transform var(--transition-fast);
+}
+
+.floating-callout:hover .callout-learn-btn svg {
+  transform: translateX(3px);
+}
+
+/* Animations */
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  50% { transform: scale(1.4); opacity: 0.25; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes pulse-ring-glow {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.95;
+    box-shadow: 0 0 4px var(--kemenkeu-gold);
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.4;
+    box-shadow: 0 0 16px var(--kemenkeu-gold-glow);
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+    box-shadow: 0 0 24px transparent;
+  }
+}
+
+@keyframes lens-subtle-pulse {
+  0% {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 14px rgba(54, 197, 232, 0.35);
+  }
+  100% {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 22px rgba(54, 197, 232, 0.65);
+  }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1100px) {
+  .callout-lens {
+    width: 64px;
+    height: 64px;
+  }
+  .callout-card-body {
+    min-width: 150px;
+    max-width: 195px;
+  }
+}
+
+@media (max-width: 860px) {
+  /* On tablets and smaller screens, adjust callouts scale to prevent overlap */
+  .callout-lens {
+    width: 52px;
+    height: 52px;
+    border-width: 2.5px;
+  }
+  .callout-card-body {
+    min-width: 130px;
+    max-width: 165px;
+  }
+  .callout-header-title {
+    font-size: 0.7rem;
+  }
+  .callout-sub {
+    font-size: 0.68rem;
+  }
+  .callout-tags {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-container {
+    padding: 1rem 0.75rem 2rem;
+    gap: 1rem;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  /* Compact callout display on mobile: tap pins directly */
+  .floating-callout .callout-card-body {
+    display: none;
+  }
+  .floating-callout.is-active .callout-card-body {
+    display: block;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: none;
+    z-index: 100;
+  }
+
+  .header-action-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .instruction-banner {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .header-progress-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .progress-track-outer {
+    flex: 1;
+    width: auto;
+  }
+}

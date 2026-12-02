@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Green Customs learning programme: two e-learning courses and one field guidebook for Customs officers." />
+<title>Green Customs Learning Programme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+
+:root { --ink:#102532; --muted:#5c6e75; --paper:#f6f8f5; --white:#fff; --line:#d9e5e1; --teal:#0f766e; --teal-dark:#075e59; --mint:#dff3ee; --yellow:#f2c94c; --navy:#082633; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Poppins, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; overflow-x:clip; -webkit-text-size-adjust:100%; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; }
+button { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+.skip { position:absolute; left:-999px; top:8px; background:var(--yellow); color:#17231f; padding:10px 16px; border-radius:8px; z-index:200; font-weight:700; }
+.skip:focus { left:12px; }
+.wrap { max-width:1160px; margin:0 auto; padding:0 28px; }
+/* shared top bar */
+.topbar { position:fixed; z-index:60; top:0; left:0; right:0; color:#f8fffd; border-bottom:1px solid rgba(255,255,255,.18); transition:background .3s ease, box-shadow .3s ease; }
+.topbar.solid { background:rgba(6,36,43,.96); box-shadow:0 6px 24px rgba(0,0,0,.18); }
+.topbar .nav { height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.topbar .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+.topbar .brand-mark { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.55); display:grid; place-items:center; font-size:15px; }
+.navlinks { display:flex; gap:24px; font-size:14px; color:rgba(248,255,253,.85); }
+.navlinks a { padding:6px 0; border-bottom:2px solid transparent; }
+.navlinks a:hover, .navlinks a.on { color:#fff; border-color:var(--yellow); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.nav-logo { height:44px; width:auto; }
+.menu-btn { display:none; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.45); background:transparent; cursor:pointer; }
+.menu-btn span { display:block; width:18px; height:2px; background:#fff; margin:4px auto; transition:.25s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+/* shared buttons */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 22px; border-radius:999px; font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+.btn-primary { background:var(--yellow); color:#17231f; }
+.btn-primary:hover { transform:translateY(-2px); background:#ffda64; }
+.btn-explore { background:#fff; color:var(--navy); }
+.btn-explore:hover { background:var(--mint); transform:translateY(-2px); }
+.btn-explore svg { transition:transform .2s ease; }
+.btn-explore:hover svg { transform:translateY(3px); }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
+/* one banner design for the programme and for each of the three pages */
+.cb { position:relative; overflow:hidden; color:#fff; padding:0; background:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px) 0 0/16px 16px, linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); }
+.cb-in { position:relative; z-index:2; max-width:640px; margin-left:max(0px, calc((100vw - 1160px) / 2)); margin-right:auto; padding:96px 28px 84px; }
+.cb-hub .cb-in { padding-top:150px; padding-bottom:96px; }
+.cb .tagpill { display:inline-block; background:var(--yellow); color:#1c2b3a; font-weight:700; font-size:14px; padding:9px 22px; border-radius:999px; }
+.cb h1 { font-size:clamp(34px,4.8vw,60px); letter-spacing:-.06em; line-height:1.02; margin:22px 0 14px; max-width:none; color:#fff; }
+.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.2; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
+.cb .cb-lead { font-size:17.5px; color:rgba(255,255,255,.88); margin:0 0 28px; max-width:560px; }
+.cb .cb-note { margin-top:36px; display:flex; gap:12px 28px; flex-wrap:wrap; color:rgba(255,255,255,.8); font-size:14px; }
+.cb .cb-note span { display:flex; align-items:center; gap:8px; }
+.cb .btn-explore { background:#fff; color:var(--navy); }
+.cb .btn-explore:hover { background:var(--mint); }
+.cb .btn-primary { background:var(--yellow); color:#17231f; }
+.cb .btn-primary:hover { background:#ffda64; }
+.cb .dot { width:7px; height:7px; border-radius:50%; background:var(--yellow); display:inline-block; }
+.cb-art { position:absolute; z-index:1; top:0; right:0; bottom:0; width:42%; }
+.cb-hub .cb-art { top:79px; }
+.cb-art .band, .cb-art > img { position:absolute; top:0; bottom:0; clip-path:polygon(26% 0,100% 0,100% 100%,26% 100%,0 50%); }
+.cb-art .band { left:-44px; right:0; background:var(--yellow); }
+.cb-art > img { left:0; right:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left center; }
+.cb-art.flip > img { object-position:58% center; }
+.cb-art .bookwrap { position:absolute; left:60%; top:50%; transform:translate(-50%,-50%); width:min(46%,250px); margin:0; }
+/* programme chooser */
+.choose { padding:80px 0 20px; }
+.choose h2 { font-size:clamp(30px,3.6vw,46px); line-height:1.05; letter-spacing:-.05em; margin:14px 0 8px; }
+.choose .kicker { color:var(--teal); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:800; }
+.choose .lede { font-size:17px; color:var(--muted); max-width:640px; margin:0; }
+.cgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
+.ccard { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px 14px 22px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.ccard .cimg { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--mint); }
+.ccard .cimg img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.ccard:hover .cimg img { transform:scale(1.05); }
+.ccard .chip { position:absolute; left:10px; top:10px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 11px; border-radius:999px; }
+.ccard h3 { font-size:21px; letter-spacing:-.035em; line-height:1.2; margin:18px 8px 8px; }
+.ccard p { color:var(--muted); font-size:14.5px; margin:0 8px 14px; flex:1; }
+.ccard .facts { margin:0 8px 16px; font-size:13px; font-weight:600; color:var(--teal-dark); }
+.ccard .btn { margin:0 8px; min-height:44px; font-size:14px; align-self:flex-start; background:var(--teal); color:#fff; }
+.ccard .btn:hover { background:var(--teal-dark); transform:translateY(-2px); }
+/* shared footer */
+.sfooter { color:#d8ebe8; background:linear-gradient(135deg,#061d28,#0b3a45); font-size:14px; }
+.sfooter .footer-main { padding:58px 0 42px; display:grid; grid-template-columns:1fr auto; gap:42px; align-items:start; }
+.sfooter .footer-brand { display:flex; gap:18px; align-items:flex-start; }
+.sfooter .footer-logo { width:220px; height:auto; flex:none; border-radius:14px; }
+.sfooter h3 { margin:0; color:#fff; font-size:20px; letter-spacing:-.03em; }
+.sfooter p { margin:5px 0 0; color:#a9c3c2; }
+.sfooter .footer-links { display:grid; gap:8px; color:#c1d7d4; text-align:right; }
+.sfooter .footer-links a:hover { color:#fff; }
+.sfooter .footer-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,.14); padding:20px 0 24px; color:#94b4b2; font-size:12px; }
+.pg { background:var(--paper); }
+@media (max-width:960px) {
+  .cb-art { position:relative; top:auto !important; width:100%; height:230px; margin-top:0; }
+  .cb-art .band, .cb-art > img { clip-path:polygon(0 14%,100% 0,100% 100%,0 100%); }
+  .cb-art .band { left:0; top:-10px; }
+  .cb-in { max-width:none; margin:0 auto; }
+  .cb-bk .cb-art { height:440px; }
+  .cb-art .bookwrap { left:50%; width:min(60%,250px); }
+  .cgrid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:760px) {
+  .wrap { padding:0 20px; }
+  .cb-in { padding:84px 20px 40px; } .cb-hub .cb-in { padding-top:118px; }
+  .menu-btn { display:block; } .nav-logo { height:34px; }
+  .navlinks { position:fixed; top:72px; left:0; right:0; background:#06242b; flex-direction:column; gap:0; padding:8px 20px 20px; font-size:17px; transform:translateY(-130%); transition:transform .3s ease; border-bottom:1px solid rgba(255,255,255,.16); }
+  .navlinks.open { transform:none; }
+  .navlinks a { padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+  .topbar { background:rgba(6,36,43,.96); }
+  .actions .btn { flex:1 1 100%; }
+  .cgrid { grid-template-columns:1fr; }
+  .sfooter .footer-main { grid-template-columns:1fr; } .sfooter .footer-brand { flex-direction:column; } .sfooter .footer-links { text-align:left; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+/* guidebook sections follow the same palette: dark bands become the programme green */
+.pg-bk { --navy-2:#0d5f54; }
+.pg-bk .dark { background:#0a4d44; }
+
+.pg .cb .cb-in { padding-top:150px; padding-bottom:96px; }
+.pg .cb .cb-art { top:79px; }
+@media (max-width:960px) { .pg .cb .cb-art { top:auto; } }
+@media (max-width:760px) { .pg .cb .cb-in { padding-top:118px; padding-bottom:40px; } }
+.choose { padding:72px 0 96px; }
+.ccard .cimg { aspect-ratio:16/9; }
+.cb-eyebrow { color:#fff; font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar"><div class="wrap nav">
+  <a class="brand" href="index.html"><span class="brand-mark">O₃</span><span>Green Customs · Learning</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main"><a href="green-customs/index.html">Green Customs</a><a href="ods/index.html">Intro to ODS course</a><a href="guidebook/index.html">Guidebook</a></nav>
+  <div class="nav-right"><img class="nav-logo" src="shared/logo_pill.png" alt="Logos of the Directorate General of Customs and Excise, Kemenkeu Corporate University and the Ministry of Environment" /><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</div></header>
+<main id="main">
+<section class="cb cb-hub" id="top"><div class="cb-in">
+  <div class="cb-eyebrow">Green Customs · Learning programme</div>
+  <h1>Learn it. Check it. Protect it.</h1>
+  <div class="cb-sub">Two e-learning courses and one field guide for Customs officers.</div>
+  <p class="cb-lead">Choose where to start.</p>
+  <div class="actions"><a class="btn btn-primary" href="#courses">Start Learning</a></div>
+</div><div class="cb-art"><div class="band" aria-hidden="true"></div><img src="shared/earth-orbit.jpg" alt="" aria-hidden="true" /></div></section>
+<section class="choose" id="courses"><div class="wrap">
+  <h2>Pick where to start.</h2>
+  <div class="cgrid"><a class="ccard" href="green-customs/index.html"><div class="cimg"><img src="shared/gc-thumb.jpg" alt="" /><span class="chip">E-learning</span></div><h3>Introduction to Green Customs</h3><p>The Green Customs idea, the role of DJBC, the Montreal Protocol and ozone-depleting substances.</p><span class="btn">Start the course</span></a><a class="ccard" href="ods/index.html"><div class="cimg"><img src="shared/ods-hero.jpg" alt="" /><span class="chip">E-learning</span></div><h3>Introduction to Ozone Depleting Substances</h3><p>From the ozone cycle to Montreal and Kigali, with hands-on interactions.</p><span class="btn">Start the course</span></a><a class="ccard" href="guidebook/index.html"><div class="cimg"><img src="shared/book-hero.jpg" alt="" /><span class="chip">Guidebook</span></div><h3>Controlling ODS &amp; HFCs</h3><p>A practical field guide for identification, import controls and case studies.</p><span class="btn">Open the guidebook</span></a></div>
+</div></section>
+</main>
+<footer class="sfooter">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><img class="footer-logo" src="shared/logo_pill.png" alt="Logos of the Directorate General of Customs and Excise, Kemenkeu Corporate University and the Ministry of Environment" /><div><h3>Customs and Excise Training Center</h3><p>Ministry of Finance of the Republic of Indonesia, in cooperation with the Ministry of Environment</p></div></div>
+    <div class="footer-links"><a href="index.html">All courses</a><a href="green-customs/index.html">Introduction to Green Customs</a><a href="ods/index.html">Introduction to ODS</a><a href="guidebook/index.html">Guidebook on Controlling ODS &amp; HFCs</a></div>
+  </div>
+  <div class="wrap footer-row"><span>© 2026 Customs and Excise Training Center · Ministry of Finance of the Republic of Indonesia</span><span>AP</span></div>
+</footer>
+<script>
+
+function scoped(root, pfx, ids) {
+  var fix = function (sel) { return sel.replace(/#([\w-]+)/g, function (m, i) { return ids[i] ? '#' + pfx + '-' + i : m; }); };
+  return new Proxy(document, {
+    get: function (t, p) {
+      if (p === 'getElementById') return function (id) { return root.querySelector('[id="' + id + '"]') || root.querySelector('[id="' + pfx + '-' + id + '"]'); };
+      if (p === 'querySelector') return function (s) { return root.querySelector(fix(s)); };
+      if (p === 'querySelectorAll') return function (s) { return root.querySelectorAll(fix(s)); };
+      var v = t[p]; return typeof v === 'function' ? v.bind(t) : v;
+    },
+    set: function (t, p, v) { t[p] = v; return true; }
+  });
+}
+(function () {
+  var bar = document.getElementById('topbar'), nav = document.getElementById('navlinks'), btn = document.getElementById('menuBtn');
+  function onScroll() { bar.classList.toggle('solid', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+})();
+
+</script>
+</body>
+</html>

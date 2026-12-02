@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">BPO Explorer - Interactive Periodic Table | eLearning Green Customs</title>
+    
+    <!-- Fonts: Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS with Official Kemenkeu & Green Customs Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0B2A4A',
+                            dark: '#06192D',
+                            light: '#164273',
+                            space: '#071426'
+                        },
+                        gold: {
+                            DEFAULT: '#D6AD55',
+                            bright: '#F5C45E',
+                            glow: 'rgba(214, 173, 85, 0.4)'
+                        },
+                        cyan: {
+                            DEFAULT: '#36C5E8',
+                            ozone: '#36C5E8'
+                        },
+                        teal: {
+                            DEFAULT: '#27AFA3',
+                            customs: '#27AFA3'
+                        },
+                        surface: '#F8FAFC',
+                        border: '#E2E8F0'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* ==========================================================================
+           Kemenkeu RI Corporate Design System & Green Customs Theme Variables
+           Reference: ozone-flip-cards
+           ========================================================================== */
+        :root {
+            --bg-space: #071426;
+            --kemenkeu-blue: #0b2a4a;
+            --kemenkeu-blue-dark: #06192d;
+            --kemenkeu-blue-light: #164273;
+            --kemenkeu-gold: #d6ad55;
+            --kemenkeu-gold-bright: #f5c45e;
+            --kemenkeu-gold-glow: rgba(214, 173, 85, 0.4);
+            --ozone-cyan: #36c5e8;
+            --ozone-glow: rgba(54, 197, 232, 0.35);
+            --customs-teal: #27afa3;
+            --customs-teal-glow: rgba(39, 175, 163, 0.4);
+            
+            --card-bg: #0c233f;
+            --card-border: rgba(54, 197, 232, 0.28);
+            --card-border-hover: rgba(214, 173, 85, 0.85);
+            --card-shadow: 0 14px 34px rgba(2, 6, 23, 0.7), 0 0 16px rgba(54, 197, 232, 0.12);
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-title: #ffffff;
+            
+            --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        [data-theme="light"], html:not(.dark) {
+            --bg-space: #f1f5f9;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --card-border-hover: rgba(214, 173, 85, 0.85);
+            --card-shadow: 0 10px 25px rgba(11, 42, 74, 0.08), 0 2px 8px rgba(54, 197, 232, 0.15);
+            
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --text-title: #071426;
+        }
+
+        /* Base Reset */
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-space);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Subtle Cosmic & Atmospheric Backdrop */
+        .cosmos-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: var(--bg-space);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(54, 197, 232, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(214, 173, 85, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(39, 175, 163, 0.08) 0%, transparent 50%);
+            transition: background-color 0.3s ease;
+        }
+
+        [data-theme="light"] .cosmos-backdrop,
+        html:not(.dark) .cosmos-backdrop {
+            background-color: #f1f5f9;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(54, 197, 232, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(214, 173, 85, 0.07) 0%, transparent 40%);
+        }
+
+        /* Base Reset & Fluid Viewport Setup */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(6px, 1.2vh, 14px);
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* App Container - Scaled to 5:4 Aspect Ratio (Fluid Viewport Fitting) */
+        .app-container {
+            width: min(calc(100vw - 16px), calc((100vh - 16px) * 5 / 4), 1160px);
+            aspect-ratio: 5 / 4;
+            max-width: 1160px;
+            max-height: calc(100vh - 16px);
+            height: auto;
+            margin: auto;
+            padding: 14px 18px 20px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            background-color: #081729;
+            border: 1px solid rgba(54, 197, 232, 0.2);
+            border-radius: 14px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+            box-sizing: border-box;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .app-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .app-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .app-container::-webkit-scrollbar-thumb {
+            background: rgba(214, 173, 85, 0.3);
+            border-radius: 4px;
+        }
+        .app-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(214, 173, 85, 0.6);
+        }
+
+        [data-theme="light"] .app-container,
+        html:not(.dark) .app-container {
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 12px 36px rgba(11, 42, 74, 0.08) !important;
+        }
+
+        @media (max-width: 640px) and (orientation: portrait) {
+            html, body {
+                overflow-y: auto;
+                height: auto;
+            }
+            body {
+                padding: 8px;
+                justify-content: flex-start;
+            }
+            .app-container {
+                width: 100%;
+                aspect-ratio: auto;
+                max-height: none;
+                padding: 12px 10px 20px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Header (Compact Solid Navy with Top Gold Ribbon) */
+        .app-header {
+            position: relative;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            padding: 8px 14px;
+            background: #0b2a4a;
+            border: 1px solid #164273;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d6ad55 0%, #f5c45e 50%, #d6ad55 100%);
+            box-shadow: 0 0 10px rgba(214, 173, 85, 0.4);
+        }
+
+        [data-theme="light"] .app-header,
+        html:not(.dark) .app-header {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-control {
+            font-family: var(--font-family);
+            background: #071a2e;
+            color: #f8fafc;
+            border: 1px solid #1e3a5f;
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .btn-control:hover {
+            background: #112a47;
+            border-color: var(--kemenkeu-gold);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(214, 173, 85, 0.2);
+        }
+
+        [data-theme="light"] .btn-control,
+        html:not(.dark) .btn-control {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        [data-theme="light"] .btn-control:hover,
+        html:not(.dark) .btn-control:hover {
+            background: #f1f5f9 !important;
+            border-color: var(--kemenkeu-gold) !important;
+        }
+
+        .main-title {
+            font-family: var(--font-family);
+            font-size: 2.15rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #ffffff;
+            letter-spacing: -0.015em;
+        }
+
+        [data-theme="light"] .main-title,
+        html:not(.dark) .main-title {
+            color: #071426 !important;
+        }
+
+        .main-title span.title-highlight {
+            color: var(--kemenkeu-gold-bright) !important;
+            display: inline-block;
+            text-shadow: 0 0 24px var(--kemenkeu-gold-glow);
+        }
+
+        .main-subtitle {
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            max-width: 920px;
+            line-height: 1.55;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        [data-theme="light"] .main-subtitle,
+        html:not(.dark) .main-subtitle {
+            color: #475569 !important;
+        }
+
+        /* Progress Container */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            padding: 12px 22px;
+            background: #0b2a4a;
+            border: 1px solid #164273;
+            border-radius: 14px;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] .progress-container,
+        html:not(.dark) .progress-container {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            font-family: var(--font-family);
+            color: #f8fafc;
+        }
+
+        [data-theme="light"] .progress-info,
+        html:not(.dark) .progress-info {
+            color: #0f172a !important;
+        }
+
+        .progress-track {
+            flex: 1;
+            min-width: 180px;
+            max-width: 480px;
+            height: 9px;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        [data-theme="light"] .progress-track,
+        html:not(.dark) .progress-track {
+            background: #e2e8f0 !important;
+        }
+
+        .progress-fill,
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #d6ad55 0%, #f5c45e 100%);
+            border-radius: 100px;
+            transition: width 0.6s cubic-bezier(0.34, 1.25, 0.64, 1);
+            box-shadow: 0 0 12px rgba(214, 173, 85, 0.45);
+        }
+
+        #progress-subtext {
+            color: #0b2a4a;
+        }
+        #progress-subtext strong {
+            color: #0b2a4a;
+        }
+        [data-theme="dark"] #progress-subtext,
+        html.dark #progress-subtext {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] #progress-subtext strong,
+        html.dark #progress-subtext strong {
+            color: #f8fafc !important;
+        }
+
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: #d6ad55 !important;
+            box-shadow: 0 14px 34px rgba(2, 6, 23, 0.5), 0 0 18px rgba(214, 173, 85, 0.25);
+        }
+
+        [data-theme="light"] .card-hover:hover,
+        html:not(.dark) .card-hover:hover {
+            box-shadow: 0 14px 30px rgba(11, 42, 74, 0.12), 0 0 14px rgba(214, 173, 85, 0.25);
+        }
+
+        /* Scroll & Entrance Animation: Fade-In-Up (Easy Ease Motion Curve) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up,
+        .fade-in-up,
+        .fade-in {
+            animation: fadeInUp 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #071426; }
+        ::-webkit-scrollbar-thumb { background: #164273; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d6ad55; }
+        [data-theme="light"] ::-webkit-scrollbar-track,
+        html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
+        [data-theme="light"] ::-webkit-scrollbar-thumb,
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background: rgba(7, 20, 38, 0.8);
+            backdrop-filter: blur(6px);
+        }
+
+        /* Dark Mode Overrides for Tailwind Utilities */
+        html.dark .bg-surface { background-color: #0c233f !important; }
+        html.dark .bg-white { background-color: #0c233f !important; }
+        html.dark .bg-gray-50, html.dark .bg-gray-50\/50 { background-color: #091b32 !important; }
+        html.dark .bg-gray-100, html.dark .bg-gray-200 { background-color: #164273 !important; }
+        html.dark .border-border, html.dark .border-gray-100, html.dark .border-gray-200, 
+        html.dark .border-gray-300, html.dark .divide-border > :not([hidden]) ~ :not([hidden]) {
+            border-color: rgba(54, 197, 232, 0.22) !important;
+        }
+        html.dark .text-navy:not(.bg-gold):not(.hover\:bg-gold:hover) { color: #f8fafc !important; }
+        html.dark .text-navy\/70 { color: #94a3b8 !important; }
+        html.dark .text-gray-600, html.dark .text-gray-700, html.dark .text-gray-800 { color: #e2e8f0 !important; }
+        html.dark .text-muted { color: #94a3b8 !important; }
+        html.dark input, html.dark select {
+            background-color: #071a2e !important;
+            color: #f8fafc !important;
+            border-color: #1e3a5f !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans antialiased">
+
+    <!-- Ambient Cosmic & Atmospheric Glow Background -->
+    <div class="cosmos-backdrop" aria-hidden="true"></div>
+
+    <main class="app-container">
+        
+        <!-- Header Section (Corporate Kemenkeu Design System) -->
+        <header class="app-header w-full animate-fade-in-up">
+            <div class="header-top justify-end">
+                <nav class="header-controls" aria-label="Pengaturan Interaksi">
+                    <!-- Info / Guide Button -->
+                    <button type="button" id="btn-progress-info" onclick="openWelcomeModal()" class="btn-control" title="Informasi Modul & Panduan" aria-label="Informasi Modul">
+                        <i class="fa-solid fa-circle-info text-sm text-[#36c5e8]"></i>
+                        <span class="hidden sm:inline" id="btn-guide-label">Panduan</span>
+                    </button>
+
+                    <!-- Language Switcher Button -->
+                    <button type="button" id="btn-lang-toggle" onclick="toggleLanguage()" class="btn-control" aria-label="Ganti Bahasa" title="Ganti Bahasa (ID / EN)">
+                        <i class="fa-solid fa-globe text-sm text-[#36c5e8]"></i>
+                        <span id="lang-label">ID</span>
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle Button -->
+                    <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="btn-control" aria-label="Ganti Tema" title="Ganti Mode Gelap / Terang">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-sm text-[#0b2a4a]"></i>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Progress Track Section (Matching ozone-flip-cards Progress System) -->
+        <section class="progress-container w-full animate-fade-in-up" aria-label="Status Progres Pembelajaran">
+            <div class="progress-info">
+                <i class="fa-solid fa-bullseye text-[#36c5e8]"></i>
+                <span id="progress-text-label">Progres Pembelajaran</span>:
+                <strong id="progress-count" class="text-navy dark:text-white">0 / 8 Zat Wajib</strong>
+                <span id="progress-percentage" class="text-xs font-semibold text-[#f5c45e]">(0%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="progress-subtext" class="text-xs text-navy dark:text-slate-300 font-medium w-full sm:w-auto text-center sm:text-right">
+                Eksplorasi minimal <strong>8 zat</strong> untuk membuka tahap berikutnya.
+            </p>
+        </section>
+
+        <!-- Navigation / Breadcrumbs (Tampil saat melihat daftar bahan dalam kategori) -->
+        <div id="nav-bar" class="w-full mb-6 hidden items-center justify-between gap-4 fade-in">
+            <button onclick="showCategories()" class="btn-control group text-sm !rounded-full !px-5 !py-2.5 shadow-sm">
+                <i class="fa-solid fa-arrow-left text-[#d6ad55] group-hover:-translate-x-1 transition-transform"></i>
+                <span id="ui-back-btn">Kembali ke Kategori</span>
+            </button>
+            <div class="text-left sm:text-right">
+                <h2 id="current-category-title" class="text-xl sm:text-2xl font-bold text-navy dark:text-white">Kategori</h2>
+                <p id="current-category-desc" class="text-xs sm:text-sm text-muted">Pilih bahan untuk melihat detailnya</p>
+            </div>
+        </div>
+
+        <!-- View: Categories (4 Kolom Responsive) -->
+        <div id="view-categories" class="w-full fade-in flex flex-col items-center">
+            <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 w-full place-items-stretch">
+                <!-- Categories will be injected here via JS -->
+            </div>
+        </div>
+
+        <!-- View: Items (4 Kolom Responsive) -->
+        <div id="view-items" class="w-full hidden fade-in flex flex-col items-center">
+            <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 w-full place-items-stretch">
+                <!-- Items will be injected here via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================================
+         MODAL 1: BPO PROFILE MODAL
+         ======================================================== -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="modal-backdrop absolute inset-0 transition-opacity" onclick="closeModal('profile-modal')"></div>
+        
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
+                
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-4 w-full max-w-2xl slide-up border border-gray-100 flex flex-col max-h-[82vh]">
+                    
+                    <!-- Modal Header -->
+                    <div class="bg-gradient-to-r from-navy to-[#154d8c] px-5 py-3 flex justify-between items-start flex-shrink-0 z-20 shadow-sm">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span id="modal-group" class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold tracking-wider text-navy bg-gold uppercase shadow-sm">GROUP</span>
+                            </div>
+                            <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">Nama BPO</h2>
+                            <p id="modal-subtitle" class="text-blue-100 text-xs italic">Common Name</p>
+                        </div>
+                        <div class="flex items-center gap-3 flex-shrink-0">
+                            <div class="flex flex-col items-end bg-white/15 border border-white/25 rounded-lg px-2.5 py-1 shadow-sm text-right">
+                                <span id="ui-ashrae-label" class="text-[9px] font-semibold tracking-wider text-blue-200 uppercase leading-none mb-0.5">ASHRAE No.</span>
+                                <span id="modal-rnumber" class="text-xs sm:text-sm font-extrabold tracking-wider text-white uppercase leading-none">R-NUMBER</span>
+                            </div>
+                            <button type="button" class="bg-white/10 hover:bg-white/20 rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-white transition-colors focus:outline-none flex-shrink-0" onclick="closeModal('profile-modal')">
+                                <i class="fa-solid fa-xmark text-base sm:text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Modal Body (Scrollable) -->
+                    <div class="overflow-y-auto flex-grow bg-surface flex flex-col">
+                        
+                        <!-- Modal Hero / Illustration Area -->
+                        <div id="modal-hero" class="h-28 sm:h-32 relative flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <!-- Overlay and decorative elements -->
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="absolute -top-10 -right-10 w-28 h-28 bg-white/20 rounded-full blur-xl"></div>
+                            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-white/20 rounded-full blur-xl"></div>
+                            
+                            <!-- Icon -->
+                            <i id="modal-hero-icon" class="fa-solid fa-flask text-5xl sm:text-6xl drop-shadow-lg z-10 transition-transform duration-700 hover:scale-110"></i>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div class="px-4 sm:px-5 py-3.5 sm:py-4 flex-grow">
+                            <!-- Info Panel -->
+                            <div class="bg-white rounded-xl p-3 sm:p-3.5 shadow-sm border border-border mb-3.5 flex flex-col sm:flex-row gap-3 relative -mt-6 z-10">
+                                <div class="flex-1">
+                                    <p class="text-xs text-muted uppercase tracking-wider mb-0.5 font-semibold">
+                                        <i class="fa-solid fa-flask text-navy mr-1"></i>
+                                        <span id="ui-formula-label">Rumus Kimia</span>
+                                    </p>
+                                    <p id="modal-formula" class="text-sm font-medium text-navy">Formula</p>
+                                </div>
+                                <div class="hidden sm:block w-px bg-border"></div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-muted uppercase tracking-wider mb-0.5 font-semibold">
+                                        <i class="fa-solid fa-industry text-navy mr-1"></i>
+                                        <span id="ui-uses-label">Penggunaan Utama</span>
+                                    </p>
+                                    <p id="modal-uses" class="text-sm text-navy leading-relaxed">Uses</p>
+                                </div>
+                            </div>
+
+                            <!-- Special Alert for HFC -->
+                            <div id="hfc-alert" class="hidden mb-3.5 bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r-xl shadow-sm">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fa-solid fa-circle-info text-blue-500 mt-0.5"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-xs sm:text-sm text-blue-700">
+                                            <strong id="ui-hfc-alert-title">Catatan:</strong>
+                                            <span id="ui-hfc-alert-text">HFC bukan BPO karena tidak merusak ozon (ODP = 0). Namun, beberapa HFC dikendalikan karena memiliki potensi pemanasan global (GWP) yang sangat tinggi.</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Impact Visualizers -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-3.5">
+                                <!-- ODP Card -->
+                                <div class="bg-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-border relative overflow-hidden group">
+                                    <div class="absolute top-0 right-0 w-16 h-16 bg-blue-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-navy flex flex-wrap items-center gap-1.5 text-sm sm:text-base">
+                                            <i class="fa-solid fa-shield-halved text-blue-500"></i>
+                                            <span id="ui-odp-title">Ozone Depletion Potential</span>
+                                            <span id="ui-odp-unit" class="text-xs font-normal text-muted">(ODP)</span>
+                                        </h3>
+                                    </div>
+                                    <div class="flex items-end gap-2.5 mb-2">
+                                        <span id="modal-odp-val" class="text-2xl sm:text-3xl font-black text-navy leading-none">0</span>
+                                        <span id="modal-odp-badge" class="px-2 py-0.5 rounded-md text-xs font-bold uppercase shadow-sm">Level</span>
+                                    </div>
+                                    <div class="w-full bg-gray-100 rounded-full h-2 mb-1.5 overflow-hidden shadow-inner">
+                                        <div id="modal-odp-bar" class="h-2 rounded-full transition-all duration-1000 w-0"></div>
+                                    </div>
+                                    <p id="modal-odp-interp" class="text-xs text-muted mt-2 leading-relaxed">Interpretasi ODP</p>
+                                </div>
+
+                                <!-- GWP Card -->
+                                <div class="bg-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-border relative overflow-hidden group">
+                                    <div class="absolute top-0 right-0 w-16 h-16 bg-orange-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-navy flex flex-wrap items-center gap-1.5 text-sm sm:text-base">
+                                            <i class="fa-solid fa-temperature-arrow-up text-orange-500"></i>
+                                            <span id="ui-gwp-title">Global Warming Potential</span>
+                                            <span id="ui-gwp-unit" class="text-xs font-normal text-muted">(GWP)</span>
+                                        </h3>
+                                    </div>
+                                    <div class="flex items-end gap-2.5 mb-2">
+                                        <span id="modal-gwp-val" class="text-2xl sm:text-3xl font-black text-navy leading-none">0</span>
+                                        <span id="modal-gwp-badge" class="px-2 py-0.5 rounded-md text-xs font-bold uppercase shadow-sm">Level</span>
+                                    </div>
+                                    <div class="w-full bg-gray-100 rounded-full h-2 mb-1.5 overflow-hidden shadow-inner">
+                                        <div id="modal-gwp-bar" class="h-2 rounded-full transition-all duration-1000 w-0"></div>
+                                    </div>
+                                    <p id="modal-gwp-interp" class="text-xs text-muted mt-2 leading-relaxed">Interpretasi GWP</p>
+                                </div>
+                            </div>
+
+                            <!-- Dual Impact Summary -->
+                            <div class="bg-navy rounded-xl p-3.5 sm:p-4 text-center border-b-4 border-gold text-white relative overflow-hidden shadow-md">
+                                <i class="fa-solid fa-scale-balanced absolute text-white/5 text-5xl right-3 top-1/2 -translate-y-1/2"></i>
+                                <p id="ui-conclusion-title" class="text-[11px] uppercase tracking-wider text-blue-200 mb-1 font-semibold">Kesimpulan Dampak</p>
+                                <p id="modal-conclusion" class="text-xs sm:text-sm font-medium relative z-10 leading-relaxed">Kesimpulan</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <div class="bg-gray-50 px-5 py-3 sm:flex sm:flex-row-reverse border-t border-border flex-shrink-0">
+                        <button type="button" id="btn-compare" class="inline-flex w-full justify-center rounded-lg bg-gold px-4 py-2 text-sm font-bold text-navy shadow-sm hover:bg-yellow-500 sm:ml-3 sm:w-auto transition-colors items-center gap-2">
+                            <i class="fa-solid fa-code-compare"></i>
+                            <span id="ui-compare-btn">Bandingkan Bahan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL 2: COMPARE MODAL
+         ======================================================== -->
+    <div id="compare-modal" class="fixed inset-0 z-[60] hidden" aria-labelledby="compare-title" role="dialog" aria-modal="true">
+        <div class="modal-backdrop absolute inset-0 transition-opacity" onclick="closeModal('compare-modal')"></div>
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-4xl slide-up flex flex-col max-h-[90vh]">
+                    
+                    <div class="bg-navy px-5 py-4 flex justify-between items-center text-white flex-shrink-0 shadow-sm z-20">
+                        <h2 id="compare-title" class="text-xl font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-code-compare text-gold"></i>
+                            <span id="ui-compare-modal-title">Perbandingan BPO</span>
+                        </h2>
+                        <button type="button" class="bg-white/10 hover:bg-white/20 rounded-full w-8 h-8 flex items-center justify-center text-white transition-colors" onclick="closeModal('compare-modal')">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-5 overflow-y-auto flex-grow bg-surface">
+                        
+                        <!-- Compare Selector -->
+                        <div class="mb-6 flex flex-col sm:flex-row items-center gap-4 bg-white p-4 rounded-xl border border-border shadow-sm">
+                            <div class="flex-1 w-full">
+                                <label id="ui-comp-label-1" class="block text-xs font-semibold text-muted mb-1 uppercase">Bahan 1 (Terpilih)</label>
+                                <div id="comp-selected-1" class="font-bold text-navy text-lg bg-gray-50 p-2.5 rounded border border-gray-200 text-center">-</div>
+                            </div>
+                            <div id="ui-comp-vs" class="bg-gold text-navy rounded-full w-10 h-10 flex items-center justify-center font-black flex-shrink-0 shadow-md">VS</div>
+                            <div class="flex-1 w-full">
+                                <label id="ui-comp-label-2" class="block text-xs font-semibold text-muted mb-1 uppercase">Pilih Bahan 2</label>
+                                <select id="comp-select-2" class="w-full font-bold text-navy text-base bg-white p-2.5 rounded border border-gray-300 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition-colors text-center cursor-pointer">
+                                    <option value="">-- Pilih Bahan Pembanding --</option>
+                                    <!-- Options injected via JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Swipe Hint for Mobile -->
+                        <div class="sm:hidden text-xs text-muted flex items-center justify-center gap-2 mb-3 bg-blue-50 py-2 rounded-lg border border-blue-100">
+                            <i class="fa-solid fa-arrows-left-right text-blue-500"></i>
+                            <span id="ui-comp-swipe">Geser tabel ke samping</span>
+                        </div>
+
+                        <!-- Comparison Table -->
+                        <div id="compare-results" class="hidden overflow-x-auto bg-white border border-border rounded-xl shadow-sm">
+                            <table class="w-full text-left min-w-[600px] border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50 border-b border-border">
+                                        <th id="ui-th-indicator" class="px-4 py-3 font-semibold text-muted text-xs uppercase tracking-wider w-1/4">Indikator</th>
+                                        <th id="comp-name-1" class="px-4 py-3 font-bold text-navy text-base w-[37.5%] border-l border-border bg-blue-50/30 text-center">Bahan 1</th>
+                                        <th id="comp-name-2" class="px-4 py-3 font-bold text-navy text-base w-[37.5%] border-l border-border bg-orange-50/30 text-center">Bahan 2</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-border text-sm">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-3 font-semibold text-navy">
+                                            <i class="fa-solid fa-barcode text-gray-400 mr-2 w-4"></i>
+                                            <span id="ui-th-code">Kode ASHRAE</span>
+                                        </td>
+                                        <td id="comp-rnum-1" class="px-4 py-3 border-l border-border text-center font-mono text-sm font-bold text-muted"></td>
+                                        <td id="comp-rnum-2" class="px-4 py-3 border-l border-border text-center font-mono text-sm font-bold text-muted"></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-3 font-semibold text-navy">
+                                            <i class="fa-solid fa-tags text-gray-400 mr-2 w-4"></i>
+                                            <span id="ui-th-category">Kategori</span>
+                                        </td>
+                                        <td id="comp-group-1" class="px-4 py-3 border-l border-border text-center"></td>
+                                        <td id="comp-group-2" class="px-4 py-3 border-l border-border text-center"></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-3 font-semibold text-navy">
+                                            <i class="fa-solid fa-shield-halved text-blue-500 mr-2 w-4"></i>
+                                            <span id="ui-th-odp">ODP</span>
+                                            <span id="ui-th-odp-sub" class="text-[10px] font-normal text-muted block">Ozone Depletion</span>
+                                        </td>
+                                        <td id="comp-odp-1" class="px-4 py-3 border-l border-border text-center"></td>
+                                        <td id="comp-odp-2" class="px-4 py-3 border-l border-border text-center"></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-3 font-semibold text-navy">
+                                            <i class="fa-solid fa-temperature-arrow-up text-orange-500 mr-2 w-4"></i>
+                                            <span id="ui-th-gwp">GWP</span>
+                                            <span id="ui-th-gwp-sub" class="text-[10px] font-normal text-muted block">Global Warming</span>
+                                        </td>
+                                        <td id="comp-gwp-1" class="px-4 py-3 border-l border-border text-center"></td>
+                                        <td id="comp-gwp-2" class="px-4 py-3 border-l border-border text-center"></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors bg-gray-50/50">
+                                        <td class="px-4 py-3 font-semibold text-navy">
+                                            <i class="fa-solid fa-industry text-gray-500 mr-2 w-4"></i>
+                                            <span id="ui-th-uses">Penggunaan</span>
+                                        </td>
+                                        <td id="comp-uses-1" class="px-4 py-3 border-l border-border text-xs text-center"></td>
+                                        <td id="comp-uses-2" class="px-4 py-3 border-l border-border text-xs text-center"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL 3: WELCOME / ONBOARDING POP-UP WITH MODULE HERO
+         ======================================================== -->
+    <div id="welcome-modal" class="fixed inset-0 z-[70] hidden" aria-labelledby="welcome-hero-title" role="dialog" aria-modal="true">
+        <div class="modal-backdrop absolute inset-0 transition-opacity" onclick="dismissWelcomeModal()"></div>
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full max-w-xl slide-up border border-gray-100 flex flex-col max-h-[92vh]">
+                    
+                    <!-- HERO SECTION: Judul & Deskripsi Modul -->
+                    <div class="bg-gradient-to-br from-navy via-[#0e4482] to-[#072547] px-6 py-7 sm:px-8 sm:py-8 text-white relative overflow-hidden border-b-4 border-gold flex-shrink-0">
+                        <!-- Decorative Blurred Orbs -->
+                        <div class="absolute -top-12 -right-12 w-40 h-40 bg-gold/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="absolute -bottom-12 -left-12 w-44 h-44 bg-blue-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <!-- Language Switcher & Theme Toggle inside Welcome Modal -->
+                        <div class="relative z-20 flex items-center justify-end gap-2 mb-2">
+                            <div class="inline-flex items-center bg-white/10 backdrop-blur-sm p-0.5 rounded-full border border-white/20">
+                                <button type="button" id="modal-lang-btn-id" onclick="setLanguage('id')" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-all bg-gold text-navy shadow-sm">
+                                    🇮🇩 ID
+                                </button>
+                                <button type="button" id="modal-lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-all text-white/80 hover:text-white">
+                                    🇬🇧 EN
+                                </button>
+                            </div>
+                            <button type="button" id="modal-theme-toggle-btn" onclick="toggleTheme()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all focus:outline-none" title="Ganti Mode Gelap / Terang" aria-label="Toggle Dark/Light Mode">
+                                <i id="modal-theme-toggle-icon" class="fa-solid fa-moon text-xs"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <h1 id="welcome-hero-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                                BPO Explorer
+                            </h1>
+                            <p id="welcome-hero-desc" class="text-xs sm:text-sm text-blue-100/95 leading-relaxed max-w-lg">
+                                Media pembelajaran interaktif untuk mengenali berbagai golongan Bahan Perusak Ozon (BPO) dan HFC, memahami karakteristik penggunaannya di industri, serta menginterpretasikan dampak lingkungannya melalui indikator ODP (Ozon) dan GWP (Iklim).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- BODY CONTENT: Syarat Penyelesaian & Langkah Eksplorasi -->
+                    <div class="p-5 sm:p-6 bg-surface overflow-y-auto space-y-4">
+                        <div class="bg-white p-4 rounded-xl border-l-4 border-gold shadow-sm">
+                            <p class="text-xs font-bold uppercase tracking-wider text-navy mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullseye text-gold"></i>
+                                <span id="welcome-req-title">Syarat Melanjutkan Materi</span>
+                            </p>
+                            <p id="welcome-req-text" class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                Anda harus mengeksplorasi minimal <strong class="text-navy underline decoration-gold decoration-2">8 zat</strong> untuk dapat melanjutkan ke tahap pembelajaran berikutnya.
+                            </p>
+                        </div>
+
+                        <div id="welcome-steps-list" class="space-y-2.5 text-xs text-muted px-1">
+                            <!-- Steps injected from JSON -->
+                        </div>
+                    </div>
+
+                    <!-- FOOTER ACTION -->
+                    <div class="bg-white px-6 py-4 border-t border-border flex justify-center flex-shrink-0">
+                        <button type="button" onclick="dismissWelcomeModal()" class="w-full inline-flex justify-center items-center gap-2 rounded-xl bg-navy hover:bg-[#154d8c] px-5 py-3 text-sm font-bold text-white shadow-md transition-all">
+                            <span id="welcome-start-btn">Mulai Eksplorasi</span>
+                            <i class="fa-solid fa-arrow-right text-gold"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // KONFIGURASI BAHASA & TEMA DEFAULT (DEFAULT LANGUAGE & THEME VARIABLES)
+        // Ubah DEFAULT_LANGUAGE menjadi 'id' (Bahasa Indonesia) atau 'en' (English)
+        // Ubah DEFAULT_THEME menjadi 'light' (Mode Terang - Default) atau 'dark' (Mode Gelap)
+        // ============================================================================
+        let DEFAULT_LANGUAGE = 'en';
+        let currentLanguage = 'en';
+        let DEFAULT_THEME = 'light';
+        let currentTheme = 'light';
+
+        // Default Fallback Data Dwibahasa (Digunakan otomatis jika file dibuka langsung via file:// tanpa web server)
+        const DEFAULT_BPO_JSON = {
+            "config": {
+                "defaultLanguage": "en",
+                "defaultTheme": "light",
+                "requiredSubstances": 8,
+                "thresholds": {
+                    "odp": { "low": 0.1, "medium": 1.0 },
+                    "gwp": { "low": 10, "medium": 1000 }
+                }
+            },
+            "locales": {
+                "id": {
+                    "ui": {
+                        "pageTitle": "BPO Explorer - Interactive Periodic Table",
+                        "moduleTitle": "BPO Explorer",
+                        "moduleDescription": "Pilih salah satu golongan Bahan Perusak Ozon (BPO) atau HFC di bawah ini untuk melihat daftar bahan beserta dampak lingkungannya secara mendetail.",
+                        "welcomeModal": {
+                            "heroBadge": "eLearning Green Customs • Kementerian Keuangan RI",
+                            "heroTitle": "BPO Explorer",
+                            "heroSubtitle": "Interactive Periodic Table of BPO & HFC",
+                            "heroDescription": "Media pembelajaran interaktif untuk mengenali berbagai golongan Bahan Perusak Ozon (BPO) dan HFC, memahami karakteristik penggunaannya di industri, serta menginterpretasikan dampak lingkungannya melalui indikator ODP (Ozon) dan GWP (Iklim).",
+                            "requirementTitle": "Syarat Melanjutkan Materi",
+                            "requirementText": "Anda harus mengeksplorasi minimal <strong class=\"text-navy underline decoration-gold decoration-2\">{required} zat</strong> untuk dapat melanjutkan ke tahap pembelajaran berikutnya.",
+                            "steps": [
+                                "Pilih salah satu <strong>golongan kategori BPO atau HFC</strong> pada halaman utama.",
+                                "Klik pada <strong>kartu zat</strong> untuk mempelajari karakteristik serta nilai <strong>ODP</strong> dan <strong>GWP</strong>-nya.",
+                                "Pelajari minimal <strong>{required} zat</strong> hingga <em>Progress Bar</em> mencapai <strong>100%</strong>."
+                            ],
+                            "startButton": "Mulai Eksplorasi"
+                        },
+                        "progress": {
+                            "inProgressTitle": "Progres Belajar: {visited} / {required} Zat Wajib ({percent}%)",
+                            "completedTitle": "Target Tercapai: {visited} / {required} Zat Wajib (100%)",
+                            "inProgressSubtext": "Eksplorasi <strong>{remaining} zat lagi</strong> untuk membuka tahap berikutnya.",
+                            "completedSubtext": "Syarat minimal {required} zat terpenuhi ({visited}/{total} total zat). Anda dapat melanjutkan ke tahap berikutnya!",
+                            "infoTooltip": "Informasi Modul & Syarat Penyelesaian"
+                        },
+                        "navigation": {
+                            "categoriesTab": "Golongan BPO & HFC",
+                            "backToCategories": "Kembali ke Kategori",
+                            "selectSubstanceHint": "Pilih bahan untuk melihat detailnya",
+                            "substanceCountUnit": "Bahan",
+                            "emptyCategory": "Belum ada data untuk kategori ini."
+                        },
+                        "levels": {
+                            "zero": "Nol",
+                            "low": "Rendah",
+                            "medium": "Sedang",
+                            "high": "Tinggi"
+                        },
+                        "profileModal": {
+                            "ashraeLabel": "ASHRAE No.",
+                            "formulaLabel": "Rumus Kimia",
+                            "usesLabel": "Penggunaan Utama",
+                            "hfcAlertTitle": "Catatan:",
+                            "hfcAlertText": "HFC bukan BPO karena tidak merusak ozon (ODP = 0). Namun, beberapa HFC dikendalikan karena memiliki potensi pemanasan global (GWP) yang sangat tinggi.",
+                            "odpTitle": "Ozone Depletion Potential",
+                            "odpUnit": "(ODP)",
+                            "odpInterpTemplate": "Memiliki potensi perusakan ozon tingkat <strong>{level}</strong> relatif terhadap CFC-11.",
+                            "gwpTitle": "Global Warming Potential",
+                            "gwpUnit": "(GWP)",
+                            "gwpInterpTemplate": "Memiliki potensi pemanasan global tingkat <strong>{level}</strong> relatif terhadap CO2.",
+                            "conclusionTitle": "Kesimpulan Dampak",
+                            "compareButton": "Bandingkan Bahan",
+                            "dualInterpretations": {
+                                "zeroOdp": "Bahan ini <strong>tidak merusak ozon</strong>, namun dampak pemanasan globalnya perlu dievaluasi berdasarkan nilai GWP-nya.",
+                                "lowBoth": "Dampak lingkungan relatif terkelola, namun tetap dalam pengawasan.",
+                                "highBoth": "<strong>PERHATIAN:</strong> Bahan ini sangat merusak lapisan ozon sekaligus memicu pemanasan global secara signifikan.",
+                                "highOdp": "Fokus utama pada bahan ini adalah dampaknya yang parah terhadap <strong>Kerusakan Ozon</strong>.",
+                                "highGwp": "Walaupun potensi rusak ozonnya tidak maksimal, bahan ini sangat memicu <strong>Pemanasan Global</strong>.",
+                                "default": "Perlu pertimbangan matang antara manfaat teknis dan dampak lingkungannya."
+                            }
+                        },
+                        "compareModal": {
+                            "title": "Perbandingan BPO",
+                            "selected1Label": "Bahan 1 (Terpilih)",
+                            "vsLabel": "VS",
+                            "select2Label": "Pilih Bahan 2",
+                            "select2Placeholder": "-- Pilih Bahan Pembanding --",
+                            "swipeHint": "Geser tabel ke samping",
+                            "tableHeaders": {
+                                "indicator": "Indikator",
+                                "code": "Kode ASHRAE",
+                                "category": "Kategori",
+                                "odp": "ODP",
+                                "odpSub": "Ozone Depletion",
+                                "gwp": "GWP",
+                                "gwpSub": "Global Warming",
+                                "uses": "Penggunaan"
+                            }
+                        },
+                        "quadrantSection": {
+                            "navLabel": "Matriks Kuadran ODP vs GWP",
+                            "badge": "Pemetaan Risiko Lingkungan",
+                            "title": "Matriks Kuadran ODP vs GWP",
+                            "subtitle": "Pemetaan posisi zat berdasarkan tingkat Ozone Depletion Potential (ODP) dan Global Warming Potential (GWP) ke dalam 4 kuadran risiko lingkungan. Klik nama zat untuk melihat detailnya.",
+                            "filterCore": "15 Zat Utama Modul",
+                            "filterAll": "Semua (+30 Refrigeran)",
+                            "axisHigh": "Sumbu GWP Tinggi (> 1.000)",
+                            "axisLow": "Sumbu GWP Rendah / Sedang (≤ 1.000)",
+                            "q1Badge": "Kuadran I • Risiko Ganda",
+                            "q1Title": "Kuadran I: ODP Tinggi/Sedang & GWP Tinggi",
+                            "q1Desc": "Ancaman ganda ekstrem: merusak lapisan ozon secara signifikan sekaligus memicu pemanasan global tinggi (GWP > 1.000).",
+                            "q2Badge": "Kuadran II • Risiko Ozon",
+                            "q2Title": "Kuadran II: ODP Tinggi/Sedang & GWP Rendah/Sedang",
+                            "q2Desc": "Fokus ancaman utama pada penipisan lapisan pelindung ozon stratosfer dengan GWP relatif rendah hingga sedang (GWP ≤ 1.000).",
+                            "q3Badge": "Kuadran III • Risiko Iklim",
+                            "q3Title": "Kuadran III: ODP Nol/Rendah & GWP Tinggi",
+                            "q3Desc": "Aman atau berdampak rendah bagi ozon (ODP ≤ 0,1), namun memicu pemanasan iklim global secara signifikan (GWP > 1.000).",
+                            "q4Badge": "Kuadran IV • Risiko Terkelola",
+                            "q4Title": "Kuadran IV: ODP Nol/Rendah & GWP Rendah/Sedang",
+                            "q4Desc": "Profil risiko relatif paling ramah lingkungan di kedua indikator (ODP ≤ 0,1 dan GWP ≤ 1.000).",
+                            "countUnit": "Zat",
+                            "emptyMessage": "Tidak ada zat pada kuadran ini."
+                        },
+                        "refrigerantSection": {
+                            "navLabel": "Skor ODP & GWP Refrigeran",
+                            "badge": "Tabel Referensi Komparatif",
+                            "title": "ODP & GWP Score dari Beberapa Refrigerant",
+                            "subtitle": "Perbandingan nilai Ozone Depletion Potential (ODP), Global Warming Potential (GWP), tipe senyawa, serta kelas keamanan ASHRAE dari 30 jenis refrigeran.",
+                            "searchPlaceholder": "Cari kode refrigeran, nama/aplikasi, tipe, atau kelas ASHRAE (misal: R32, CO2, Natural, A2L)...",
+                            "sortLabel": "Urutkan:",
+                            "sortOptions": {
+                                "default": "Urutan Tabel Referensi",
+                                "gwpDesc": "GWP: Tertinggi ke Terendah",
+                                "gwpAsc": "GWP: Terendah ke Tertinggi",
+                                "odpDesc": "ODP: Tertinggi ke Terendah"
+                            },
+                            "filterAll": "Semua Tipe",
+                            "emptyMessage": "Tidak ada refrigeran yang sesuai dengan pencarian/filter.",
+                            "headers": {
+                                "refrigerant": "Refrigerant",
+                                "commonName": "Nama Umum / Aplikasi",
+                                "type": "Tipe",
+                                "safetyClass": "Kelas Keamanan ASHRAE",
+                                "gwp": "GWP Score",
+                                "odp": "ODP Score"
+                            },
+                            "safetyLegendTitle": "Keterangan Kelas Keamanan ASHRAE 34:",
+                            "safetyLegendItems": [
+                                "<strong>A1:</strong> Toksisitas rendah, tidak mudah terbakar",
+                                "<strong>A2L:</strong> Toksisitas rendah, daya bakar sangat rendah (mildly flammable)",
+                                "<strong>A2:</strong> Toksisitas rendah, mudah terbakar",
+                                "<strong>A3:</strong> Toksisitas rendah, sangat mudah terbakar (flammable)",
+                                "<strong>B1:</strong> Toksisitas lebih tinggi, tidak mudah terbakar",
+                                "<strong>B2L:</strong> Toksisitas lebih tinggi, daya bakar sangat rendah"
+                            ]
+                        }
+                    },
+                    "categories": [
+                        { "id": "CFC", "name": "CFC", "desc": "Chlorofluorocarbon", "icon": "fa-spray-can", "color": "text-blue-600", "bg": "bg-blue-100" },
+                        { "id": "HCFC", "name": "HCFC", "desc": "Hydrochlorofluorocarbon", "icon": "fa-snowflake", "color": "text-cyan-600", "bg": "bg-cyan-100" },
+                        { "id": "Halon", "name": "Halon", "desc": "Keluarga Halon", "icon": "fa-fire-extinguisher", "color": "text-red-600", "bg": "bg-red-100" },
+                        { "id": "Methyl Bromide", "name": "Methyl Bromide", "desc": "Metil Bromida", "icon": "fa-wheat-awn", "color": "text-yellow-600", "bg": "bg-yellow-100" },
+                        { "id": "Carbon Tetrachloride", "name": "Carbon Tetrachloride", "desc": "Karbon Tetraklorida", "icon": "fa-flask", "color": "text-purple-600", "bg": "bg-purple-100" },
+                        { "id": "Methyl Chloroform", "name": "Methyl Chloroform", "desc": "Metil Kloroform", "icon": "fa-bottle-droplet", "color": "text-teal-600", "bg": "bg-teal-100" },
+                        { "id": "HFC", "name": "HFC", "desc": "Hydrofluorocarbon", "icon": "fa-temperature-half", "color": "text-orange-600", "bg": "bg-orange-100", "note": "(Bukan perusak ozon, berpotensi pemanasan global)" }
+                    ],
+                    "substances": [
+                        { "id": "cfc-11", "group": "CFC", "name": "CFC-11", "rNumber": "R-11", "commonName": "Trichlorofluoromethane", "formula": "CCl3F", "uses": "Busa pengembang (foam blowing), refrigeran sentral, aerosol.", "odp": 1.0, "gwp": 4750, "icon": "fa-spray-can", "color": "from-blue-400 to-blue-600", "text": "text-blue-100" },
+                        { "id": "cfc-12", "group": "CFC", "name": "CFC-12", "rNumber": "R-12", "commonName": "Dichlorodifluoromethane", "formula": "CCl2F2", "uses": "Refrigeran (AC mobil lama, kulkas), propelan aerosol.", "odp": 1.0, "gwp": 10900, "icon": "fa-snowflake", "color": "from-blue-500 to-blue-700", "text": "text-blue-100" },
+                        { "id": "cfc-113", "group": "CFC", "name": "CFC-113", "rNumber": "R-113", "commonName": "1,1,2-Trichloro-1,2,2-trifluoroethane", "formula": "C2Cl3F3", "uses": "Pelarut pembersih papan sirkuit elektronik & instrumen presisi.", "odp": 0.8, "gwp": 6130, "icon": "fa-microchip", "color": "from-blue-600 to-indigo-700", "text": "text-blue-100" },
+                        { "id": "hcfc-22", "group": "HCFC", "name": "HCFC-22", "rNumber": "R-22", "commonName": "Chlorodifluoromethane", "formula": "CHClF2", "uses": "Refrigeran (AC split rumah tangga, pendingin komersial).", "odp": 0.055, "gwp": 1760, "icon": "fa-fan", "color": "from-cyan-400 to-cyan-600", "text": "text-cyan-100" },
+                        { "id": "hcfc-141b", "group": "HCFC", "name": "HCFC-141b", "rNumber": "R-141b", "commonName": "Dichlorofluoroethane", "formula": "C2H3Cl2F", "uses": "Bahan pengembang busa (foam blowing agent) pengganti CFC-11.", "odp": 0.11, "gwp": 725, "icon": "fa-cubes", "color": "from-cyan-500 to-cyan-700", "text": "text-cyan-100" },
+                        { "id": "hcfc-142b", "group": "HCFC", "name": "HCFC-142b", "rNumber": "R-142b", "commonName": "1-Chloro-1,1-difluoroethane", "formula": "C2H3ClF2", "uses": "Campuran gas refrigeran & pengembang busa polistirena (XPS).", "odp": 0.065, "gwp": 2310, "icon": "fa-layer-group", "color": "from-cyan-600 to-sky-700", "text": "text-cyan-100" },
+                        { "id": "halon-1211", "group": "Halon", "name": "Halon-1211", "rNumber": "R-12B1", "commonName": "Bromochlorodifluoromethane", "formula": "CBrClF2", "uses": "Alat pemadam api ringan (APAR) portabel penerbangan & militer.", "odp": 3.0, "gwp": 1890, "icon": "fa-plane-up", "color": "from-red-400 to-rose-600", "text": "text-red-100" },
+                        { "id": "halon-1301", "group": "Halon", "name": "Halon-1301", "rNumber": "R-13B1", "commonName": "Bromotrifluoromethane", "formula": "CBrF3", "uses": "Sistem pemadam kebakaran total flooding (ruang server, pesawat).", "odp": 10.0, "gwp": 7140, "icon": "fa-fire-extinguisher", "color": "from-red-400 to-red-600", "text": "text-red-100" },
+                        { "id": "halon-2402", "group": "Halon", "name": "Halon-2402", "rNumber": "R-114B2", "commonName": "1,2-Dibromotetrafluoroethane", "formula": "C2Br2F4", "uses": "Sistem pemadam kebakaran instalasi industri berat & militer.", "odp": 6.0, "gwp": 1640, "icon": "fa-shield-halved", "color": "from-red-600 to-red-800", "text": "text-red-100" },
+                        { "id": "ch3br", "group": "Methyl Bromide", "name": "Methyl Bromide", "rNumber": "R-20B1", "commonName": "Metil Bromida", "formula": "CH3Br", "uses": "Fumigasi tanah pertanian, karantina, dan pra-pengapalan.", "odp": 0.6, "gwp": 5, "icon": "fa-wheat-awn", "color": "from-yellow-400 to-yellow-600", "text": "text-yellow-100" },
+                        { "id": "ccl4", "group": "Carbon Tetrachloride", "name": "Carbon Tetrachloride", "rNumber": "R-10", "commonName": "Karbon Tetraklorida", "formula": "CCl4", "uses": "Pelarut industri, bahan baku produksi CFC.", "odp": 1.1, "gwp": 1400, "icon": "fa-flask", "color": "from-purple-400 to-purple-600", "text": "text-purple-100" },
+                        { "id": "ch3ccl3", "group": "Methyl Chloroform", "name": "Methyl Chloroform", "rNumber": "R-140a", "commonName": "Metil Kloroform", "formula": "CH3CCl3", "uses": "Pelarut pembersih logam dan presisi.", "odp": 0.1, "gwp": 146, "icon": "fa-brush", "color": "from-teal-400 to-teal-600", "text": "text-teal-100" },
+                        { "id": "hfc-134a", "group": "HFC", "name": "HFC-134a", "rNumber": "R-134a", "commonName": "Tetrafluoroethane", "formula": "CH2FCF3", "uses": "Refrigeran AC mobil modern, lemari es (pengganti CFC-12).", "odp": 0, "gwp": 1430, "icon": "fa-car-side", "color": "from-orange-400 to-orange-600", "text": "text-orange-100" },
+                        { "id": "hfc-32", "group": "HFC", "name": "HFC-32", "rNumber": "R-32", "commonName": "Difluoromethane", "formula": "CH2F2", "uses": "Refrigeran AC hunian teknologi inverter efisiensi tinggi.", "odp": 0, "gwp": 675, "icon": "fa-bolt", "color": "from-amber-500 to-orange-600", "text": "text-orange-100" },
+                        { "id": "hfc-410a", "group": "HFC", "name": "HFC-410a", "rNumber": "R-410A", "commonName": "Campuran R-32 / R-125", "formula": "Campuran (Mixture)", "uses": "Refrigeran AC perumahan modern (pengganti HCFC-22).", "odp": 0, "gwp": 2088, "icon": "fa-house-chimney", "color": "from-orange-500 to-orange-700", "text": "text-orange-100" }
+                    ]
+                },
+                "en": {
+                    "ui": {
+                        "pageTitle": "BPO Explorer - Interactive Periodic Table",
+                        "moduleTitle": "ODS & HFC Explorer",
+                        "moduleDescription": "Select one of the Ozone Depleting Substances (ODS) or HFC groups below to explore the substances and their environmental impacts in detail.",
+                        "welcomeModal": {
+                            "heroBadge": "Green Customs eLearning • Ministry of Finance of the Republic of Indonesia",
+                            "heroTitle": "ODS & HFC Explorer",
+                            "heroSubtitle": "Interactive Periodic Table of ODS & HFC",
+                            "heroDescription": "An interactive learning tool to recognize major groups of Ozone Depleting Substances (ODS) and HFCs, understand their industrial applications, and interpret their environmental impacts through ODP (Ozone) and GWP (Climate) indicators.",
+                            "requirementTitle": "Completion Requirement",
+                            "requirementText": "You must explore at least <strong class=\"text-navy underline decoration-gold decoration-2\">{required} substances</strong> to unlock and proceed to the next learning stage.",
+                            "steps": [
+                                "Select one of the <strong>ODS or HFC category groups</strong> on the main page.",
+                                "Click on a <strong>substance card</strong> to study its characteristics as well as its <strong>ODP</strong> and <strong>GWP</strong> scores.",
+                                "Explore at least <strong>{required} substances</strong> until the <em>Progress Bar</em> reaches <strong>100%</strong>."
+                            ],
+                            "startButton": "Start Exploring"
+                        },
+                        "progress": {
+                            "inProgressTitle": "Learning Progress: {visited} / {required} Required Substances ({percent}%)",
+                            "completedTitle": "Target Reached: {visited} / {required} Required Substances (100%)",
+                            "inProgressSubtext": "Explore <strong>{remaining} more substance(s)</strong> to unlock the next stage.",
+                            "completedSubtext": "Minimum requirement of {required} substances met ({visited}/{total} total). You may proceed to the next stage!",
+                            "infoTooltip": "Module Information & Completion Requirements"
+                        },
+                        "navigation": {
+                            "categoriesTab": "ODS & HFC Groups",
+                            "backToCategories": "Back to Categories",
+                            "selectSubstanceHint": "Select a substance to view its details",
+                            "substanceCountUnit": "Substances",
+                            "emptyCategory": "No data available for this category."
+                        },
+                        "levels": {
+                            "zero": "Zero",
+                            "low": "Low",
+                            "medium": "Medium",
+                            "high": "High"
+                        },
+                        "profileModal": {
+                            "ashraeLabel": "ASHRAE No.",
+                            "formulaLabel": "Chemical Formula",
+                            "usesLabel": "Primary Uses",
+                            "hfcAlertTitle": "Pedagogical Note:",
+                            "hfcAlertText": "HFCs are not ODS because they do not deplete the ozone layer (ODP = 0). However, many HFCs are controlled under the Kigali Amendment due to their high Global Warming Potential (GWP).",
+                            "odpTitle": "Ozone Depletion Potential",
+                            "odpUnit": "(ODP)",
+                            "odpInterpTemplate": "Has a <strong>{level}</strong> ozone depletion potential relative to CFC-11.",
+                            "gwpTitle": "Global Warming Potential",
+                            "gwpUnit": "(GWP)",
+                            "gwpInterpTemplate": "Has a <strong>{level}</strong> global warming potential relative to CO2.",
+                            "conclusionTitle": "Impact Conclusion",
+                            "compareButton": "Compare Substances",
+                            "dualInterpretations": {
+                                "zeroOdp": "This substance <strong>does not deplete the ozone layer</strong>, but its climate impact must be evaluated based on its GWP score.",
+                                "lowBoth": "Relatively manageable environmental impact, though still subject to monitoring.",
+                                "highBoth": "<strong>WARNING:</strong> This substance severely depletes the ozone layer while also driving significant global warming.",
+                                "highOdp": "The primary concern for this substance is its severe impact on <strong>Ozone Depletion</strong>.",
+                                "highGwp": "Although its ozone depletion potential is low, this substance strongly drives <strong>Global Warming</strong>.",
+                                "default": "Requires careful consideration between technical utility and environmental impact."
+                            }
+                        },
+                        "compareModal": {
+                            "title": "Substance Comparison",
+                            "selected1Label": "Substance 1 (Selected)",
+                            "vsLabel": "VS",
+                            "select2Label": "Select Substance 2",
+                            "select2Placeholder": "-- Select Substance to Compare --",
+                            "swipeHint": "Swipe table horizontally",
+                            "tableHeaders": {
+                                "indicator": "Indicator",
+                                "code": "ASHRAE Code",
+                                "category": "Category",
+                                "odp": "ODP",
+                                "odpSub": "Ozone Depletion",
+                                "gwp": "GWP",
+                                "gwpSub": "Global Warming",
+                                "uses": "Primary Uses"
+                            }
+                        },
+                        "quadrantSection": {
+                            "navLabel": "ODP vs GWP Quadrant Matrix",
+                            "badge": "Environmental Risk Mapping",
+                            "title": "ODP vs GWP Quadrant Matrix",
+                            "subtitle": "Mapping substances based on their Ozone Depletion Potential (ODP) and Global Warming Potential (GWP) into 4 environmental risk quadrants. Click any substance to view its details.",
+                            "filterCore": "15 Core Module Substances",
+                            "filterAll": "All (+30 Refrigerants)",
+                            "axisHigh": "High GWP Axis (> 1,000)",
+                            "axisLow": "Low / Medium GWP Axis (≤ 1,000)",
+                            "q1Badge": "Quadrant I • Dual Risk",
+                            "q1Title": "Quadrant I: High/Medium ODP & High GWP",
+                            "q1Desc": "Extreme dual threat: significantly depletes the ozone layer while also driving high global warming (GWP > 1,000).",
+                            "q2Badge": "Quadrant II • Ozone Risk",
+                            "q2Title": "Quadrant II: High/Medium ODP & Low/Medium GWP",
+                            "q2Desc": "Primary threat is stratospheric ozone layer depletion, with relatively low to moderate GWP (GWP ≤ 1,000).",
+                            "q3Badge": "Quadrant III • Climate Risk",
+                            "q3Title": "Quadrant III: Zero/Low ODP & High GWP",
+                            "q3Desc": "Safe or low impact on the ozone layer (ODP ≤ 0.1), but significantly drives global climate warming (GWP > 1,000).",
+                            "q4Badge": "Quadrant IV • Managed Risk",
+                            "q4Title": "Quadrant IV: Zero/Low ODP & Low/Medium GWP",
+                            "q4Desc": "Relatively the most environmentally friendly risk profile across both indicators (ODP ≤ 0.1 and GWP ≤ 1,000).",
+                            "countUnit": "Substances",
+                            "emptyMessage": "No substances in this quadrant."
+                        },
+                        "refrigerantSection": {
+                            "navLabel": "Refrigerant ODP & GWP Scores",
+                            "badge": "Comparative Reference Table",
+                            "title": "ODP & GWP Scores of Common Refrigerants",
+                            "subtitle": "Comparison of Ozone Depletion Potential (ODP), Global Warming Potential (GWP), chemical family type, and ASHRAE safety classification across 30 refrigerants.",
+                            "searchPlaceholder": "Search refrigerant code, common name/application, type, or ASHRAE class (e.g., R32, CO2, Natural, A2L)...",
+                            "sortLabel": "Sort by:",
+                            "sortOptions": {
+                                "default": "Reference Table Order",
+                                "gwpDesc": "GWP: Highest to Lowest",
+                                "gwpAsc": "GWP: Lowest to Highest",
+                                "odpDesc": "ODP: Highest to Lowest"
+                            },
+                            "filterAll": "All Types",
+                            "emptyMessage": "No refrigerants match your search or filter.",
+                            "headers": {
+                                "refrigerant": "Refrigerant",
+                                "commonName": "Common Name / Application",
+                                "type": "Type",
+                                "safetyClass": "ASHRAE Safety Class",
+                                "gwp": "GWP Score",
+                                "odp": "ODP Score"
+                            },
+                            "safetyLegendTitle": "ASHRAE 34 Safety Classification Legend:",
+                            "safetyLegendItems": [
+                                "<strong>A1:</strong> Low toxicity, no flame propagation (non-flammable)",
+                                "<strong>A2L:</strong> Low toxicity, lower flammability (mildly flammable)",
+                                "<strong>A2:</strong> Low toxicity, flammable",
+                                "<strong>A3:</strong> Low toxicity, higher flammability",
+                                "<strong>B1:</strong> Higher toxicity, no flame propagation (non-flammable)",
+                                "<strong>B2L:</strong> Higher toxicity, lower flammability (mildly flammable)"
+                            ]
+                        }
+                    },
+                    "categories": [
+                        { "id": "CFC", "name": "CFC", "desc": "Chlorofluorocarbon", "icon": "fa-spray-can", "color": "text-blue-600", "bg": "bg-blue-100" },
+                        { "id": "HCFC", "name": "HCFC", "desc": "Hydrochlorofluorocarbon", "icon": "fa-snowflake", "color": "text-cyan-600", "bg": "bg-cyan-100" },
+                        { "id": "Halon", "name": "Halon", "desc": "Halon Family", "icon": "fa-fire-extinguisher", "color": "text-red-600", "bg": "bg-red-100" },
+                        { "id": "Methyl Bromide", "name": "Methyl Bromide", "desc": "Bromomethane", "icon": "fa-wheat-awn", "color": "text-yellow-600", "bg": "bg-yellow-100" },
+                        { "id": "Carbon Tetrachloride", "name": "Carbon Tetrachloride", "desc": "Tetrachloromethane", "icon": "fa-flask", "color": "text-purple-600", "bg": "bg-purple-100" },
+                        { "id": "Methyl Chloroform", "name": "Methyl Chloroform", "desc": "1,1,1-Trichloroethane", "icon": "fa-bottle-droplet", "color": "text-teal-600", "bg": "bg-teal-100" },
+                        { "id": "HFC", "name": "HFC", "desc": "Hydrofluorocarbon", "icon": "fa-temperature-half", "color": "text-orange-600", "bg": "bg-orange-100", "note": "(Non-ozone depleting, high global warming potential)" }
+                    ],
+                    "substances": [
+                        { "id": "cfc-11", "group": "CFC", "name": "CFC-11", "rNumber": "R-11", "commonName": "Trichlorofluoromethane", "formula": "CCl3F", "uses": "Foam blowing agent, centrifugal chillers, aerosol propellant.", "odp": 1.0, "gwp": 4750, "icon": "fa-spray-can", "color": "from-blue-400 to-blue-600", "text": "text-blue-100" },
+                        { "id": "cfc-12", "group": "CFC", "name": "CFC-12", "rNumber": "R-12", "commonName": "Dichlorodifluoromethane", "formula": "CCl2F2", "uses": "Refrigerant (older automotive AC, domestic refrigerators), aerosol propellant.", "odp": 1.0, "gwp": 10900, "icon": "fa-snowflake", "color": "from-blue-500 to-blue-700", "text": "text-blue-100" },
+                        { "id": "cfc-113", "group": "CFC", "name": "CFC-113", "rNumber": "R-113", "commonName": "1,1,2-Trichloro-1,2,2-trifluoroethane", "formula": "C2Cl3F3", "uses": "Cleaning solvent for electronic circuit boards and precision instruments.", "odp": 0.8, "gwp": 6130, "icon": "fa-microchip", "color": "from-blue-600 to-indigo-700", "text": "text-blue-100" },
+                        { "id": "hcfc-22", "group": "HCFC", "name": "HCFC-22", "rNumber": "R-22", "commonName": "Chlorodifluoromethane", "formula": "CHClF2", "uses": "Refrigerant (residential split AC, commercial refrigeration).", "odp": 0.055, "gwp": 1760, "icon": "fa-fan", "color": "from-cyan-400 to-cyan-600", "text": "text-cyan-100" },
+                        { "id": "hcfc-141b", "group": "HCFC", "name": "HCFC-141b", "rNumber": "R-141b", "commonName": "Dichlorofluoroethane", "formula": "C2H3Cl2F", "uses": "Foam blowing agent replacing CFC-11 and industrial solvent.", "odp": 0.11, "gwp": 725, "icon": "fa-cubes", "color": "from-cyan-500 to-cyan-700", "text": "text-cyan-100" },
+                        { "id": "hcfc-142b", "group": "HCFC", "name": "HCFC-142b", "rNumber": "R-142b", "commonName": "1-Chloro-1,1-difluoroethane", "formula": "C2H3ClF2", "uses": "Refrigerant blend component & extruded polystyrene (XPS) foam blowing agent.", "odp": 0.065, "gwp": 2310, "icon": "fa-layer-group", "color": "from-cyan-600 to-sky-700", "text": "text-cyan-100" },
+                        { "id": "halon-1211", "group": "Halon", "name": "Halon-1211", "rNumber": "R-12B1", "commonName": "Bromochlorodifluoromethane", "formula": "CBrClF2", "uses": "Portable fire extinguishers for aviation and military applications.", "odp": 3.0, "gwp": 1890, "icon": "fa-plane-up", "color": "from-red-400 to-rose-600", "text": "text-red-100" },
+                        { "id": "halon-1301", "group": "Halon", "name": "Halon-1301", "rNumber": "R-13B1", "commonName": "Bromotrifluoromethane", "formula": "CBrF3", "uses": "Total flooding fire suppression systems (server rooms, aircraft).", "odp": 10.0, "gwp": 7140, "icon": "fa-fire-extinguisher", "color": "from-red-400 to-red-600", "text": "text-red-100" },
+                        { "id": "halon-2402", "group": "Halon", "name": "Halon-2402", "rNumber": "R-114B2", "commonName": "1,2-Dibromotetrafluoroethane", "formula": "C2Br2F4", "uses": "Fire suppression systems in heavy industrial & military installations.", "odp": 6.0, "gwp": 1640, "icon": "fa-shield-halved", "color": "from-red-600 to-red-800", "text": "text-red-100" },
+                        { "id": "ch3br", "group": "Methyl Bromide", "name": "Methyl Bromide", "rNumber": "R-20B1", "commonName": "Bromomethane", "formula": "CH3Br", "uses": "Agricultural soil fumigation, quarantine, and pre-shipment treatment.", "odp": 0.6, "gwp": 5, "icon": "fa-wheat-awn", "color": "from-yellow-400 to-yellow-600", "text": "text-yellow-100" },
+                        { "id": "ccl4", "group": "Carbon Tetrachloride", "name": "Carbon Tetrachloride", "rNumber": "R-10", "commonName": "Tetrachloromethane", "formula": "CCl4", "uses": "Industrial solvent and chemical feedstock for CFC production.", "odp": 1.1, "gwp": 1400, "icon": "fa-flask", "color": "from-purple-400 to-purple-600", "text": "text-purple-100" },
+                        { "id": "ch3ccl3", "group": "Methyl Chloroform", "name": "Methyl Chloroform", "rNumber": "R-140a", "commonName": "1,1,1-Trichloroethane", "formula": "CH3CCl3", "uses": "Industrial metal degreasing and precision cleaning solvent.", "odp": 0.1, "gwp": 146, "icon": "fa-brush", "color": "from-teal-400 to-teal-600", "text": "text-teal-100" },
+                        { "id": "hfc-134a", "group": "HFC", "name": "HFC-134a", "rNumber": "R-134a", "commonName": "Tetrafluoroethane", "formula": "CH2FCF3", "uses": "Modern automotive air conditioning & domestic refrigeration (CFC-12 replacement).", "odp": 0, "gwp": 1430, "icon": "fa-car-side", "color": "from-orange-400 to-orange-600", "text": "text-orange-100" },
+                        { "id": "hfc-32", "group": "HFC", "name": "HFC-32", "rNumber": "R-32", "commonName": "Difluoromethane", "formula": "CH2F2", "uses": "High-efficiency residential inverter air conditioning refrigerant.", "odp": 0, "gwp": 675, "icon": "fa-bolt", "color": "from-amber-500 to-orange-600", "text": "text-orange-100" },
+                        { "id": "hfc-410a", "group": "HFC", "name": "HFC-410a", "rNumber": "R-410A", "commonName": "R-32 / R-125 Blend", "formula": "Mixture", "uses": "Modern residential & commercial air conditioning refrigerant (HCFC-22 replacement).", "odp": 0, "gwp": 2088, "icon": "fa-house-chimney", "color": "from-orange-500 to-orange-700", "text": "text-orange-100" }
+                    ]
+                }
+            },
+            "refrigerantScores": [
+                { "refrigerant": "R744", "commonName": "Carbon Dioxide (CO2)", "commonNameId": "Karbon Dioksida (CO2)", "type": "Natural", "safetyClass": "A1", "gwpDisplay": "1", "gwp": 1, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R717", "commonName": "Ammonia", "commonNameId": "Amonia (Ammonia)", "type": "Natural", "safetyClass": "B2L", "gwpDisplay": "~0", "gwp": 0, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R600a", "commonName": "Isobutane", "commonNameId": "Isobutana (Isobutane)", "type": "Hydrocarbon", "safetyClass": "A3", "gwpDisplay": "3", "gwp": 3, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R515B", "commonName": "Low GWP Chillers", "commonNameId": "Chiller GWP Rendah (Low GWP Chillers)", "type": "HFO Blend", "safetyClass": "A1", "gwpDisplay": "293", "gwp": 293, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R513A", "commonName": "Low GWP R134a Replacement", "commonNameId": "Pengganti R134a GWP Rendah", "type": "HFC/HFO Blend", "safetyClass": "A1", "gwpDisplay": "631", "gwp": 631, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R507", "commonName": "Commercial Refrigeration", "commonNameId": "Pendingin Komersial (Commercial Refrigeration)", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "3985", "gwp": 3985, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R466A", "commonName": "Non Flammable R410A Alternative", "commonNameId": "Alternatif R410A Tidak Mudah Terbakar", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "733", "gwp": 733, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R454B", "commonName": "R410A Replacement", "commonNameId": "Pengganti R410A (R410A Replacement)", "type": "HFC/HFO Blend", "safetyClass": "A2L", "gwpDisplay": "466", "gwp": 466, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R453A", "commonName": "Refrigeration Retrofit", "commonNameId": "Retrofit Sistem Pendingin", "type": "HFC/HFO Blend", "safetyClass": "A1", "gwpDisplay": "1765", "gwp": 1765, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R452A", "commonName": "Transport Refrigeration", "commonNameId": "Pendingin Transportasi (Transport Refrigeration)", "type": "HFC/HFO Blend", "safetyClass": "A1", "gwpDisplay": "2141", "gwp": 2141, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R449A", "commonName": "Lower GWP Refrigeration", "commonNameId": "Pendingin GWP Lebih Rendah", "type": "HFC/HFO Blend", "safetyClass": "A1", "gwpDisplay": "1397", "gwp": 1397, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R448A", "commonName": "Lower GWP Refrigeration", "commonNameId": "Pendingin GWP Lebih Rendah", "type": "HFC/HFO Blend", "safetyClass": "A1", "gwpDisplay": "1387", "gwp": 1387, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R438A", "commonName": "R22 Retrofit Refrigerant", "commonNameId": "Refrigeran Retrofit Pengganti R22", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "2265", "gwp": 2265, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R410A", "commonName": "Air Conditioning", "commonNameId": "Pendingin Ruangan (Air Conditioning)", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "2088", "gwp": 2088, "odpDisplay": "0", "odp": 0, "linkedSubstanceId": "hfc-410a" },
+                { "refrigerant": "R407F", "commonName": "Refrigeration Retrofit", "commonNameId": "Retrofit Sistem Pendingin", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "1824", "gwp": 1824, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R407C", "commonName": "Air Conditioning", "commonNameId": "Pendingin Ruangan (Air Conditioning)", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "1774", "gwp": 1774, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R407A", "commonName": "Refrigeration Retrofit", "commonNameId": "Retrofit Sistem Pendingin", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "2107", "gwp": 2107, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R404A", "commonName": "Commercial Refrigeration", "commonNameId": "Pendingin Komersial (Commercial Refrigeration)", "type": "HFC Blend", "safetyClass": "A1", "gwpDisplay": "3922", "gwp": 3922, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R32", "commonName": "Lower GWP Air Conditioning", "commonNameId": "AC GWP Lebih Rendah (Lower GWP AC)", "type": "HFC", "safetyClass": "A2L", "gwpDisplay": "675", "gwp": 675, "odpDisplay": "0", "odp": 0, "linkedSubstanceId": "hfc-32" },
+                { "refrigerant": "R290", "commonName": "Propane", "commonNameId": "Propana (Propane)", "type": "Hydrocarbon", "safetyClass": "A3", "gwpDisplay": "3", "gwp": 3, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R22", "commonName": "HCFC Retrofit / Air Conditioning", "commonNameId": "AC / Retrofit HCFC", "type": "HCFC", "safetyClass": "A1", "gwpDisplay": "1810", "gwp": 1810, "odpDisplay": "0.06", "odp": 0.06, "linkedSubstanceId": "hcfc-22" },
+                { "refrigerant": "R152a", "commonName": "Aerosol / Specialty Cooling", "commonNameId": "Aerosol / Pendingin Khusus", "type": "HFC", "safetyClass": "A2", "gwpDisplay": "124", "gwp": 124, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R143a", "commonName": "Low Temp Blend Component", "commonNameId": "Komponen Campuran Suhu Rendah", "type": "HFC", "safetyClass": "A2", "gwpDisplay": "4470", "gwp": 4470, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R134a", "commonName": "Medium Temp Refrigeration", "commonNameId": "Pendingin Suhu Menengah / AC Mobil", "type": "HFC", "safetyClass": "A1", "gwpDisplay": "1430", "gwp": 1430, "odpDisplay": "0", "odp": 0, "linkedSubstanceId": "hfc-134a" },
+                { "refrigerant": "R1270", "commonName": "Propylene", "commonNameId": "Propilena (Propylene)", "type": "Hydrocarbon", "safetyClass": "A3", "gwpDisplay": "2", "gwp": 2, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R1234ze", "commonName": "Low GWP Chillers", "commonNameId": "Chiller GWP Rendah (Low GWP Chillers)", "type": "HFO", "safetyClass": "A2L", "gwpDisplay": "<1", "gwp": 0.5, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R1234yf", "commonName": "Automotive / Low GWP", "commonNameId": "AC Otomotif / GWP Sangat Rendah", "type": "HFO", "safetyClass": "A2L", "gwpDisplay": "<1", "gwp": 0.5, "odpDisplay": "0", "odp": 0 },
+                { "refrigerant": "R123", "commonName": "Centrifugal Chillers", "commonNameId": "Chiller Sentrifugal (Centrifugal Chillers)", "type": "HCFC", "safetyClass": "B1", "gwpDisplay": "77", "gwp": 77, "odpDisplay": "0.01", "odp": 0.01 },
+                { "refrigerant": "R12", "commonName": "Dichlorodifluoromethane", "commonNameId": "Dichlorodifluoromethane (Freon-12)", "type": "CFC", "safetyClass": "A1", "gwpDisplay": "10900", "gwp": 10900, "odpDisplay": "1", "odp": 1, "linkedSubstanceId": "cfc-12" },
+                { "refrigerant": "R11", "commonName": "Trichlorofluoromethane", "commonNameId": "Trichlorofluoromethane (Freon-11)", "type": "CFC", "safetyClass": "A1", "gwpDisplay": "4750", "gwp": 4750, "odpDisplay": "1", "odp": 1, "linkedSubstanceId": "cfc-11" }
+            ]
+        };
+
+        let rawAppData = DEFAULT_BPO_JSON;
+        let REQUIRED_SUBSTANCES = 8;
+        let thresholds = { odp: { low: 0.1, medium: 1.0 }, gwp: { low: 10, medium: 1000 } };
+        let uiText = DEFAULT_BPO_JSON.locales.id.ui;
+        let categoriesData = [];
+        let bpoData = [];
+        let refrigerantScores = [];
+        let quadrantDatasetMode = 'core';
+        let selectedRefType = 'ALL';
+        let activeCategoryGroupId = null;
+        let currentRefModalCode = null;
+
+        let appState = { 
+            currentBpoId: null, 
+            visited: [],
+            welcomeShown: false
+        };
+
+        // ============================================================================
+        // Web Audio Synthesizer (Identical Audio Feedback with ozone-flip-cards)
+        // ============================================================================
+        let soundEnabled = false;
+        let audioCtx = null;
+        function playSound(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) audioCtx = new AudioContext();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                if (type === 'click' || type === 'flip') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(120, now + 0.12);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'complete') {
+                    const freqs = [523.25, 659.25, 783.99, 1046.50];
+                    freqs.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        const st = now + idx * 0.08;
+                        gain.gain.setValueAtTime(0.12, st);
+                        gain.gain.exponentialRampToValueAtTime(0.001, st + 0.35);
+                        osc.start(st);
+                        osc.stop(st + 0.35);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        /**
+         * Ambil nama/aplikasi refrigeran sesuai bahasa aktif
+         */
+        function getRefCommonName(item) {
+            if (currentLanguage === 'id' && item.commonNameId) {
+                return item.commonNameId;
+            }
+            return item.commonName;
+        }
+
+        /**
+         * Update tampilan tombol icon mode gelap / terang (Dark / Light Mode)
+         */
+        function updateThemeButtonsUI() {
+            const isDark = currentTheme === 'dark';
+            const btn = document.getElementById('theme-toggle-btn');
+            const icon = document.getElementById('theme-toggle-icon');
+            const modalBtn = document.getElementById('modal-theme-toggle-btn');
+            const modalIcon = document.getElementById('modal-theme-toggle-icon');
+
+            const tooltipText = currentLanguage === 'id'
+                ? (isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap')
+                : (isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+
+            if (icon) {
+                icon.className = isDark
+                    ? 'fa-solid fa-sun text-sm text-[#f5c45e]'
+                    : 'fa-solid fa-moon text-sm text-[#0b2a4a]';
+            }
+            if (modalIcon) {
+                modalIcon.className = isDark
+                    ? 'fa-solid fa-sun text-xs text-[#f5c45e]'
+                    : 'fa-solid fa-moon text-xs text-white';
+            }
+            if (btn) btn.title = tooltipText;
+            if (modalBtn) modalBtn.title = tooltipText;
+        }
+
+        /**
+         * Set tema tampilan ('light' atau 'dark')
+         */
+        function setTheme(theme) {
+            currentTheme = (theme === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            try {
+                localStorage.setItem('bpoExplorerTheme', currentTheme);
+                localStorage.setItem('ozone_flip_cards_theme', currentTheme);
+            } catch (e) {}
+            updateThemeButtonsUI();
+        }
+
+        /**
+         * Toggle antara Mode Terang ('light') dan Mode Gelap ('dark')
+         */
+        function toggleTheme() {
+            playSound('click');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+
+        /**
+         * Toggle cepat antara Bahasa Indonesia ('id') dan English ('en')
+         */
+        function toggleLanguage() {
+            playSound('click');
+            setLanguage(currentLanguage === 'id' ? 'en' : 'id');
+        }
+
+        /**
+         * Update tampilan tombol switcher bahasa (ID / EN)
+         */
+        function updateLanguageButtonsUI() {
+            const langLabel = document.getElementById('lang-label');
+            if (langLabel) langLabel.innerText = currentLanguage.toUpperCase();
+
+            const modalBtnId = document.getElementById('modal-lang-btn-id');
+            const modalBtnEn = document.getElementById('modal-lang-btn-en');
+
+            if (currentLanguage === 'id') {
+                if (modalBtnId) modalBtnId.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-all bg-gold text-navy shadow-sm";
+                if (modalBtnEn) modalBtnEn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-all text-white/80 hover:text-white";
+            } else {
+                if (modalBtnEn) modalBtnEn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-all bg-gold text-navy shadow-sm";
+                if (modalBtnId) modalBtnId.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition-all text-white/80 hover:text-white";
+            }
+
+            const guideBtnLabel = document.getElementById('btn-guide-label');
+            if (guideBtnLabel) {
+                guideBtnLabel.innerText = currentLanguage === 'id' ? 'Panduan' : 'Guide';
+            }
+
+            document.documentElement.lang = currentLanguage;
+            updateThemeButtonsUI();
+        }
+
+        /**
+         * Ganti bahasa secara dinamis ('id' atau 'en')
+         */
+        function setLanguage(lang) {
+            const supported = ['id', 'en'];
+            currentLanguage = supported.includes(lang) ? lang : DEFAULT_LANGUAGE;
+
+            const localeBundle = (rawAppData.locales && rawAppData.locales[currentLanguage])
+                ? rawAppData.locales[currentLanguage]
+                : DEFAULT_BPO_JSON.locales[currentLanguage];
+
+            if (localeBundle) {
+                if (localeBundle.ui) uiText = localeBundle.ui;
+                if (Array.isArray(localeBundle.categories)) categoriesData = localeBundle.categories;
+                if (Array.isArray(localeBundle.substances)) bpoData = localeBundle.substances;
+            }
+
+            updateLanguageButtonsUI();
+            applyUIText();
+            updateProgressUI();
+
+            // Re-render tampilan yang sedang aktif tanpa mereset posisi halaman
+            renderCategories();
+            if (activeCategoryGroupId && !document.getElementById('view-items').classList.contains('hidden')) {
+                const cat = categoriesData.find(c => c.id === activeCategoryGroupId);
+                if (cat) {
+                    document.getElementById('current-category-title').innerText = cat.name;
+                    document.getElementById('current-category-desc').innerText = uiText.navigation.selectSubstanceHint || cat.desc;
+                }
+                renderItems(activeCategoryGroupId);
+            }
+
+            // Jika modal profil atau perbandingan sedang terbuka, perbarui isinya ke bahasa baru
+            const profileModalOpen = !document.getElementById('profile-modal').classList.contains('hidden');
+            const compareModalOpen = !document.getElementById('compare-modal').classList.contains('hidden');
+
+            if (profileModalOpen && appState.currentBpoId) {
+                openProfile(appState.currentBpoId);
+            } else if (compareModalOpen && appState.currentBpoId) {
+                const selected2Val = document.getElementById('comp-select-2').value;
+                const item1 = bpoData.find(b => b.id === appState.currentBpoId);
+                if (item1) document.getElementById('comp-selected-1').innerText = item1.name;
+                const sel = document.getElementById('comp-select-2');
+                sel.innerHTML = `<option value="">${uiText.compareModal.select2Placeholder}</option>`;
+                bpoData.forEach(b => {
+                    if (b.id !== appState.currentBpoId) sel.innerHTML += `<option value="${b.id}">${b.name} (${b.group})</option>`;
+                });
+                if (selected2Val) {
+                    sel.value = selected2Val;
+                    sel.dispatchEvent(new Event('change'));
+                }
+            }
+        }
+
+        /**
+         * Load seluruh teks UI, konfigurasi, kategori, dan data zat dari bpo-data.json
+         */
+        async function loadAppData() {
+            let data = DEFAULT_BPO_JSON;
+            try {
+                const response = await (location.protocol==='file:'?Promise.resolve(new Response(JSON.stringify({
+  "config": {
+    "defaultLanguage": "en",
+    "defaultTheme": "light",
+    "requiredSubstances": 8,
+    "thresholds": {
+      "odp": {
+        "low": 0.1,
+        "medium": 1.0
+      },
+      "gwp": {
+        "low": 10,
+        "medium": 1000
+      }
+    }
+  },
+  "locales": {
+    "id": {
+      "ui": {
+        "pageTitle": "BPO Explorer - Interactive Periodic Table",
+        "moduleTitle": "BPO Explorer",
+        "moduleDescription": "Pilih salah satu golongan Bahan Perusak Ozon (BPO) atau HFC di bawah ini untuk melihat daftar bahan beserta dampak lingkungannya secara mendetail.",
+        "welcomeModal": {
+          "heroBadge": "eLearning Green Customs • Kementerian Keuangan RI",
+          "heroTitle": "BPO Explorer",
+          "heroSubtitle": "Interactive Periodic Table of BPO & HFC",
+          "heroDescription": "Media pembelajaran interaktif untuk mengenali berbagai golongan Bahan Perusak Ozon (BPO) dan HFC, memahami karakteristik penggunaannya di industri, serta menginterpretasikan dampak lingkungannya melalui indikator ODP (Ozon) dan GWP (Iklim).",
+          "requirementTitle": "Syarat Melanjutkan Materi",
+          "requirementText": "Anda harus mengeksplorasi minimal <strong class=\"text-navy underline decoration-gold decoration-2\">{required} zat</strong> untuk dapat melanjutkan ke tahap pembelajaran berikutnya.",
+          "steps": [
+            "Pilih salah satu <strong>golongan kategori BPO atau HFC</strong> pada halaman utama.",
+            "Klik pada <strong>kartu zat</strong> untuk mempelajari karakteristik serta nilai <strong>ODP</strong> dan <strong>GWP</strong>-nya.",
+            "Pelajari minimal <strong>{required} zat</strong> hingga <em>Progress Bar</em> mencapai <strong>100%</strong>."
+          ],
+          "startButton": "Mulai Eksplorasi"
+        },
+        "progress": {
+          "inProgressTitle": "Progres Belajar: {visited} / {required} Zat Wajib ({percent}%)",
+          "completedTitle": "Target Tercapai: {visited} / {required} Zat Wajib (100%)",
+          "inProgressSubtext": "Eksplorasi <strong>{remaining} zat lagi</strong> untuk membuka tahap berikutnya.",
+          "completedSubtext": "Syarat minimal {required} zat terpenuhi ({visited}/{total} total zat). Anda dapat melanjutkan ke tahap berikutnya!",
+          "infoTooltip": "Informasi Modul & Syarat Penyelesaian"
+        },
+        "navigation": {
+          "categoriesTab": "Golongan BPO & HFC",
+          "backToCategories": "Kembali ke Kategori",
+          "selectSubstanceHint": "Pilih bahan untuk melihat detailnya",
+          "substanceCountUnit": "Bahan",
+          "emptyCategory": "Belum ada data untuk kategori ini."
+        },
+        "levels": {
+          "zero": "Nol",
+          "low": "Rendah",
+          "medium": "Sedang",
+          "high": "Tinggi"
+        },
+        "profileModal": {
+          "ashraeLabel": "ASHRAE No.",
+          "formulaLabel": "Rumus Kimia",
+          "usesLabel": "Penggunaan Utama",
+          "hfcAlertTitle": "Catatan:",
+          "hfcAlertText": "HFC bukan BPO karena tidak merusak ozon (ODP = 0). Namun, beberapa HFC dikendalikan karena memiliki potensi pemanasan global (GWP) yang sangat tinggi.",
+          "odpTitle": "Ozone Depletion Potential",
+          "odpUnit": "(ODP)",
+          "odpInterpTemplate": "Memiliki potensi perusakan ozon tingkat <strong>{level}</strong> relatif terhadap CFC-11.",
+          "gwpTitle": "Global Warming Potential",
+          "gwpUnit": "(GWP)",
+          "gwpInterpTemplate": "Memiliki potensi pemanasan global tingkat <strong>{level}</strong> relatif terhadap CO2.",
+          "conclusionTitle": "Kesimpulan Dampak",
+          "compareButton": "Bandingkan Bahan",
+          "dualInterpretations": {
+            "zeroOdp": "Bahan ini <strong>tidak merusak ozon</strong>, namun dampak pemanasan globalnya perlu dievaluasi berdasarkan nilai GWP-nya.",
+            "lowBoth": "Dampak lingkungan relatif terkelola, namun tetap dalam pengawasan.",
+            "highBoth": "<strong>PERHATIAN:</strong> Bahan ini sangat merusak lapisan ozon sekaligus memicu pemanasan global secara signifikan.",
+            "highOdp": "Fokus utama pada bahan ini adalah dampaknya yang parah terhadap <strong>Kerusakan Ozon</strong>.",
+            "highGwp": "Walaupun potensi rusak ozonnya tidak maksimal, bahan ini sangat memicu <strong>Pemanasan Global</strong>.",
+            "default": "Perlu pertimbangan matang antara manfaat teknis dan dampak lingkungannya."
+          }
+        },
+        "compareModal": {
+          "title": "Perbandingan BPO",
+          "selected1Label": "Bahan 1 (Terpilih)",
+          "vsLabel": "VS",
+          "select2Label": "Pilih Bahan 2",
+          "select2Placeholder": "-- Pilih Bahan Pembanding --",
+          "swipeHint": "Geser tabel ke samping",
+          "tableHeaders": {
+            "indicator": "Indikator",
+            "code": "Kode ASHRAE",
+            "category": "Kategori",
+            "odp": "ODP",
+            "odpSub": "Ozone Depletion",
+            "gwp": "GWP",
+            "gwpSub": "Global Warming",
+            "uses": "Penggunaan"
+          }
+        },
+        "quadrantSection": {
+          "navLabel": "Matriks Kuadran ODP vs GWP",
+          "badge": "Pemetaan Risiko Lingkungan",
+          "title": "Matriks Kuadran ODP vs GWP",
+          "subtitle": "Pemetaan posisi zat berdasarkan tingkat Ozone Depletion Potential (ODP) dan Global Warming Potential (GWP) ke dalam 4 kuadran risiko lingkungan. Klik nama zat untuk melihat detailnya.",
+          "filterCore": "15 Zat Utama Modul",
+          "filterAll": "Semua (+30 Refrigeran)",
+          "axisLow": "Sumbu GWP Rendah / Sedang (≤ 1.000)",
+          "axisHigh": "Sumbu GWP Tinggi (> 1.000)",
+          "axisOdpHigh": "ODP Tinggi / Sedang (> 0,1)",
+          "axisOdpLow": "ODP Nol / Rendah (≤ 0,1)",
+          "q1Badge": "Kuadran I • Risiko Terkelola",
+          "q1Title": "Kuadran I: ODP Nol/Rendah & GWP Rendah/Sedang",
+          "q1Desc": "Profil risiko relatif paling ramah lingkungan di kedua indikator (ODP ≤ 0,1 dan GWP ≤ 1.000).",
+          "q2Badge": "Kuadran II • Risiko Ozon",
+          "q2Title": "Kuadran II: ODP Tinggi/Sedang & GWP Rendah/Sedang",
+          "q2Desc": "Fokus ancaman utama pada penipisan lapisan pelindung ozon stratosfer dengan GWP relatif rendah hingga sedang (GWP ≤ 1.000).",
+          "q3Badge": "Kuadran III • Risiko Iklim",
+          "q3Title": "Kuadran III: ODP Nol/Rendah & GWP Tinggi",
+          "q3Desc": "Aman atau berdampak rendah bagi ozon (ODP ≤ 0,1), namun memicu pemanasan iklim global secara signifikan (GWP > 1.000).",
+          "q4Badge": "Kuadran IV • Risiko Ganda",
+          "q4Title": "Kuadran IV: ODP Tinggi/Sedang & GWP Tinggi",
+          "q4Desc": "Ancaman ganda ekstrem: merusak lapisan ozon secara signifikan sekaligus memicu pemanasan global tinggi (GWP > 1.000).",
+          "countUnit": "Zat",
+          "emptyMessage": "Tidak ada zat pada kuadran ini."
+        },
+        "refrigerantSection": {
+          "navLabel": "Skor ODP & GWP Refrigeran",
+          "badge": "Tabel Referensi Komparatif",
+          "title": "ODP & GWP Score dari Beberapa Refrigerant",
+          "subtitle": "Perbandingan nilai Ozone Depletion Potential (ODP), Global Warming Potential (GWP), tipe senyawa, serta kelas keamanan ASHRAE dari 30 jenis refrigeran.",
+          "searchPlaceholder": "Cari kode refrigeran, nama/aplikasi, tipe, atau kelas ASHRAE (misal: R32, CO2, Natural, A2L)...",
+          "sortLabel": "Urutkan:",
+          "sortOptions": {
+            "default": "Urutan Tabel Referensi",
+            "gwpDesc": "GWP: Tertinggi ke Terendah",
+            "gwpAsc": "GWP: Terendah ke Tertinggi",
+            "odpDesc": "ODP: Tertinggi ke Terendah"
+          },
+          "filterAll": "Semua Tipe",
+          "emptyMessage": "Tidak ada refrigeran yang sesuai dengan pencarian/filter.",
+          "headers": {
+            "refrigerant": "Refrigerant",
+            "commonName": "Nama Umum / Aplikasi",
+            "type": "Tipe",
+            "safetyClass": "Kelas Keamanan ASHRAE",
+            "gwp": "GWP Score",
+            "odp": "ODP Score"
+          },
+          "safetyLegendTitle": "Keterangan Kelas Keamanan ASHRAE 34:",
+          "safetyLegendItems": [
+            "<strong>A1:</strong> Toksisitas rendah, tidak mudah terbakar",
+            "<strong>A2L:</strong> Toksisitas rendah, daya bakar sangat rendah (mildly flammable)",
+            "<strong>A2:</strong> Toksisitas rendah, mudah terbakar",
+            "<strong>A3:</strong> Toksisitas rendah, sangat mudah terbakar (flammable)",
+            "<strong>B1:</strong> Toksisitas lebih tinggi, tidak mudah terbakar",
+            "<strong>B2L:</strong> Toksisitas lebih tinggi, daya bakar sangat rendah"
+          ]
+        },
+        "guideModal": {
+          "heroTitle": "Panduan Matriks ODP vs GWP",
+          "heroDescription": "Panduan memahami pemetaan kuadran risiko lingkungan dan komparasi skor refrigeran berdasarkan potensi penipisan ozon (ODP) dan pemanasan global (GWP).",
+          "thresholdTitle": "Prinsip Ambang Batas Evaluasi",
+          "thresholdText": "Matriks ini mengklasifikasikan zat ke dalam 4 kuadran risiko berdasarkan dua ambang batas acuan internasional: <strong>ODP 0,1</strong> (relatif terhadap CFC-11) dan <strong>GWP 1.000</strong> (relatif terhadap CO₂).",
+          "steps": [
+            "<strong>Kuadran I (Risiko Terkelola):</strong> ODP Rendah (≤ 0,1) & GWP Rendah (≤ 1.000) — Alternatif paling ramah lingkungan.",
+            "<strong>Kuadran II (Risiko Ozon):</strong> ODP Tinggi (> 0,1) & GWP Rendah (≤ 1.000) — Ancaman utama pada lapisan ozon stratosfer.",
+            "<strong>Kuadran III (Risiko Iklim):</strong> ODP Rendah (≤ 0,1) & GWP Tinggi (> 1.000) — Aman bagi ozon namun memicu pemanasan global tinggi (misal: HFC).",
+            "<strong>Kuadran IV (Risiko Ganda):</strong> ODP Tinggi (> 0,1) & GWP Tinggi (> 1.000) — Ancaman ganda kritis terhadap ozon dan stabilitas iklim bumi."
+          ],
+          "startButton": "Mulai Eksplorasi Matriks"
+        }
+      },
+      "categories": [
+        {
+          "id": "CFC",
+          "name": "CFC",
+          "desc": "Chlorofluorocarbon",
+          "icon": "fa-spray-can",
+          "color": "text-blue-600",
+          "bg": "bg-blue-100"
+        },
+        {
+          "id": "HCFC",
+          "name": "HCFC",
+          "desc": "Hydrochlorofluorocarbon",
+          "icon": "fa-snowflake",
+          "color": "text-cyan-600",
+          "bg": "bg-cyan-100"
+        },
+        {
+          "id": "Halon",
+          "name": "Halon",
+          "desc": "Keluarga Halon",
+          "icon": "fa-fire-extinguisher",
+          "color": "text-red-600",
+          "bg": "bg-red-100"
+        },
+        {
+          "id": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "desc": "Metil Bromida",
+          "icon": "fa-wheat-awn",
+          "color": "text-yellow-600",
+          "bg": "bg-yellow-100"
+        },
+        {
+          "id": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "desc": "Karbon Tetraklorida",
+          "icon": "fa-flask",
+          "color": "text-purple-600",
+          "bg": "bg-purple-100"
+        },
+        {
+          "id": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "desc": "Metil Kloroform",
+          "icon": "fa-bottle-droplet",
+          "color": "text-teal-600",
+          "bg": "bg-teal-100"
+        },
+        {
+          "id": "HFC",
+          "name": "HFC",
+          "desc": "Hydrofluorocarbon",
+          "icon": "fa-temperature-half",
+          "color": "text-orange-600",
+          "bg": "bg-orange-100",
+          "note": "(Bukan perusak ozon, berpotensi pemanasan global)"
+        }
+      ],
+      "substances": [
+        {
+          "id": "cfc-11",
+          "group": "CFC",
+          "name": "CFC-11",
+          "rNumber": "R-11",
+          "commonName": "Trichlorofluoromethane",
+          "formula": "CCl3F",
+          "uses": "Busa pengembang (foam blowing), refrigeran sentral, aerosol.",
+          "odp": 1.0,
+          "gwp": 4750,
+          "icon": "fa-spray-can",
+          "color": "from-blue-400 to-blue-600",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-12",
+          "group": "CFC",
+          "name": "CFC-12",
+          "rNumber": "R-12",
+          "commonName": "Dichlorodifluoromethane",
+          "formula": "CCl2F2",
+          "uses": "Refrigeran (AC mobil lama, kulkas), propelan aerosol.",
+          "odp": 1.0,
+          "gwp": 10900,
+          "icon": "fa-snowflake",
+          "color": "from-blue-500 to-blue-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-113",
+          "group": "CFC",
+          "name": "CFC-113",
+          "rNumber": "R-113",
+          "commonName": "1,1,2-Trichloro-1,2,2-trifluoroethane",
+          "formula": "C2Cl3F3",
+          "uses": "Pelarut pembersih papan sirkuit elektronik & instrumen presisi.",
+          "odp": 0.8,
+          "gwp": 6130,
+          "icon": "fa-microchip",
+          "color": "from-blue-600 to-indigo-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "hcfc-22",
+          "group": "HCFC",
+          "name": "HCFC-22",
+          "rNumber": "R-22",
+          "commonName": "Chlorodifluoromethane",
+          "formula": "CHClF2",
+          "uses": "Refrigeran (AC split rumah tangga, pendingin komersial).",
+          "odp": 0.055,
+          "gwp": 1760,
+          "icon": "fa-fan",
+          "color": "from-cyan-400 to-cyan-600",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-141b",
+          "group": "HCFC",
+          "name": "HCFC-141b",
+          "rNumber": "R-141b",
+          "commonName": "Dichlorofluoroethane",
+          "formula": "C2H3Cl2F",
+          "uses": "Bahan pengembang busa (foam blowing agent) pengganti CFC-11.",
+          "odp": 0.11,
+          "gwp": 725,
+          "icon": "fa-cubes",
+          "color": "from-cyan-500 to-cyan-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-142b",
+          "group": "HCFC",
+          "name": "HCFC-142b",
+          "rNumber": "R-142b",
+          "commonName": "1-Chloro-1,1-difluoroethane",
+          "formula": "C2H3ClF2",
+          "uses": "Campuran gas refrigeran & pengembang busa polistirena (XPS).",
+          "odp": 0.065,
+          "gwp": 2310,
+          "icon": "fa-layer-group",
+          "color": "from-cyan-600 to-sky-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "halon-1211",
+          "group": "Halon",
+          "name": "Halon-1211",
+          "rNumber": "R-12B1",
+          "commonName": "Bromochlorodifluoromethane",
+          "formula": "CBrClF2",
+          "uses": "Alat pemadam api ringan (APAR) portabel penerbangan & militer.",
+          "odp": 3.0,
+          "gwp": 1890,
+          "icon": "fa-plane-up",
+          "color": "from-red-400 to-rose-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-1301",
+          "group": "Halon",
+          "name": "Halon-1301",
+          "rNumber": "R-13B1",
+          "commonName": "Bromotrifluoromethane",
+          "formula": "CBrF3",
+          "uses": "Sistem pemadam kebakaran total flooding (ruang server, pesawat).",
+          "odp": 10.0,
+          "gwp": 7140,
+          "icon": "fa-fire-extinguisher",
+          "color": "from-red-400 to-red-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-2402",
+          "group": "Halon",
+          "name": "Halon-2402",
+          "rNumber": "R-114B2",
+          "commonName": "1,2-Dibromotetrafluoroethane",
+          "formula": "C2Br2F4",
+          "uses": "Sistem pemadam kebakaran instalasi industri berat & militer.",
+          "odp": 6.0,
+          "gwp": 1640,
+          "icon": "fa-shield-halved",
+          "color": "from-red-600 to-red-800",
+          "text": "text-red-100"
+        },
+        {
+          "id": "ch3br",
+          "group": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "rNumber": "R-20B1",
+          "commonName": "Metil Bromida",
+          "formula": "CH3Br",
+          "uses": "Fumigasi tanah pertanian, karantina, dan pra-pengapalan.",
+          "odp": 0.6,
+          "gwp": 5,
+          "icon": "fa-wheat-awn",
+          "color": "from-yellow-400 to-yellow-600",
+          "text": "text-yellow-100"
+        },
+        {
+          "id": "ccl4",
+          "group": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "rNumber": "R-10",
+          "commonName": "Karbon Tetraklorida",
+          "formula": "CCl4",
+          "uses": "Pelarut industri, bahan baku produksi CFC.",
+          "odp": 1.1,
+          "gwp": 1400,
+          "icon": "fa-flask",
+          "color": "from-purple-400 to-purple-600",
+          "text": "text-purple-100"
+        },
+        {
+          "id": "ch3ccl3",
+          "group": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "rNumber": "R-140a",
+          "commonName": "Metil Kloroform",
+          "formula": "CH3CCl3",
+          "uses": "Pelarut pembersih logam dan presisi.",
+          "odp": 0.1,
+          "gwp": 146,
+          "icon": "fa-brush",
+          "color": "from-teal-400 to-teal-600",
+          "text": "text-teal-100"
+        },
+        {
+          "id": "hfc-134a",
+          "group": "HFC",
+          "name": "HFC-134a",
+          "rNumber": "R-134a",
+          "commonName": "Tetrafluoroethane",
+          "formula": "CH2FCF3",
+          "uses": "Refrigeran AC mobil modern, lemari es (pengganti CFC-12).",
+          "odp": 0,
+          "gwp": 1430,
+          "icon": "fa-car-side",
+          "color": "from-orange-400 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-32",
+          "group": "HFC",
+          "name": "HFC-32",
+          "rNumber": "R-32",
+          "commonName": "Difluoromethane",
+          "formula": "CH2F2",
+          "uses": "Refrigeran AC hunian teknologi inverter efisiensi tinggi.",
+          "odp": 0,
+          "gwp": 675,
+          "icon": "fa-bolt",
+          "color": "from-amber-500 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-410a",
+          "group": "HFC",
+          "name": "HFC-410a",
+          "rNumber": "R-410A",
+          "commonName": "Campuran R-32 / R-125",
+          "formula": "Campuran (Mixture)",
+          "uses": "Refrigeran AC perumahan modern (pengganti HCFC-22).",
+          "odp": 0,
+          "gwp": 2088,
+          "icon": "fa-house-chimney",
+          "color": "from-orange-500 to-orange-700",
+          "text": "text-orange-100"
+        }
+      ]
+    },
+    "en": {
+      "ui": {
+        "pageTitle": "BPO Explorer - Interactive Periodic Table",
+        "moduleTitle": "ODS & HFC Explorer",
+        "moduleDescription": "Select one of the Ozone Depleting Substances (ODS) or HFC groups below to explore the substances and their environmental impacts in detail.",
+        "welcomeModal": {
+          "heroBadge": "Green Customs eLearning • Ministry of Finance of the Republic of Indonesia",
+          "heroTitle": "ODS & HFC Explorer",
+          "heroSubtitle": "Interactive Periodic Table of ODS & HFC",
+          "heroDescription": "An interactive learning tool to recognize major groups of Ozone Depleting Substances (ODS) and HFCs, understand their industrial applications, and interpret their environmental impacts through ODP (Ozone) and GWP (Climate) indicators.",
+          "requirementTitle": "Completion Requirement",
+          "requirementText": "You must explore at least <strong class=\"text-navy underline decoration-gold decoration-2\">{required} substances</strong> to unlock and proceed to the next learning stage.",
+          "steps": [
+            "Select one of the <strong>ODS or HFC category groups</strong> on the main page.",
+            "Click on a <strong>substance card</strong> to study its characteristics as well as its <strong>ODP</strong> and <strong>GWP</strong> scores.",
+            "Explore at least <strong>{required} substances</strong> until the <em>Progress Bar</em> reaches <strong>100%</strong>."
+          ],
+          "startButton": "Start Exploring"
+        },
+        "progress": {
+          "inProgressTitle": "Learning Progress: {visited} / {required} Required Substances ({percent}%)",
+          "completedTitle": "Target Reached: {visited} / {required} Required Substances (100%)",
+          "inProgressSubtext": "Explore <strong>{remaining} more substance(s)</strong> to unlock the next stage.",
+          "completedSubtext": "Minimum requirement of {required} substances met ({visited}/{total} total). You may proceed to the next stage!",
+          "infoTooltip": "Module Information & Completion Requirements"
+        },
+        "navigation": {
+          "categoriesTab": "ODS & HFC Groups",
+          "backToCategories": "Back to Categories",
+          "selectSubstanceHint": "Select a substance to view its details",
+          "substanceCountUnit": "Substances",
+          "emptyCategory": "No data available for this category."
+        },
+        "levels": {
+          "zero": "Zero",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        },
+        "profileModal": {
+          "ashraeLabel": "ASHRAE No.",
+          "formulaLabel": "Chemical Formula",
+          "usesLabel": "Primary Uses",
+          "hfcAlertTitle": "Pedagogical Note:",
+          "hfcAlertText": "HFCs are not ODS because they do not deplete the ozone layer (ODP = 0). However, many HFCs are controlled under the Kigali Amendment due to their high Global Warming Potential (GWP).",
+          "odpTitle": "Ozone Depletion Potential",
+          "odpUnit": "(ODP)",
+          "odpInterpTemplate": "Has a <strong>{level}</strong> ozone depletion potential relative to CFC-11.",
+          "gwpTitle": "Global Warming Potential",
+          "gwpUnit": "(GWP)",
+          "gwpInterpTemplate": "Has a <strong>{level}</strong> global warming potential relative to CO2.",
+          "conclusionTitle": "Impact Conclusion",
+          "compareButton": "Compare Substances",
+          "dualInterpretations": {
+            "zeroOdp": "This substance <strong>does not deplete the ozone layer</strong>, but its climate impact must be evaluated based on its GWP score.",
+            "lowBoth": "Relatively manageable environmental impact, though still subject to monitoring.",
+            "highBoth": "<strong>WARNING:</strong> This substance severely depletes the ozone layer while also driving significant global warming.",
+            "highOdp": "The primary concern for this substance is its severe impact on <strong>Ozone Depletion</strong>.",
+            "highGwp": "Although its ozone depletion potential is low, this substance strongly drives <strong>Global Warming</strong>.",
+            "default": "Requires careful consideration between technical utility and environmental impact."
+          }
+        },
+        "compareModal": {
+          "title": "Substance Comparison",
+          "selected1Label": "Substance 1 (Selected)",
+          "vsLabel": "VS",
+          "select2Label": "Select Substance 2",
+          "select2Placeholder": "-- Select Substance to Compare --",
+          "swipeHint": "Swipe table horizontally",
+          "tableHeaders": {
+            "indicator": "Indicator",
+            "code": "ASHRAE Code",
+            "category": "Category",
+            "odp": "ODP",
+            "odpSub": "Ozone Depletion",
+            "gwp": "GWP",
+            "gwpSub": "Global Warming",
+            "uses": "Primary Uses"
+          }
+        },
+        "quadrantSection": {
+          "navLabel": "ODP vs GWP Quadrant Matrix",
+          "badge": "Environmental Risk Mapping",
+          "title": "ODP vs GWP Quadrant Matrix",
+          "subtitle": "Mapping substances based on their Ozone Depletion Potential (ODP) and Global Warming Potential (GWP) into 4 environmental risk quadrants. Click any substance to view its details.",
+          "filterCore": "15 Core Module Substances",
+          "filterAll": "All (+30 Refrigerants)",
+          "axisLow": "Low / Medium GWP Axis (≤ 1,000)",
+          "axisHigh": "High GWP Axis (> 1,000)",
+          "axisOdpHigh": "High / Medium ODP (> 0.1)",
+          "axisOdpLow": "Zero / Low ODP (≤ 0.1)",
+          "q1Badge": "Quadrant I • Managed Risk",
+          "q1Title": "Quadrant I: Zero/Low ODP & Low/Medium GWP",
+          "q1Desc": "Relatively the most environmentally friendly risk profile across both indicators (ODP ≤ 0.1 and GWP ≤ 1,000).",
+          "q2Badge": "Quadrant II • Ozone Risk",
+          "q2Title": "Quadrant II: High/Medium ODP & Low/Medium GWP",
+          "q2Desc": "Primary threat is stratospheric ozone layer depletion, with relatively low to moderate GWP (GWP ≤ 1,000).",
+          "q3Badge": "Quadrant III • Climate Risk",
+          "q3Title": "Quadrant III: Zero/Low ODP & High GWP",
+          "q3Desc": "Safe or low impact on the ozone layer (ODP ≤ 0.1), but significantly drives global climate warming (GWP > 1,000).",
+          "q4Badge": "Quadrant IV • Dual Risk",
+          "q4Title": "Quadrant IV: High/Medium ODP & High GWP",
+          "q4Desc": "Extreme dual threat: significantly depletes the ozone layer while also driving high global warming (GWP > 1,000).",
+          "countUnit": "Substances",
+          "emptyMessage": "No substances in this quadrant."
+        },
+        "refrigerantSection": {
+          "navLabel": "Refrigerant ODP & GWP Scores",
+          "badge": "Comparative Reference Table",
+          "title": "ODP & GWP Scores of Common Refrigerants",
+          "subtitle": "Comparison of Ozone Depletion Potential (ODP), Global Warming Potential (GWP), chemical family type, and ASHRAE safety classification across 30 refrigerants.",
+          "searchPlaceholder": "Search refrigerant code, common name/application, type, or ASHRAE class (e.g., R32, CO2, Natural, A2L)...",
+          "sortLabel": "Sort by:",
+          "sortOptions": {
+            "default": "Reference Table Order",
+            "gwpDesc": "GWP: Highest to Lowest",
+            "gwpAsc": "GWP: Lowest to Highest",
+            "odpDesc": "ODP: Highest to Lowest"
+          },
+          "filterAll": "All Types",
+          "emptyMessage": "No refrigerants match your search or filter.",
+          "headers": {
+            "refrigerant": "Refrigerant",
+            "commonName": "Common Name / Application",
+            "type": "Type",
+            "safetyClass": "ASHRAE Safety Class",
+            "gwp": "GWP Score",
+            "odp": "ODP Score"
+          },
+          "safetyLegendTitle": "ASHRAE 34 Safety Classification Legend:",
+          "safetyLegendItems": [
+            "<strong>A1:</strong> Low toxicity, no flame propagation (non-flammable)",
+            "<strong>A2L:</strong> Low toxicity, lower flammability (mildly flammable)",
+            "<strong>A2:</strong> Low toxicity, flammable",
+            "<strong>A3:</strong> Low toxicity, higher flammability",
+            "<strong>B1:</strong> Higher toxicity, no flame propagation (non-flammable)",
+            "<strong>B2L:</strong> Higher toxicity, lower flammability (mildly flammable)"
+          ]
+        },
+        "guideModal": {
+          "heroTitle": "ODP vs GWP Matrix Guide",
+          "heroDescription": "Guide to understanding environmental risk quadrant mapping and refrigerant score comparisons based on ozone depletion potential (ODP) and global warming potential (GWP).",
+          "thresholdTitle": "Evaluation Threshold Principles",
+          "thresholdText": "This matrix classifies substances into 4 risk quadrants based on two international reference benchmarks: <strong>ODP 0.1</strong> (relative to CFC-11) and <strong>GWP 1,000</strong> (relative to CO₂).",
+          "steps": [
+            "<strong>Quadrant I (Managed Risk):</strong> Low ODP (≤ 0.1) & Low GWP (≤ 1,000) — Most environmentally friendly alternatives.",
+            "<strong>Quadrant II (Ozone Risk):</strong> High ODP (> 0.1) & Low GWP (≤ 1,000) — Primary threat is to the stratospheric ozone layer.",
+            "<strong>Quadrant III (Climate Risk):</strong> Low ODP (≤ 0.1) & High GWP (> 1,000) — Ozone-safe but potent greenhouse gases (e.g., HFCs).",
+            "<strong>Quadrant IV (Dual Risk):</strong> High ODP (> 0.1) & High GWP (> 1,000) — Critical dual threat to ozone layer and global climate stability."
+          ],
+          "startButton": "Start Exploring Matrix"
+        }
+      },
+      "categories": [
+        {
+          "id": "CFC",
+          "name": "CFC",
+          "desc": "Chlorofluorocarbon",
+          "icon": "fa-spray-can",
+          "color": "text-blue-600",
+          "bg": "bg-blue-100"
+        },
+        {
+          "id": "HCFC",
+          "name": "HCFC",
+          "desc": "Hydrochlorofluorocarbon",
+          "icon": "fa-snowflake",
+          "color": "text-cyan-600",
+          "bg": "bg-cyan-100"
+        },
+        {
+          "id": "Halon",
+          "name": "Halon",
+          "desc": "Halon Family",
+          "icon": "fa-fire-extinguisher",
+          "color": "text-red-600",
+          "bg": "bg-red-100"
+        },
+        {
+          "id": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "desc": "Bromomethane",
+          "icon": "fa-wheat-awn",
+          "color": "text-yellow-600",
+          "bg": "bg-yellow-100"
+        },
+        {
+          "id": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "desc": "Tetrachloromethane",
+          "icon": "fa-flask",
+          "color": "text-purple-600",
+          "bg": "bg-purple-100"
+        },
+        {
+          "id": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "desc": "1,1,1-Trichloroethane",
+          "icon": "fa-bottle-droplet",
+          "color": "text-teal-600",
+          "bg": "bg-teal-100"
+        },
+        {
+          "id": "HFC",
+          "name": "HFC",
+          "desc": "Hydrofluorocarbon",
+          "icon": "fa-temperature-half",
+          "color": "text-orange-600",
+          "bg": "bg-orange-100",
+          "note": "(Non-ozone depleting, high global warming potential)"
+        }
+      ],
+      "substances": [
+        {
+          "id": "cfc-11",
+          "group": "CFC",
+          "name": "CFC-11",
+          "rNumber": "R-11",
+          "commonName": "Trichlorofluoromethane",
+          "formula": "CCl3F",
+          "uses": "Foam blowing agent, centrifugal chillers, aerosol propellant.",
+          "odp": 1.0,
+          "gwp": 4750,
+          "icon": "fa-spray-can",
+          "color": "from-blue-400 to-blue-600",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-12",
+          "group": "CFC",
+          "name": "CFC-12",
+          "rNumber": "R-12",
+          "commonName": "Dichlorodifluoromethane",
+          "formula": "CCl2F2",
+          "uses": "Refrigerant (older automotive AC, domestic refrigerators), aerosol propellant.",
+          "odp": 1.0,
+          "gwp": 10900,
+          "icon": "fa-snowflake",
+          "color": "from-blue-500 to-blue-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-113",
+          "group": "CFC",
+          "name": "CFC-113",
+          "rNumber": "R-113",
+          "commonName": "1,1,2-Trichloro-1,2,2-trifluoroethane",
+          "formula": "C2Cl3F3",
+          "uses": "Cleaning solvent for electronic circuit boards and precision instruments.",
+          "odp": 0.8,
+          "gwp": 6130,
+          "icon": "fa-microchip",
+          "color": "from-blue-600 to-indigo-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "hcfc-22",
+          "group": "HCFC",
+          "name": "HCFC-22",
+          "rNumber": "R-22",
+          "commonName": "Chlorodifluoromethane",
+          "formula": "CHClF2",
+          "uses": "Refrigerant (residential split AC, commercial refrigeration).",
+          "odp": 0.055,
+          "gwp": 1760,
+          "icon": "fa-fan",
+          "color": "from-cyan-400 to-cyan-600",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-141b",
+          "group": "HCFC",
+          "name": "HCFC-141b",
+          "rNumber": "R-141b",
+          "commonName": "Dichlorofluoroethane",
+          "formula": "C2H3Cl2F",
+          "uses": "Foam blowing agent replacing CFC-11 and industrial solvent.",
+          "odp": 0.11,
+          "gwp": 725,
+          "icon": "fa-cubes",
+          "color": "from-cyan-500 to-cyan-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-142b",
+          "group": "HCFC",
+          "name": "HCFC-142b",
+          "rNumber": "R-142b",
+          "commonName": "1-Chloro-1,1-difluoroethane",
+          "formula": "C2H3ClF2",
+          "uses": "Refrigerant blend component & extruded polystyrene (XPS) foam blowing agent.",
+          "odp": 0.065,
+          "gwp": 2310,
+          "icon": "fa-layer-group",
+          "color": "from-cyan-600 to-sky-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "halon-1211",
+          "group": "Halon",
+          "name": "Halon-1211",
+          "rNumber": "R-12B1",
+          "commonName": "Bromochlorodifluoromethane",
+          "formula": "CBrClF2",
+          "uses": "Portable fire extinguishers for aviation and military applications.",
+          "odp": 3.0,
+          "gwp": 1890,
+          "icon": "fa-plane-up",
+          "color": "from-red-400 to-rose-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-1301",
+          "group": "Halon",
+          "name": "Halon-1301",
+          "rNumber": "R-13B1",
+          "commonName": "Bromotrifluoromethane",
+          "formula": "CBrF3",
+          "uses": "Total flooding fire suppression systems (server rooms, aircraft).",
+          "odp": 10.0,
+          "gwp": 7140,
+          "icon": "fa-fire-extinguisher",
+          "color": "from-red-400 to-red-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-2402",
+          "group": "Halon",
+          "name": "Halon-2402",
+          "rNumber": "R-114B2",
+          "commonName": "1,2-Dibromotetrafluoroethane",
+          "formula": "C2Br2F4",
+          "uses": "Fire suppression systems in heavy industrial & military installations.",
+          "odp": 6.0,
+          "gwp": 1640,
+          "icon": "fa-shield-halved",
+          "color": "from-red-600 to-red-800",
+          "text": "text-red-100"
+        },
+        {
+          "id": "ch3br",
+          "group": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "rNumber": "R-20B1",
+          "commonName": "Bromomethane",
+          "formula": "CH3Br",
+          "uses": "Agricultural soil fumigation, quarantine, and pre-shipment treatment.",
+          "odp": 0.6,
+          "gwp": 5,
+          "icon": "fa-wheat-awn",
+          "color": "from-yellow-400 to-yellow-600",
+          "text": "text-yellow-100"
+        },
+        {
+          "id": "ccl4",
+          "group": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "rNumber": "R-10",
+          "commonName": "Tetrachloromethane",
+          "formula": "CCl4",
+          "uses": "Industrial solvent and chemical feedstock for CFC production.",
+          "odp": 1.1,
+          "gwp": 1400,
+          "icon": "fa-flask",
+          "color": "from-purple-400 to-purple-600",
+          "text": "text-purple-100"
+        },
+        {
+          "id": "ch3ccl3",
+          "group": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "rNumber": "R-140a",
+          "commonName": "1,1,1-Trichloroethane",
+          "formula": "CH3CCl3",
+          "uses": "Industrial metal degreasing and precision cleaning solvent.",
+          "odp": 0.1,
+          "gwp": 146,
+          "icon": "fa-brush",
+          "color": "from-teal-400 to-teal-600",
+          "text": "text-teal-100"
+        },
+        {
+          "id": "hfc-134a",
+          "group": "HFC",
+          "name": "HFC-134a",
+          "rNumber": "R-134a",
+          "commonName": "Tetrafluoroethane",
+          "formula": "CH2FCF3",
+          "uses": "Modern automotive air conditioning & domestic refrigeration (CFC-12 replacement).",
+          "odp": 0,
+          "gwp": 1430,
+          "icon": "fa-car-side",
+          "color": "from-orange-400 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-32",
+          "group": "HFC",
+          "name": "HFC-32",
+          "rNumber": "R-32",
+          "commonName": "Difluoromethane",
+          "formula": "CH2F2",
+          "uses": "High-efficiency residential inverter air conditioning refrigerant.",
+          "odp": 0,
+          "gwp": 675,
+          "icon": "fa-bolt",
+          "color": "from-amber-500 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-410a",
+          "group": "HFC",
+          "name": "HFC-410a",
+          "rNumber": "R-410A",
+          "commonName": "R-32 / R-125 Blend",
+          "formula": "Mixture",
+          "uses": "Modern residential & commercial air conditioning refrigerant (HCFC-22 replacement).",
+          "odp": 0,
+          "gwp": 2088,
+          "icon": "fa-house-chimney",
+          "color": "from-orange-500 to-orange-700",
+          "text": "text-orange-100"
+        }
+      ]
+    }
+  },
+  "refrigerantScores": [
+    {
+      "refrigerant": "R744",
+      "commonName": "Carbon Dioxide (CO2)",
+      "commonNameId": "Karbon Dioksida (CO2)",
+      "type": "Natural",
+      "safetyClass": "A1",
+      "gwpDisplay": "1",
+      "gwp": 1,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R717",
+      "commonName": "Ammonia",
+      "commonNameId": "Amonia (Ammonia)",
+      "type": "Natural",
+      "safetyClass": "B2L",
+      "gwpDisplay": "~0",
+      "gwp": 0,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R600a",
+      "commonName": "Isobutane",
+      "commonNameId": "Isobutana (Isobutane)",
+      "type": "Hydrocarbon",
+      "safetyClass": "A3",
+      "gwpDisplay": "3",
+      "gwp": 3,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R515B",
+      "commonName": "Low GWP Chillers",
+      "commonNameId": "Chiller GWP Rendah (Low GWP Chillers)",
+      "type": "HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "293",
+      "gwp": 293,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R513A",
+      "commonName": "Low GWP R134a Replacement",
+      "commonNameId": "Pengganti R134a GWP Rendah",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "631",
+      "gwp": 631,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R507",
+      "commonName": "Commercial Refrigeration",
+      "commonNameId": "Pendingin Komersial (Commercial Refrigeration)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "3985",
+      "gwp": 3985,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R466A",
+      "commonName": "Non Flammable R410A Alternative",
+      "commonNameId": "Alternatif R410A Tidak Mudah Terbakar",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "733",
+      "gwp": 733,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R454B",
+      "commonName": "R410A Replacement",
+      "commonNameId": "Pengganti R410A (R410A Replacement)",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A2L",
+      "gwpDisplay": "466",
+      "gwp": 466,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R453A",
+      "commonName": "Refrigeration Retrofit",
+      "commonNameId": "Retrofit Sistem Pendingin",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1765",
+      "gwp": 1765,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R452A",
+      "commonName": "Transport Refrigeration",
+      "commonNameId": "Pendingin Transportasi (Transport Refrigeration)",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2141",
+      "gwp": 2141,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R449A",
+      "commonName": "Lower GWP Refrigeration",
+      "commonNameId": "Pendingin GWP Lebih Rendah",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1397",
+      "gwp": 1397,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R448A",
+      "commonName": "Lower GWP Refrigeration",
+      "commonNameId": "Pendingin GWP Lebih Rendah",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1387",
+      "gwp": 1387,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R438A",
+      "commonName": "R22 Retrofit Refrigerant",
+      "commonNameId": "Refrigeran Retrofit Pengganti R22",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2265",
+      "gwp": 2265,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R410A",
+      "commonName": "Air Conditioning",
+      "commonNameId": "Pendingin Ruangan (Air Conditioning)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2088",
+      "gwp": 2088,
+      "odpDisplay": "0",
+      "odp": 0,
+      "linkedSubstanceId": "hfc-410a"
+    },
+    {
+      "refrigerant": "R407F",
+      "commonName": "Refrigeration Retrofit",
+      "commonNameId": "Retrofit Sistem Pendingin",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1824",
+      "gwp": 1824,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R407C",
+      "commonName": "Air Conditioning",
+      "commonNameId": "Pendingin Ruangan (Air Conditioning)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1774",
+      "gwp": 1774,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R407A",
+      "commonName": "Refrigeration Retrofit",
+      "commonNameId": "Retrofit Sistem Pendingin",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2107",
+      "gwp": 2107,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R404A",
+      "commonName": "Commercial Refrigeration",
+      "commonNameId": "Pendingin Komersial (Commercial Refrigeration)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "3922",
+      "gwp": 3922,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R32",
+      "commonName": "Lower GWP Air Conditioning",
+      "commonNameId": "AC GWP Lebih Rendah (Lower GWP AC)",
+      "type": "HFC",
+      "safetyClass": "A2L",
+      "gwpDisplay": "675",
+      "gwp": 675,
+      "odpDisplay": "0",
+      "odp": 0,
+      "linkedSubstanceId": "hfc-32"
+    },
+    {
+      "refrigerant": "R290",
+      "commonName": "Propane",
+      "commonNameId": "Propana (Propane)",
+      "type": "Hydrocarbon",
+      "safetyClass": "A3",
+      "gwpDisplay": "3",
+      "gwp": 3,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R22",
+      "commonName": "HCFC Retrofit / Air Conditioning",
+      "commonNameId": "AC / Retrofit HCFC",
+      "type": "HCFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "1810",
+      "gwp": 1810,
+      "odpDisplay": "0.06",
+      "odp": 0.06,
+      "linkedSubstanceId": "hcfc-22"
+    },
+    {
+      "refrigerant": "R152a",
+      "commonName": "Aerosol / Specialty Cooling",
+      "commonNameId": "Aerosol / Pendingin Khusus",
+      "type": "HFC",
+      "safetyClass": "A2",
+      "gwpDisplay": "124",
+      "gwp": 124,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R143a",
+      "commonName": "Low Temp Blend Component",
+      "commonNameId": "Komponen Campuran Suhu Rendah",
+      "type": "HFC",
+      "safetyClass": "A2",
+      "gwpDisplay": "4470",
+      "gwp": 4470,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R134a",
+      "commonName": "Medium Temp Refrigeration",
+      "commonNameId": "Pendingin Suhu Menengah / AC Mobil",
+      "type": "HFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "1430",
+      "gwp": 1430,
+      "odpDisplay": "0",
+      "odp": 0,
+      "linkedSubstanceId": "hfc-134a"
+    },
+    {
+      "refrigerant": "R1270",
+      "commonName": "Propylene",
+      "commonNameId": "Propilena (Propylene)",
+      "type": "Hydrocarbon",
+      "safetyClass": "A3",
+      "gwpDisplay": "2",
+      "gwp": 2,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R1234ze",
+      "commonName": "Low GWP Chillers",
+      "commonNameId": "Chiller GWP Rendah (Low GWP Chillers)",
+      "type": "HFO",
+      "safetyClass": "A2L",
+      "gwpDisplay": "<1",
+      "gwp": 0.5,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R1234yf",
+      "commonName": "Automotive / Low GWP",
+      "commonNameId": "AC Otomotif / GWP Sangat Rendah",
+      "type": "HFO",
+      "safetyClass": "A2L",
+      "gwpDisplay": "<1",
+      "gwp": 0.5,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R123",
+      "commonName": "Centrifugal Chillers",
+      "commonNameId": "Chiller Sentrifugal (Centrifugal Chillers)",
+      "type": "HCFC",
+      "safetyClass": "B1",
+      "gwpDisplay": "77",
+      "gwp": 77,
+      "odpDisplay": "0.01",
+      "odp": 0.01
+    },
+    {
+      "refrigerant": "R12",
+      "commonName": "Dichlorodifluoromethane",
+      "commonNameId": "Dichlorodifluoromethane (Freon-12)",
+      "type": "CFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "10900",
+      "gwp": 10900,
+      "odpDisplay": "1",
+      "odp": 1,
+      "linkedSubstanceId": "cfc-12"
+    },
+    {
+      "refrigerant": "R11",
+      "commonName": "Trichlorofluoromethane",
+      "commonNameId": "Trichlorofluoromethane (Freon-11)",
+      "type": "CFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "4750",
+      "gwp": 4750,
+      "odpDisplay": "1",
+      "odp": 1,
+      "linkedSubstanceId": "cfc-11"
+    }
+  ]
+}),{status:200})):fetch('./bpo-data.json', { cache: 'no-store' }));
+                if (response.ok) {
+                    data = await response.json();
+                }
+            } catch (err) {
+                console.info('Menggunakan fallback JSON internal (mode file lokal):', err.message);
+            }
+
+            rawAppData = data;
+
+            if (data.config) {
+                REQUIRED_SUBSTANCES = data.config.requiredSubstances || 8;
+                if (data.config.thresholds) thresholds = data.config.thresholds;
+                if (data.config.defaultLanguage) {
+                    DEFAULT_LANGUAGE = data.config.defaultLanguage;
+                }
+                if (data.config.defaultTheme) {
+                    DEFAULT_THEME = data.config.defaultTheme;
+                }
+            }
+
+            // Cek parameter URL ?lang=id atau ?lang=en jika ada, jika tidak gunakan DEFAULT_LANGUAGE
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlLang = urlParams.get('lang');
+            currentLanguage = (urlLang === 'id' || urlLang === 'en') ? urlLang : DEFAULT_LANGUAGE;
+
+            // Cek tema tersimpan atau parameter URL ?theme=dark / ?theme=light, jika tidak gunakan DEFAULT_THEME
+            const urlTheme = urlParams.get('theme');
+            let savedTheme = null;
+            try { 
+                savedTheme = localStorage.getItem('bpoExplorerTheme') || localStorage.getItem('ozone_flip_cards_theme'); 
+            } catch (e) {}
+            const initialTheme = (urlTheme === 'dark' || urlTheme === 'light')
+                ? urlTheme
+                : ((savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : DEFAULT_THEME);
+            setTheme(initialTheme);
+
+            // Kompatibilitas mundur jika JSON belum memiliki objek locales
+            if (!data.locales && data.ui) {
+                rawAppData.locales = {
+                    id: { ui: data.ui, categories: data.categories || [], substances: data.substances || [] },
+                    en: DEFAULT_BPO_JSON.locales.en
+                };
+            }
+
+            setLanguage(currentLanguage);
+            initStorage();
+            showCategories();
+        }
+
+        /**
+         * Terapkan seluruh teks antarmuka dari JSON agar mudah di-update & di-translate
+         */
+        function applyUIText() {
+            document.title = uiText.pageTitle || 'BPO Explorer';
+            if (document.getElementById('ui-module-title')) {
+                document.getElementById('ui-module-title').innerText = uiText.moduleTitle;
+            }
+            if (document.getElementById('ui-module-desc')) {
+                document.getElementById('ui-module-desc').innerText = uiText.moduleDescription;
+            }
+            document.getElementById('ui-back-btn').innerText = uiText.navigation.backToCategories;
+            document.getElementById('btn-progress-info').title = uiText.progress.infoTooltip;
+
+            // Welcome Modal Hero & Content
+            const wm = uiText.welcomeModal;
+            if (document.getElementById('welcome-hero-title')) document.getElementById('welcome-hero-title').innerText = wm.heroTitle;
+            if (document.getElementById('welcome-hero-desc')) document.getElementById('welcome-hero-desc').innerText = wm.heroDescription;
+            document.getElementById('welcome-req-title').innerText = wm.requirementTitle;
+            document.getElementById('welcome-req-text').innerHTML = wm.requirementText.replace(/\{required\}/g, REQUIRED_SUBSTANCES);
+            document.getElementById('welcome-start-btn').innerText = wm.startButton;
+
+            const stepsContainer = document.getElementById('welcome-steps-list');
+            stepsContainer.innerHTML = (wm.steps || []).map((step, idx) => `
+                <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-navy text-gold font-bold flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${step.replace(/\{required\}/g, REQUIRED_SUBSTANCES)}</span>
+                </div>
+            `).join('');
+
+            // Profile Modal Labels
+            const pm = uiText.profileModal;
+            if (pm.ashraeLabel) document.getElementById('ui-ashrae-label').innerText = pm.ashraeLabel;
+            document.getElementById('ui-formula-label').innerText = pm.formulaLabel;
+            document.getElementById('ui-uses-label').innerText = pm.usesLabel;
+            document.getElementById('ui-hfc-alert-title').innerText = pm.hfcAlertTitle;
+            document.getElementById('ui-hfc-alert-text').innerText = pm.hfcAlertText;
+            document.getElementById('ui-odp-title').innerText = pm.odpTitle;
+            document.getElementById('ui-odp-unit').innerText = pm.odpUnit;
+            document.getElementById('ui-gwp-title').innerText = pm.gwpTitle;
+            document.getElementById('ui-gwp-unit').innerText = pm.gwpUnit;
+            document.getElementById('ui-conclusion-title').innerText = pm.conclusionTitle;
+            document.getElementById('ui-compare-btn').innerText = pm.compareButton;
+
+            // Compare Modal Labels
+            const cm = uiText.compareModal;
+            document.getElementById('ui-compare-modal-title').innerText = cm.title;
+            document.getElementById('ui-comp-label-1').innerText = cm.selected1Label;
+            document.getElementById('ui-comp-vs').innerText = cm.vsLabel;
+            document.getElementById('ui-comp-label-2').innerText = cm.select2Label;
+            document.getElementById('ui-comp-swipe').innerText = cm.swipeHint;
+            document.getElementById('ui-th-indicator').innerText = cm.tableHeaders.indicator;
+            document.getElementById('ui-th-code').innerText = cm.tableHeaders.code;
+            document.getElementById('ui-th-category').innerText = cm.tableHeaders.category;
+            document.getElementById('ui-th-odp').innerText = cm.tableHeaders.odp;
+            document.getElementById('ui-th-odp-sub').innerText = cm.tableHeaders.odpSub;
+            document.getElementById('ui-th-gwp').innerText = cm.tableHeaders.gwp;
+            document.getElementById('ui-th-gwp-sub').innerText = cm.tableHeaders.gwpSub;
+            document.getElementById('ui-th-uses').innerText = cm.tableHeaders.uses;
+        }
+
+        function initStorage() {
+            let isFirstVisit = true;
+            try {
+                const stored = localStorage.getItem('bpoExplorerProgressV2');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed && Array.isArray(parsed.visited)) {
+                        appState.visited = parsed.visited;
+                    }
+                    if (parsed && parsed.welcomeShown) {
+                        appState.welcomeShown = true;
+                        isFirstVisit = false;
+                    }
+                }
+            } catch (e) { console.warn("Local storage error:", e); }
+
+            updateProgressUI();
+            notifyRiseProgress();
+
+            if (isFirstVisit) {
+                openWelcomeModal();
+            }
+        }
+
+        function openWelcomeModal() {
+            playSound('click');
+            document.getElementById('welcome-modal').classList.remove('hidden');
+        }
+
+        function dismissWelcomeModal() {
+            playSound('click');
+            document.getElementById('welcome-modal').classList.add('hidden');
+            appState.welcomeShown = true;
+            try {
+                localStorage.setItem('bpoExplorerProgressV2', JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        function saveProgress(id) {
+            const wasCompleted = appState.visited.length >= REQUIRED_SUBSTANCES;
+            if (!appState.visited.includes(id)) {
+                appState.visited.push(id);
+                try { localStorage.setItem('bpoExplorerProgressV2', JSON.stringify(appState)); } catch (e) {}
+                updateProgressUI();
+                notifyRiseProgress();
+                renderItems(bpoData.find(b => b.id === id).group);
+                if (!wasCompleted && appState.visited.length >= REQUIRED_SUBSTANCES) {
+                    playSound('complete');
+                }
+            }
+        }
+
+        function formatTemplate(template, params) {
+            return template.replace(/\{(\w+)\}/g, (_, key) => (params[key] !== undefined ? params[key] : ''));
+        }
+
+        function updateProgressUI() {
+            const visited = appState.visited.length;
+            const total = bpoData.length;
+            const isCompleted = visited >= REQUIRED_SUBSTANCES;
+            const percent = Math.min(100, Math.round((visited / REQUIRED_SUBSTANCES) * 100));
+            const remaining = Math.max(0, REQUIRED_SUBSTANCES - visited);
+            
+            const progressCount = document.getElementById('progress-count');
+            const progressFill = document.getElementById('progress-fill');
+            const progressPercentage = document.getElementById('progress-percentage');
+            const progressSubtext = document.getElementById('progress-subtext');
+            
+            const params = { visited, required: REQUIRED_SUBSTANCES, total, percent, remaining };
+
+            if (progressCount) {
+                progressCount.innerText = `${visited} / ${REQUIRED_SUBSTANCES} ${currentLanguage === 'id' ? 'Zat Wajib' : 'Required'}`;
+            }
+            if (progressPercentage) {
+                progressPercentage.innerText = `(${percent}%)`;
+            }
+            if (progressFill) {
+                progressFill.style.width = `${percent}%`;
+            }
+            if (progressSubtext) {
+                if (isCompleted) {
+                    progressSubtext.innerHTML = `<span class="text-[#27afa3] dark:text-[#5eead4] font-semibold">${formatTemplate(uiText.progress.completedSubtext, params)}</span>`;
+                } else {
+                    progressSubtext.innerHTML = formatTemplate(uiText.progress.inProgressSubtext, params);
+                }
+            }
+        }
+
+        /**
+         * Integrasi Metode 2: postMessage ke Parent Window (Articulate Rise SCORM / Web Export)
+         */
+        function notifyRiseProgress() {
+            const visited = appState.visited.length;
+            const total = bpoData.length;
+            const isCompleted = visited >= REQUIRED_SUBSTANCES;
+            const progressPercent = Math.min(100, Math.round((visited / REQUIRED_SUBSTANCES) * 100));
+
+            const payload = {
+                type: 'bpo-explorer-progress',
+                visitedCount: visited,
+                requiredCount: REQUIRED_SUBSTANCES,
+                totalCount: total,
+                progressPercent: progressPercent,
+                isCompleted: isCompleted
+            };
+
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage(payload, '*');
+
+                    if (isCompleted) {
+                        window.parent.postMessage({ type: 'complete', completed: true }, '*');
+                        window.parent.postMessage('complete', '*');
+                    }
+                }
+            } catch (err) {
+                console.warn('postMessage warning:', err);
+            }
+        }
+
+        // Helper Functions
+        function getLevel(value, type) {
+            const lvlLabels = uiText.levels || { zero: 'Nol', low: 'Rendah', medium: 'Sedang', high: 'Tinggi' };
+            if (value === 0) return { level: 'low', label: lvlLabels.zero, color: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700', bar: 'bg-slate-400', pct: 0 };
+            const th = thresholds[type];
+            if (value <= th.low) return { level: 'low', label: lvlLabels.low, color: 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700', bar: 'bg-emerald-500', pct: 33 };
+            if (value <= th.medium) return { level: 'medium', label: lvlLabels.medium, color: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700', bar: 'bg-amber-500', pct: 66 };
+            return { level: 'high', label: lvlLabels.high, color: 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-700', bar: 'bg-rose-500', pct: 100 };
+        }
+
+        function getDualInterpretation(odp, gwp) {
+            const di = uiText.profileModal.dualInterpretations;
+            if (odp === 0) return di.zeroOdp;
+            const oLvl = getLevel(odp, 'odp').level;
+            const gLvl = getLevel(gwp, 'gwp').level;
+            
+            if (oLvl === 'low' && gLvl === 'low') return di.lowBoth;
+            if (oLvl === 'high' && gLvl === 'high') return di.highBoth;
+            if (oLvl === 'high') return di.highOdp;
+            if (gLvl === 'high') return di.highGwp;
+            return di.default;
+        }
+
+        function showCategories() {
+            playSound('click');
+            activeCategoryGroupId = null;
+            document.getElementById('view-categories').classList.remove('hidden');
+            document.getElementById('view-items').classList.add('hidden');
+            document.getElementById('nav-bar').classList.add('hidden');
+            document.getElementById('nav-bar').classList.remove('flex');
+            renderCategories();
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = '';
+
+            categoriesData.forEach(cat => {
+                const count = bpoData.filter(b => b.group === cat.id).length;
+                const noteHtml = cat.note ? `<p class="text-[10px] text-amber-600 dark:text-amber-400 mt-2 font-medium bg-amber-50 dark:bg-amber-950/40 px-2 py-1 rounded leading-tight border border-amber-200 dark:border-amber-800/40">${cat.note}</p>` : '';
+                
+                grid.innerHTML += `
+                    <div onclick="showItems('${cat.id}')" class="bg-white dark:bg-[#0c233f] rounded-2xl p-6 w-full shadow-md border border-slate-200 dark:border-[#164273] border-t-4 border-t-[#d6ad55] dark:border-t-[#d6ad55] card-hover cursor-pointer flex flex-col items-center justify-between text-center group">
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 ${cat.bg} dark:bg-[#164273]/60 ${cat.color} dark:text-[#36c5e8] rounded-full flex items-center justify-center text-2xl mb-4 shadow-inner group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${cat.icon}"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#0b2a4a] dark:text-white mb-1 group-hover:text-[#f5c45e] transition-colors">${cat.name}</h3>
+                            <p class="text-xs text-muted font-medium mb-3">${cat.desc}</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[10px] bg-slate-100 dark:bg-[#071a2e] text-[#0b2a4a] dark:text-[#36c5e8] border border-slate-200 dark:border-[#1e3a5f] px-3 py-1 rounded-full font-bold tracking-widest uppercase">
+                                ${count} ${uiText.navigation.substanceCountUnit}
+                            </span>
+                            ${noteHtml}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function showItems(groupId) {
+            playSound('click');
+            activeCategoryGroupId = groupId;
+            const cat = categoriesData.find(c => c.id === groupId);
+            
+            document.getElementById('view-categories').classList.add('hidden');
+            document.getElementById('view-items').classList.remove('hidden');
+            document.getElementById('nav-bar').classList.remove('hidden');
+            document.getElementById('nav-bar').classList.add('flex');
+            
+            document.getElementById('current-category-title').innerText = cat.name;
+            document.getElementById('current-category-desc').innerText = uiText.navigation.selectSubstanceHint || cat.desc;
+
+            renderItems(groupId);
+        }
+
+        function renderItems(groupId) {
+            const grid = document.getElementById('items-grid');
+            grid.innerHTML = '';
+            
+            const items = bpoData.filter(b => b.group === groupId);
+            
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-muted"><i class="fa-solid fa-box-open text-4xl mb-3 text-gray-300 dark:text-slate-600"></i><p>${uiText.navigation.emptyCategory}</p></div>`;
+                return;
+            }
+
+            items.forEach(item => {
+                const isVisited = appState.visited.includes(item.id);
+                const checkIcon = isVisited ? `<div class="absolute top-2 right-2 bg-[#27afa3] text-white w-6 h-6 rounded-full border-2 border-white dark:border-[#0c233f] flex items-center justify-center shadow-md text-[10px] z-20"><i class="fa-solid fa-check"></i></div>` : '';
+                
+                const odpLvl = getLevel(item.odp, 'odp');
+                const gwpLvl = getLevel(item.gwp, 'gwp');
+
+                grid.innerHTML += `
+                    <div onclick="openProfile('${item.id}')" class="relative bg-white dark:bg-[#0c233f] rounded-2xl w-full shadow-sm hover:shadow-xl card-hover transition-all duration-300 cursor-pointer flex flex-col overflow-hidden group border border-slate-200 dark:border-[#164273] ${isVisited ? '!border-[#d6ad55] shadow-[0_0_15px_rgba(214,173,85,0.25)]' : ''}">
+                        ${checkIcon}
+                        
+                        <!-- Card Illustration -->
+                        <div class="h-32 bg-gradient-to-br ${item.color} relative flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="absolute -top-6 -right-6 w-24 h-24 bg-white/20 rounded-full blur-md"></div>
+                            <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-white/20 rounded-full blur-lg"></div>
+                            
+                            <i class="fa-solid ${item.icon} text-6xl ${item.text} drop-shadow-lg z-10 group-hover:scale-110 transition-transform duration-500"></i>
+                            
+                            <!-- ASHRAE Stage-like Number Badge (ozone-flip-cards visual motif) -->
+                            <div class="absolute top-2.5 left-2.5 bg-[#0b2a4a] text-white border-2 border-[#d6ad55] px-2.5 py-0.5 rounded-lg text-[10px] font-black shadow-md z-10 tracking-wider">
+                                ${item.rNumber}
+                            </div>
+                        </div>
+                        
+                        <!-- Card Content Details with Mini Bar Charts -->
+                        <div class="p-4 flex-grow flex flex-col justify-between border-t border-slate-100 dark:border-[#164273]">
+                            <div>
+                                <h3 class="text-base font-black text-[#0b2a4a] dark:text-white leading-tight mb-0.5 group-hover:text-[#f5c45e] transition-colors">${item.name}</h3>
+                                <p class="text-xs text-muted line-clamp-1 italic">${item.commonName}</p>
+                            </div>
+                            
+                            <!-- Mini Bar Charts -->
+                            <div class="mt-4 space-y-2.5">
+                                <div>
+                                    <div class="flex justify-between items-end mb-1">
+                                        <span class="text-[10px] font-bold text-[#0b2a4a] dark:text-[#36c5e8]">ODP: ${item.odp}</span>
+                                        <span class="text-[8px] font-bold uppercase ${odpLvl.color} px-1.5 py-0.5 rounded">${odpLvl.label}</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 dark:bg-[#071a2e] rounded-full h-1.5 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-[#36c5e8] to-[#0b2a4a]" style="width: ${item.odp === 0 ? '0%' : odpLvl.pct + '%'}"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between items-end mb-1">
+                                        <span class="text-[10px] font-bold text-[#0b2a4a] dark:text-[#f5c45e]">GWP: ${item.gwp.toLocaleString()}</span>
+                                        <span class="text-[8px] font-bold uppercase ${gwpLvl.color} px-1.5 py-0.5 rounded">${gwpLvl.label}</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 dark:bg-[#071a2e] rounded-full h-1.5 overflow-hidden">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f43f5e]" style="width: ${gwpLvl.pct}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openProfile(id) {
+            playSound('click');
+            const item = bpoData.find(b => b.id === id);
+            if (!item) return;
+
+            appState.currentBpoId = id;
+            currentRefModalCode = null;
+            saveProgress(id);
+            document.getElementById('btn-compare').classList.remove('hidden');
+
+            // Populate Text
+            document.getElementById('modal-group').innerText = item.group;
+            document.getElementById('modal-rnumber').innerText = item.rNumber;
+            document.getElementById('modal-title').innerText = item.name;
+            document.getElementById('modal-subtitle').innerText = item.commonName;
+            document.getElementById('modal-formula').innerText = item.formula;
+            document.getElementById('modal-uses').innerText = item.uses;
+
+            // Update Modal Hero Illustration
+            const modalHero = document.getElementById('modal-hero');
+            modalHero.className = `h-40 sm:h-48 relative flex items-center justify-center overflow-hidden flex-shrink-0 bg-gradient-to-br ${item.color}`;
+            const modalHeroIcon = document.getElementById('modal-hero-icon');
+            modalHeroIcon.className = `fa-solid ${item.icon} text-7xl sm:text-8xl ${item.text} drop-shadow-lg z-10 transition-transform duration-700 hover:scale-110`;
+
+            // HFC Alert
+            const hfcAlert = document.getElementById('hfc-alert');
+            if (item.group === 'HFC') {
+                hfcAlert.classList.remove('hidden');
+            } else {
+                hfcAlert.classList.add('hidden');
+            }
+
+            // ODP Visualizer
+            const odpLvl = getLevel(item.odp, 'odp');
+            document.getElementById('modal-odp-val').innerText = item.odp;
+            const badgeOdp = document.getElementById('modal-odp-badge');
+            badgeOdp.className = `px-2 py-1 rounded-md text-xs font-bold uppercase shadow-sm ${odpLvl.color}`;
+            badgeOdp.innerText = odpLvl.label;
+            document.getElementById('modal-odp-interp').innerHTML = formatTemplate(uiText.profileModal.odpInterpTemplate, { level: odpLvl.label.toLowerCase() });
+            
+            // GWP Visualizer
+            const gwpLvl = getLevel(item.gwp, 'gwp');
+            document.getElementById('modal-gwp-val').innerText = item.gwp.toLocaleString();
+            const badgeGwp = document.getElementById('modal-gwp-badge');
+            badgeGwp.className = `px-2 py-1 rounded-md text-xs font-bold uppercase shadow-sm ${gwpLvl.color}`;
+            badgeGwp.innerText = gwpLvl.label;
+            document.getElementById('modal-gwp-interp').innerHTML = formatTemplate(uiText.profileModal.gwpInterpTemplate, { level: gwpLvl.label.toLowerCase() });
+
+            // Dual Impact Conclusion
+            document.getElementById('modal-conclusion').innerHTML = getDualInterpretation(item.odp, item.gwp);
+
+            // Populate Compare Options
+            const sel = document.getElementById('comp-select-2');
+            sel.innerHTML = `<option value="">${uiText.compareModal.select2Placeholder}</option>`;
+            bpoData.forEach(b => {
+                if (b.id !== id) sel.innerHTML += `<option value="${b.id}">${b.name} (${b.group})</option>`;
+            });
+
+            document.getElementById('compare-results').classList.add('hidden');
+            document.getElementById('comp-select-2').value = '';
+
+            // Show Modal & Animate
+            document.getElementById('profile-modal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('modal-odp-bar').className = `h-2.5 rounded-full transition-all duration-1000 ${odpLvl.bar}`;
+                document.getElementById('modal-odp-bar').style.width = item.odp === 0 ? '0%' : `${odpLvl.pct}%`;
+                
+                document.getElementById('modal-gwp-bar').className = `h-2.5 rounded-full transition-all duration-1000 ${gwpLvl.bar}`;
+                document.getElementById('modal-gwp-bar').style.width = `${gwpLvl.pct}%`;
+            }, 50);
+        }
+
+        document.getElementById('btn-compare').addEventListener('click', () => {
+            const item = bpoData.find(b => b.id === appState.currentBpoId);
+            if (!item) return;
+            document.getElementById('comp-selected-1').innerText = item.name;
+            document.getElementById('profile-modal').classList.add('hidden');
+            document.getElementById('compare-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('comp-select-2').addEventListener('change', (e) => {
+            const id2 = e.target.value;
+            const resTable = document.getElementById('compare-results');
+            if (!id2) return resTable.classList.add('hidden');
+
+            const item1 = bpoData.find(b => b.id === appState.currentBpoId);
+            const item2 = bpoData.find(b => b.id === id2);
+
+            const odp1Badge = getLevel(item1.odp, 'odp');
+            const odp2Badge = getLevel(item2.odp, 'odp');
+            const gwp1Badge = getLevel(item1.gwp, 'gwp');
+            const gwp2Badge = getLevel(item2.gwp, 'gwp');
+
+            document.getElementById('comp-name-1').innerText = item1.name;
+            document.getElementById('comp-name-2').innerText = item2.name;
+
+            document.getElementById('comp-rnum-1').innerText = item1.rNumber;
+            document.getElementById('comp-rnum-2').innerText = item2.rNumber;
+            
+            document.getElementById('comp-group-1').innerHTML = `<span class="px-2 py-1 bg-gray-100 rounded text-xs font-bold text-navy">${item1.group}</span>`;
+            document.getElementById('comp-group-2').innerHTML = `<span class="px-2 py-1 bg-gray-100 rounded text-xs font-bold text-navy">${item2.group}</span>`;
+            
+            document.getElementById('comp-odp-1').innerHTML = `<div class="font-bold text-lg">${item1.odp}</div><span class="text-[10px] px-2 py-0.5 rounded uppercase ${odp1Badge.color}">${odp1Badge.label}</span>`;
+            document.getElementById('comp-odp-2').innerHTML = `<div class="font-bold text-lg">${item2.odp}</div><span class="text-[10px] px-2 py-0.5 rounded uppercase ${odp2Badge.color}">${odp2Badge.label}</span>`;
+            
+            document.getElementById('comp-gwp-1').innerHTML = `<div class="font-bold text-lg">${item1.gwp.toLocaleString()}</div><span class="text-[10px] px-2 py-0.5 rounded uppercase ${gwp1Badge.color}">${gwp1Badge.label}</span>`;
+            document.getElementById('comp-gwp-2').innerHTML = `<div class="font-bold text-lg">${item2.gwp.toLocaleString()}</div><span class="text-[10px] px-2 py-0.5 rounded uppercase ${gwp2Badge.color}">${gwp2Badge.label}</span>`;
+            
+            document.getElementById('comp-uses-1').innerText = item1.uses;
+            document.getElementById('comp-uses-2').innerText = item2.uses;
+
+            resTable.classList.remove('hidden');
+        });
+
+        function closeModal(id) {
+            playSound('click');
+            document.getElementById(id).classList.add('hidden');
+            if (id === 'compare-modal' && appState.currentBpoId) {
+                document.getElementById('profile-modal').classList.remove('hidden');
+            }
+        }
+
+        window.onload = () => {
+            loadAppData();
+        };
+    </script>
+</body>
+</html>

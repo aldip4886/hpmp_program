@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ODS Around Us — e-Learning Green Customs | Ministry of Finance RI</title>
+  <meta name="description" content="Modul interaktif Hotspot pembelajaran mengenai Bahan Perusak Ozon (BPO) dan gas HFC pada sistem rumah dan peralatan di sekitar kita dengan sistem floating callouts.">
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet (Kemenkeu Corporate Design System) -->
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- Ambient Cosmic & Atmospheric Glow Background -->
+  <div class="cosmos-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Application Wrapper -->
+  <main class="app-container">
+
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="header-top">
+        <nav class="header-controls" aria-label="Pengaturan Modul">
+          <!-- Language Toggle -->
+          <button type="button" id="btn-lang-toggle" class="btn-control" aria-label="Ganti Bahasa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button type="button" id="btn-theme-toggle" class="btn-control" aria-label="Ganti ke Tema Gelap">
+            <span id="theme-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Audio FX Toggle -->
+          <button type="button" id="btn-sound-toggle" class="btn-control" aria-label="Efek Suara">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-action-row">
+        <div class="instruction-banner">
+          <span class="instruction-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+            </svg>
+          </span>
+          <span id="instruction-text" data-i18n="instruction">Select each callout card or hotspot pin to discover the materials used and their functions.</span>
+        </div>
+
+        <div class="header-progress-group" role="region" aria-label="Exploration Progress Status">
+          <span id="progress-counter" class="progress-counter-compact">0/6</span>
+          <div class="progress-track-outer">
+            <div id="progress-fill" class="progress-track-fill" style="width: 0%;"></div>
+          </div>
+          <div id="completion-badge" class="completion-badge" aria-live="polite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-i18n="completionStatus">Completed</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive House Systems Scene Viewport with Floating Callouts -->
+    <section class="scene-container" aria-label="Interactive House Systems Architectural Cutaway">
+      <div class="scene-aspect-ratio">
+        <!-- Base Architectural Cutaway Image -->
+        <picture>
+          <source srcset="assets/images/house-showcase.webp" type="image/webp">
+          <img src="assets/images/house-showcase.png" 
+               id="scene-base-img" 
+               class="scene-image" 
+               alt="Ilustrasi potongan rumah modern memperlihatkan sistem refrigeran dan bahan perusak ozon.">
+        </picture>
+
+        <!-- Dynamic SVG Leader Lines connecting Pins to Callouts -->
+        <svg id="leader-lines-svg" class="leader-lines-svg" aria-hidden="true"></svg>
+
+        <!-- Equipment Target Pins Layer -->
+        <div id="hotspot-pins-layer" class="hotspot-pins-layer" role="region" aria-label="Titik Pin Peralatan"></div>
+
+        <!-- Floating Callout Cards Layer -->
+        <div id="callouts-layer" class="callouts-layer" role="region" aria-label="Kartu Callout Peralatan"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detailed Modal Card Dialog Component -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      
+      <!-- Close Button -->
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Tutup Dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Left Media Column -->
+      <div class="modal-media">
+        <div class="modal-media-glow" aria-hidden="true"></div>
+        <img src="assets/images/hotspot-thumbnails/ac.webp" 
+             id="modal-thumb-img" 
+             class="modal-thumbnail" 
+             alt="Visual Objek">
+      </div>
+
+      <!-- Right Content Column -->
+      <div class="modal-body">
+        
+        <!-- Header Row -->
+        <div class="modal-header-row">
+          <div class="modal-icon-badge" id="modal-icon-badge">
+            <!-- Icon injected dynamically -->
+          </div>
+          <div class="modal-title-group">
+            <h2 class="modal-title" id="modal-title">AC (Air Conditioner)</h2>
+            <span class="modal-subtitle" id="modal-subtitle">Ruang Tamu &bull; Pendingin Ruangan</span>
+          </div>
+        </div>
+
+        <!-- Description Paragraph -->
+        <p class="modal-desc" id="modal-desc">
+          Sistem pendingin udara menggunakan siklus kompresi uap untuk menyerap kalor dari dalam ruangan.
+        </p>
+
+        <!-- Substance Highlight Box -->
+        <div class="substance-card" id="modal-substance-box">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Environmental Impact Card -->
+        <div class="impact-card" id="modal-impact-box">
+          <strong style="color: var(--text-cyan); display: block; margin-bottom: 0.2rem;" data-i18n="impactLabel">Dampak Lingkungan & Ozon:</strong>
+          <span id="modal-impact-desc">CFC dan HCFC merusak lapisan ozon stratosfer.</span>
+        </div>
+
+        <!-- Technical Caution Card -->
+        <div class="caution-card" id="modal-caution-box">
+          <svg class="caution-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div id="modal-caution-desc">
+            Penting: Jangan menyimpulkan jenis bahan hanya dari bentuk fisik luar AC. Identifikasi resmi wajib mengacu pada pelat nama teknis (nameplate) unit.
+          </div>
+        </div>
+
+        <!-- Modal Footer Navigation -->
+        <div class="modal-footer">
+          <button type="button" class="btn-nav-modal" id="modal-prev-btn" aria-label="Objek Sebelumnya">
+            &larr; <span data-i18n="prev">Sebelumnya</span>
+          </button>
+          <span class="modal-nav-counter" id="modal-nav-counter">1 / 6</span>
+          <button type="button" class="btn-nav-modal" id="modal-next-btn" aria-label="Objek Selanjutnya">
+            <span data-i18n="next">Selanjutnya</span> &rarr;
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Embedded Fallback Datasets (Ensures 100% operation on file://, Storyline, and LMS) -->
+  <script src="data/content.js"></script>
+  <script src="data/config.js"></script>
+
+  <!-- Universal Application Bundle (Runs flawlessly on file://, http://, and offline LMS) -->
+  <script src="js/app.bundle.js"></script>
+</body>
+</html>

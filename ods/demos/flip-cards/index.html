@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ozone Depletion Process | Green Customs e-Learning</title>
+  <meta name="description" content="Modul interaktif flip card mengenai 5 tahap proses penipisan lapisan ozon dengan integrasi LMS, SCORM, dan xAPI Kementerian Keuangan RI.">
+  
+  <!-- Poppins Font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet (Kemenkeu Corporate Design System) -->
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- Ambient Cosmic & Atmospheric Glow Background -->
+  <div class="cosmos-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Application Wrapper -->
+  <main class="app-container">
+
+    <!-- Header Section -->
+    <header class="app-header animate-fade-in-up">
+      <div class="header-top">
+        <div class="progress-info">
+          <span data-i18n="progressLabel">Learning Progress</span>:
+          <strong id="progress-count">0 / 5</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <nav class="header-controls" aria-label="Pengaturan Interaksi">
+          <!-- Language Toggle -->
+          <button type="button" id="btn-lang-toggle" class="btn-control" aria-label="Ganti Bahasa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button type="button" id="btn-theme-toggle" class="btn-control" aria-label="Ganti Tema">
+            <span id="theme-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+          </button>
+
+          <!-- Audio FX Toggle -->
+          <button type="button" id="btn-sound-toggle" class="btn-control" aria-label="Efek Suara">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 5 Flip Cards Grid -->
+    <section class="cards-sequence-wrapper" aria-label="Urutan 5 Tahap Penipisan Lapisan Ozon">
+      <div class="cards-grid" id="cards-grid">
+        <!-- Rendered instantly by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Complete Embedded Data: Guarantees 100% offline & file:/// execution without CORS block -->
+  <script>
+    window.__EMBEDDED_CONFIG__ = {
+      "app": { "id": "ozone-depletion-flip-cards", "version": "1.0.0" },
+      "behavior": { "multipleOpen": true, "minCardsForCompletion": 5, "enableSoundEffects": false },
+      "appearance": { "defaultTheme": "light" },
+      "i18n": { "defaultLanguage": "en", "supportedLanguages": ["id", "en"] },
+      "tracking": { "enabled": true, "debug": true, "activityId": "https://kemenkeu.go.id/elearning/green-customs/ozone-depletion-flip-cards" }
+    };
+
+    window.__EMBEDDED_CONTENT__ = {
+      "meta": { "id": "ozone-depletion-flip-cards", "version": "1.0.0", "defaultLanguage": "en" },
+      "ui": {
+        "id": {
+          "title": "Proses Penipisan Lapisan Ozon",
+          "subtitle": "Pelajari 5 tahapan berantai bagaimana Bahan Perusak Ozon (BPO) naik ke stratosfer dan mengikis lapisan ozon pelindung bumi.",
+          "flipHint": "Klik untuk penjelasan",
+          "flipBackHint": "Kembali ke ilustrasi",
+          "progressLabel": "Progres Pembelajaran",
+          "keyPointTitle": "Poin Kunci Ilmiah"
+        },
+        "en": {
+          "title": "The Ozone Depletion Process",
+          "subtitle": "Discover the 5 sequential stages of how Ozone-Depleting Substances (ODS) rise to the stratosphere and deplete Earth's protective ozone layer.",
+          "flipHint": "Click for explanation",
+          "flipBackHint": "Return to illustration",
+          "progressLabel": "Learning Progress",
+          "keyPointTitle": "Key Scientific Takeaway"
+        }
+      },
+      "cards": [
+        {
+          "id": "stage-01",
+          "order": 1,
+          "badge": "1",
+          "image": "assets/images/stage-01.png",
+          "arrowNext": true,
+          "content": {
+            "id": {
+              "title": "Pelepasan Bahan Perusak Ozon (BPO)",
+              "shortTitle": "Pelepasan BPO",
+              "description": "Senyawa kimia buatan manusia seperti Klorofluorokarbon (CFC) dan Halon dilepaskan ke atmosfer dari kebocoran atau penggunaan mesin pendingin (AC & refrigeran), kaleng aerosol semprot, insulasi busa, dan pelarut industri.",
+              "keyPoint": "Molekul BPO sangat stabil di troposfer sehingga tidak mudah terurai secara kimiawi atau hanyut terbawa air hujan.",
+              "tags": ["Emisi Industri", "Aerosol & Refrigeran", "Karakteristik BPO"]
+            },
+            "en": {
+              "title": "Release of Ozone-Depleting Substances (ODS)",
+              "shortTitle": "ODS Emission",
+              "description": "Synthetic chemical compounds such as Chlorofluorocarbons (CFCs) and Halons are released into the air from leaking refrigerants (ACs & chillers), aerosol spray propellants, foam insulation, and industrial solvents.",
+              "keyPoint": "ODS molecules are chemically inert and highly durable in the troposphere, meaning rain and common weather cannot wash them out.",
+              "tags": ["Industrial Emissions", "Aerosols & AC", "ODS Properties"]
+            }
+          }
+        },
+        {
+          "id": "stage-02",
+          "order": 2,
+          "badge": "2",
+          "image": "assets/images/stage-02.png",
+          "arrowNext": true,
+          "content": {
+            "id": {
+              "title": "BPO Naik ke Stratosfer",
+              "shortTitle": "Naik ke Stratosfer",
+              "description": "Karena tidak terurai di atmosfer bawah, molekul BPO perlahan terangkat oleh sirkulasi angin global selama bertahun-tahun melintasi troposfer menuju lapisan stratosfer (ketinggian 15â€“35 km di atas permukaan bumi).",
+              "keyPoint": "Stratosfer adalah rumah bagi konsentrasi tertinggi lapisan ozon (Oâ‚ƒ) alami yang bertugas menyerap radiasi ultraviolet matahari.",
+              "tags": ["Sirkulasi Udara", "Lapisan Stratosfer", "Ketahanan Molekul"]
+            },
+            "en": {
+              "title": "ODS Drift into the Stratosphere",
+              "shortTitle": "Rise to Stratosphere",
+              "description": "Unaffected by rain or lower atmospheric turbulence, buoyant ODS molecules slowly drift upward over several years, propelled by global air currents until reaching the stratosphere (15â€“35 km altitude).",
+              "keyPoint": "The stratosphere houses Earth's natural ozone layer (Oâ‚ƒ), which acts as a protective sunscreen against energetic ultraviolet radiation.",
+              "tags": ["Atmospheric Currents", "Stratosphere", "Molecule Lifespan"]
+            }
+          }
+        },
+        {
+          "id": "stage-03",
+          "order": 3,
+          "badge": "3",
+          "image": "assets/images/stage-03.png",
+          "arrowNext": true,
+          "content": {
+            "id": {
+              "title": "Pelepasan Atom Klorin oleh Sinar UV",
+              "shortTitle": "Pelepasan Klorin oleh UV",
+              "description": "Di lapisan stratosfer, molekul BPO terpapar radiasi sinar ultraviolet berenergi tinggi (terutama UV-C) dari matahari. Energi foton UV yang kuat memutus ikatan kimia senyawa CFC (fotodisosiasi) dan membebaskan atom Klorin (Cl) reaktif.",
+              "keyPoint": "Atom klorin yang terbebas berada dalam bentuk radikal bebas berenergi tinggi yang siap menyerang molekul gas di sekitarnya.",
+              "tags": ["Radiasi UV-C", "Fotodisosiasi", "Radikal Klorin (Cl)"]
+            },
+            "en": {
+              "title": "UV Radiation Releases Chlorine Atoms",
+              "shortTitle": "Chlorine Cleavage by UV",
+              "description": "Upon reaching the stratosphere, ODS molecules are bombarded by intense solar ultraviolet radiation (UV-C). This high-energy photolysis breaks the carbon-chlorine bond, liberating highly reactive Chlorine (Cl) atoms.",
+              "keyPoint": "The liberated chlorine exists as a high-energy free radical, primed to react vigorously with surrounding ozone molecules.",
+              "tags": ["UV Radiation", "Photolysis", "Chlorine Radical (Cl)"]
+            }
+          }
+        },
+        {
+          "id": "stage-04",
+          "order": 4,
+          "badge": "4",
+          "image": "assets/images/stage-04.png",
+          "arrowNext": true,
+          "content": {
+            "id": {
+              "title": "Reaksi Klorin dengan Ozon",
+              "shortTitle": "Reaksi Katalitik Klorin",
+              "description": "Atom Klorin (Cl) bertindak sebagai katalis perusak: Cl bereaksi dengan molekul ozon (Oâ‚ƒ) menghasilkan Klorin Monoksida (ClO) dan Oksigen (Oâ‚‚). ClO kemudian bereaksi dengan atom oksigen bebas, melepaskan kembali atom Cl untuk mengulang siklus perusakan.",
+              "keyPoint": "Satu atom klorin tunggal dapat menghancurkan lebih dari 100.000 molekul ozon sebelum akhirnya dinetralkan keluar dari stratosfer.",
+              "tags": ["Siklus Katalitik", "Peruraian Oâ‚ƒ â†’ Oâ‚‚", "Reaksi Berantai"]
+            },
+            "en": {
+              "title": "Chlorine Catalytic Reaction with Ozone",
+              "shortTitle": "Catalytic Destruction",
+              "description": "Free chlorine initiates a catalytic destruction cycle: Cl strips an oxygen atom from ozone (Oâ‚ƒ) forming Chlorine Monoxide (ClO) and Oxygen (Oâ‚‚). ClO then reacts with free oxygen radicals, regenerating Cl to destroy another ozone molecule.",
+              "keyPoint": "A single chlorine atom can break down more than 100,000 ozone molecules before finally binding into a stable reservoir compound.",
+              "tags": ["Catalytic Cycle", "Oâ‚ƒ â†’ Oâ‚‚ Breakdown", "Chain Reaction"]
+            }
+          }
+        },
+        {
+          "id": "stage-05",
+          "order": 5,
+          "badge": "5",
+          "image": "assets/images/stage-05.png",
+          "arrowNext": false,
+          "content": {
+            "id": {
+              "title": "Penipisan Lapisan Ozon",
+              "shortTitle": "Penipisan Lapisan Ozon",
+              "description": "Penghancuran ozon yang jauh melampaui laju pembentukan alaminya menyebabkan konsentrasi ozon stratosfer menipis secara drastis (dikenal sebagai 'lubang ozon'). Hal ini memicu kebocoran radiasi ultraviolet berbahaya (UV-B dan UV-A) ke permukaan bumi.",
+              "keyPoint": "Penetrasi UV-B berlebih memicu peningkatan risiko kanker kulit, katarak, penurunan kekebalan tubuh, serta merusak fitoplankton rantai makanan laut dan tanaman pangan.",
+              "tags": ["Lubang Ozon", "Paparan UV-B & UV-A", "Dampak Biosfer & Manusia"]
+            },
+            "en": {
+              "title": "Ozone Layer Depletion & UV Influx",
+              "shortTitle": "Ozone Layer Depletion",
+              "description": "Because catalytic breakdown outpaces natural photochemical generation, stratospheric ozone concentration plunges drastically (creating the 'ozone hole'). Harmful UV-B and UV-A radiation pours through the weakened shield.",
+              "keyPoint": "Unchecked UV-B penetration leads to surging skin cancers, eye cataracts, weakened immune systems, and severe harm to oceanic phytoplankton and agriculture.",
+              "tags": ["Ozone Hole", "UV-B & UV-A Influx", "Ecological & Health Impact"]
+            }
+          }
+        }
+      ]
+    };
+  </script>
+
+  <!-- Universal Script (Runs without CORS restrictions) -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
+

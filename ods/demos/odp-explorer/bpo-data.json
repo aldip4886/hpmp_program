@@ -1,0 +1,1207 @@
+{
+  "config": {
+    "defaultLanguage": "en",
+    "defaultTheme": "light",
+    "requiredSubstances": 8,
+    "thresholds": {
+      "odp": {
+        "low": 0.1,
+        "medium": 1.0
+      },
+      "gwp": {
+        "low": 10,
+        "medium": 1000
+      }
+    }
+  },
+  "locales": {
+    "id": {
+      "ui": {
+        "pageTitle": "BPO Explorer - Interactive Periodic Table",
+        "moduleTitle": "BPO Explorer",
+        "moduleDescription": "Pilih salah satu golongan Bahan Perusak Ozon (BPO) atau HFC di bawah ini untuk melihat daftar bahan beserta dampak lingkungannya secara mendetail.",
+        "welcomeModal": {
+          "heroBadge": "eLearning Green Customs • Kementerian Keuangan RI",
+          "heroTitle": "BPO Explorer",
+          "heroSubtitle": "Interactive Periodic Table of BPO & HFC",
+          "heroDescription": "Media pembelajaran interaktif untuk mengenali berbagai golongan Bahan Perusak Ozon (BPO) dan HFC, memahami karakteristik penggunaannya di industri, serta menginterpretasikan dampak lingkungannya melalui indikator ODP (Ozon) dan GWP (Iklim).",
+          "requirementTitle": "Syarat Melanjutkan Materi",
+          "requirementText": "Anda harus mengeksplorasi minimal <strong class=\"text-navy underline decoration-gold decoration-2\">{required} zat</strong> untuk dapat melanjutkan ke tahap pembelajaran berikutnya.",
+          "steps": [
+            "Pilih salah satu <strong>golongan kategori BPO atau HFC</strong> pada halaman utama.",
+            "Klik pada <strong>kartu zat</strong> untuk mempelajari karakteristik serta nilai <strong>ODP</strong> dan <strong>GWP</strong>-nya.",
+            "Pelajari minimal <strong>{required} zat</strong> hingga <em>Progress Bar</em> mencapai <strong>100%</strong>."
+          ],
+          "startButton": "Mulai Eksplorasi"
+        },
+        "progress": {
+          "inProgressTitle": "Progres Belajar: {visited} / {required} Zat Wajib ({percent}%)",
+          "completedTitle": "Target Tercapai: {visited} / {required} Zat Wajib (100%)",
+          "inProgressSubtext": "Eksplorasi <strong>{remaining} zat lagi</strong> untuk membuka tahap berikutnya.",
+          "completedSubtext": "Syarat minimal {required} zat terpenuhi ({visited}/{total} total zat). Anda dapat melanjutkan ke tahap berikutnya!",
+          "infoTooltip": "Informasi Modul & Syarat Penyelesaian"
+        },
+        "navigation": {
+          "categoriesTab": "Golongan BPO & HFC",
+          "backToCategories": "Kembali ke Kategori",
+          "selectSubstanceHint": "Pilih bahan untuk melihat detailnya",
+          "substanceCountUnit": "Bahan",
+          "emptyCategory": "Belum ada data untuk kategori ini."
+        },
+        "levels": {
+          "zero": "Nol",
+          "low": "Rendah",
+          "medium": "Sedang",
+          "high": "Tinggi"
+        },
+        "profileModal": {
+          "ashraeLabel": "ASHRAE No.",
+          "formulaLabel": "Rumus Kimia",
+          "usesLabel": "Penggunaan Utama",
+          "hfcAlertTitle": "Catatan:",
+          "hfcAlertText": "HFC bukan BPO karena tidak merusak ozon (ODP = 0). Namun, beberapa HFC dikendalikan karena memiliki potensi pemanasan global (GWP) yang sangat tinggi.",
+          "odpTitle": "Ozone Depletion Potential",
+          "odpUnit": "(ODP)",
+          "odpInterpTemplate": "Memiliki potensi perusakan ozon tingkat <strong>{level}</strong> relatif terhadap CFC-11.",
+          "gwpTitle": "Global Warming Potential",
+          "gwpUnit": "(GWP)",
+          "gwpInterpTemplate": "Memiliki potensi pemanasan global tingkat <strong>{level}</strong> relatif terhadap CO2.",
+          "conclusionTitle": "Kesimpulan Dampak",
+          "compareButton": "Bandingkan Bahan",
+          "dualInterpretations": {
+            "zeroOdp": "Bahan ini <strong>tidak merusak ozon</strong>, namun dampak pemanasan globalnya perlu dievaluasi berdasarkan nilai GWP-nya.",
+            "lowBoth": "Dampak lingkungan relatif terkelola, namun tetap dalam pengawasan.",
+            "highBoth": "<strong>PERHATIAN:</strong> Bahan ini sangat merusak lapisan ozon sekaligus memicu pemanasan global secara signifikan.",
+            "highOdp": "Fokus utama pada bahan ini adalah dampaknya yang parah terhadap <strong>Kerusakan Ozon</strong>.",
+            "highGwp": "Walaupun potensi rusak ozonnya tidak maksimal, bahan ini sangat memicu <strong>Pemanasan Global</strong>.",
+            "default": "Perlu pertimbangan matang antara manfaat teknis dan dampak lingkungannya."
+          }
+        },
+        "compareModal": {
+          "title": "Perbandingan BPO",
+          "selected1Label": "Bahan 1 (Terpilih)",
+          "vsLabel": "VS",
+          "select2Label": "Pilih Bahan 2",
+          "select2Placeholder": "-- Pilih Bahan Pembanding --",
+          "swipeHint": "Geser tabel ke samping",
+          "tableHeaders": {
+            "indicator": "Indikator",
+            "code": "Kode ASHRAE",
+            "category": "Kategori",
+            "odp": "ODP",
+            "odpSub": "Ozone Depletion",
+            "gwp": "GWP",
+            "gwpSub": "Global Warming",
+            "uses": "Penggunaan"
+          }
+        },
+        "quadrantSection": {
+          "navLabel": "Matriks Kuadran ODP vs GWP",
+          "badge": "Pemetaan Risiko Lingkungan",
+          "title": "Matriks Kuadran ODP vs GWP",
+          "subtitle": "Pemetaan posisi zat berdasarkan tingkat Ozone Depletion Potential (ODP) dan Global Warming Potential (GWP) ke dalam 4 kuadran risiko lingkungan. Klik nama zat untuk melihat detailnya.",
+          "filterCore": "15 Zat Utama Modul",
+          "filterAll": "Semua (+30 Refrigeran)",
+          "axisLow": "Sumbu GWP Rendah / Sedang (≤ 1.000)",
+          "axisHigh": "Sumbu GWP Tinggi (> 1.000)",
+          "axisOdpHigh": "ODP Tinggi / Sedang (> 0,1)",
+          "axisOdpLow": "ODP Nol / Rendah (≤ 0,1)",
+          "q1Badge": "Kuadran I • Risiko Terkelola",
+          "q1Title": "Kuadran I: ODP Nol/Rendah & GWP Rendah/Sedang",
+          "q1Desc": "Profil risiko relatif paling ramah lingkungan di kedua indikator (ODP ≤ 0,1 dan GWP ≤ 1.000).",
+          "q2Badge": "Kuadran II • Risiko Ozon",
+          "q2Title": "Kuadran II: ODP Tinggi/Sedang & GWP Rendah/Sedang",
+          "q2Desc": "Fokus ancaman utama pada penipisan lapisan pelindung ozon stratosfer dengan GWP relatif rendah hingga sedang (GWP ≤ 1.000).",
+          "q3Badge": "Kuadran III • Risiko Iklim",
+          "q3Title": "Kuadran III: ODP Nol/Rendah & GWP Tinggi",
+          "q3Desc": "Aman atau berdampak rendah bagi ozon (ODP ≤ 0,1), namun memicu pemanasan iklim global secara signifikan (GWP > 1.000).",
+          "q4Badge": "Kuadran IV • Risiko Ganda",
+          "q4Title": "Kuadran IV: ODP Tinggi/Sedang & GWP Tinggi",
+          "q4Desc": "Ancaman ganda ekstrem: merusak lapisan ozon secara signifikan sekaligus memicu pemanasan global tinggi (GWP > 1.000).",
+          "countUnit": "Zat",
+          "emptyMessage": "Tidak ada zat pada kuadran ini."
+        },
+        "refrigerantSection": {
+          "navLabel": "Skor ODP & GWP Refrigeran",
+          "badge": "Tabel Referensi Komparatif",
+          "title": "ODP & GWP Score dari Beberapa Refrigerant",
+          "subtitle": "Perbandingan nilai Ozone Depletion Potential (ODP), Global Warming Potential (GWP), tipe senyawa, serta kelas keamanan ASHRAE dari 30 jenis refrigeran.",
+          "searchPlaceholder": "Cari kode refrigeran, nama/aplikasi, tipe, atau kelas ASHRAE (misal: R32, CO2, Natural, A2L)...",
+          "sortLabel": "Urutkan:",
+          "sortOptions": {
+            "default": "Urutan Tabel Referensi",
+            "gwpDesc": "GWP: Tertinggi ke Terendah",
+            "gwpAsc": "GWP: Terendah ke Tertinggi",
+            "odpDesc": "ODP: Tertinggi ke Terendah"
+          },
+          "filterAll": "Semua Tipe",
+          "emptyMessage": "Tidak ada refrigeran yang sesuai dengan pencarian/filter.",
+          "headers": {
+            "refrigerant": "Refrigerant",
+            "commonName": "Nama Umum / Aplikasi",
+            "type": "Tipe",
+            "safetyClass": "Kelas Keamanan ASHRAE",
+            "gwp": "GWP Score",
+            "odp": "ODP Score"
+          },
+          "safetyLegendTitle": "Keterangan Kelas Keamanan ASHRAE 34:",
+          "safetyLegendItems": [
+            "<strong>A1:</strong> Toksisitas rendah, tidak mudah terbakar",
+            "<strong>A2L:</strong> Toksisitas rendah, daya bakar sangat rendah (mildly flammable)",
+            "<strong>A2:</strong> Toksisitas rendah, mudah terbakar",
+            "<strong>A3:</strong> Toksisitas rendah, sangat mudah terbakar (flammable)",
+            "<strong>B1:</strong> Toksisitas lebih tinggi, tidak mudah terbakar",
+            "<strong>B2L:</strong> Toksisitas lebih tinggi, daya bakar sangat rendah"
+          ]
+        },
+        "guideModal": {
+          "heroTitle": "Panduan Matriks ODP vs GWP",
+          "heroDescription": "Panduan memahami pemetaan kuadran risiko lingkungan dan komparasi skor refrigeran berdasarkan potensi penipisan ozon (ODP) dan pemanasan global (GWP).",
+          "thresholdTitle": "Prinsip Ambang Batas Evaluasi",
+          "thresholdText": "Matriks ini mengklasifikasikan zat ke dalam 4 kuadran risiko berdasarkan dua ambang batas acuan internasional: <strong>ODP 0,1</strong> (relatif terhadap CFC-11) dan <strong>GWP 1.000</strong> (relatif terhadap CO₂).",
+          "steps": [
+            "<strong>Kuadran I (Risiko Terkelola):</strong> ODP Rendah (≤ 0,1) & GWP Rendah (≤ 1.000) — Alternatif paling ramah lingkungan.",
+            "<strong>Kuadran II (Risiko Ozon):</strong> ODP Tinggi (> 0,1) & GWP Rendah (≤ 1.000) — Ancaman utama pada lapisan ozon stratosfer.",
+            "<strong>Kuadran III (Risiko Iklim):</strong> ODP Rendah (≤ 0,1) & GWP Tinggi (> 1.000) — Aman bagi ozon namun memicu pemanasan global tinggi (misal: HFC).",
+            "<strong>Kuadran IV (Risiko Ganda):</strong> ODP Tinggi (> 0,1) & GWP Tinggi (> 1.000) — Ancaman ganda kritis terhadap ozon dan stabilitas iklim bumi."
+          ],
+          "startButton": "Mulai Eksplorasi Matriks"
+        }
+      },
+      "categories": [
+        {
+          "id": "CFC",
+          "name": "CFC",
+          "desc": "Chlorofluorocarbon",
+          "icon": "fa-spray-can",
+          "color": "text-blue-600",
+          "bg": "bg-blue-100"
+        },
+        {
+          "id": "HCFC",
+          "name": "HCFC",
+          "desc": "Hydrochlorofluorocarbon",
+          "icon": "fa-snowflake",
+          "color": "text-cyan-600",
+          "bg": "bg-cyan-100"
+        },
+        {
+          "id": "Halon",
+          "name": "Halon",
+          "desc": "Keluarga Halon",
+          "icon": "fa-fire-extinguisher",
+          "color": "text-red-600",
+          "bg": "bg-red-100"
+        },
+        {
+          "id": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "desc": "Metil Bromida",
+          "icon": "fa-wheat-awn",
+          "color": "text-yellow-600",
+          "bg": "bg-yellow-100"
+        },
+        {
+          "id": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "desc": "Karbon Tetraklorida",
+          "icon": "fa-flask",
+          "color": "text-purple-600",
+          "bg": "bg-purple-100"
+        },
+        {
+          "id": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "desc": "Metil Kloroform",
+          "icon": "fa-bottle-droplet",
+          "color": "text-teal-600",
+          "bg": "bg-teal-100"
+        },
+        {
+          "id": "HFC",
+          "name": "HFC",
+          "desc": "Hydrofluorocarbon",
+          "icon": "fa-temperature-half",
+          "color": "text-orange-600",
+          "bg": "bg-orange-100",
+          "note": "(Bukan perusak ozon, berpotensi pemanasan global)"
+        }
+      ],
+      "substances": [
+        {
+          "id": "cfc-11",
+          "group": "CFC",
+          "name": "CFC-11",
+          "rNumber": "R-11",
+          "commonName": "Trichlorofluoromethane",
+          "formula": "CCl3F",
+          "uses": "Busa pengembang (foam blowing), refrigeran sentral, aerosol.",
+          "odp": 1.0,
+          "gwp": 4750,
+          "icon": "fa-spray-can",
+          "color": "from-blue-400 to-blue-600",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-12",
+          "group": "CFC",
+          "name": "CFC-12",
+          "rNumber": "R-12",
+          "commonName": "Dichlorodifluoromethane",
+          "formula": "CCl2F2",
+          "uses": "Refrigeran (AC mobil lama, kulkas), propelan aerosol.",
+          "odp": 1.0,
+          "gwp": 10900,
+          "icon": "fa-snowflake",
+          "color": "from-blue-500 to-blue-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-113",
+          "group": "CFC",
+          "name": "CFC-113",
+          "rNumber": "R-113",
+          "commonName": "1,1,2-Trichloro-1,2,2-trifluoroethane",
+          "formula": "C2Cl3F3",
+          "uses": "Pelarut pembersih papan sirkuit elektronik & instrumen presisi.",
+          "odp": 0.8,
+          "gwp": 6130,
+          "icon": "fa-microchip",
+          "color": "from-blue-600 to-indigo-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "hcfc-22",
+          "group": "HCFC",
+          "name": "HCFC-22",
+          "rNumber": "R-22",
+          "commonName": "Chlorodifluoromethane",
+          "formula": "CHClF2",
+          "uses": "Refrigeran (AC split rumah tangga, pendingin komersial).",
+          "odp": 0.055,
+          "gwp": 1760,
+          "icon": "fa-fan",
+          "color": "from-cyan-400 to-cyan-600",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-141b",
+          "group": "HCFC",
+          "name": "HCFC-141b",
+          "rNumber": "R-141b",
+          "commonName": "Dichlorofluoroethane",
+          "formula": "C2H3Cl2F",
+          "uses": "Bahan pengembang busa (foam blowing agent) pengganti CFC-11.",
+          "odp": 0.11,
+          "gwp": 725,
+          "icon": "fa-cubes",
+          "color": "from-cyan-500 to-cyan-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-142b",
+          "group": "HCFC",
+          "name": "HCFC-142b",
+          "rNumber": "R-142b",
+          "commonName": "1-Chloro-1,1-difluoroethane",
+          "formula": "C2H3ClF2",
+          "uses": "Campuran gas refrigeran & pengembang busa polistirena (XPS).",
+          "odp": 0.065,
+          "gwp": 2310,
+          "icon": "fa-layer-group",
+          "color": "from-cyan-600 to-sky-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "halon-1211",
+          "group": "Halon",
+          "name": "Halon-1211",
+          "rNumber": "R-12B1",
+          "commonName": "Bromochlorodifluoromethane",
+          "formula": "CBrClF2",
+          "uses": "Alat pemadam api ringan (APAR) portabel penerbangan & militer.",
+          "odp": 3.0,
+          "gwp": 1890,
+          "icon": "fa-plane-up",
+          "color": "from-red-400 to-rose-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-1301",
+          "group": "Halon",
+          "name": "Halon-1301",
+          "rNumber": "R-13B1",
+          "commonName": "Bromotrifluoromethane",
+          "formula": "CBrF3",
+          "uses": "Sistem pemadam kebakaran total flooding (ruang server, pesawat).",
+          "odp": 10.0,
+          "gwp": 7140,
+          "icon": "fa-fire-extinguisher",
+          "color": "from-red-400 to-red-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-2402",
+          "group": "Halon",
+          "name": "Halon-2402",
+          "rNumber": "R-114B2",
+          "commonName": "1,2-Dibromotetrafluoroethane",
+          "formula": "C2Br2F4",
+          "uses": "Sistem pemadam kebakaran instalasi industri berat & militer.",
+          "odp": 6.0,
+          "gwp": 1640,
+          "icon": "fa-shield-halved",
+          "color": "from-red-600 to-red-800",
+          "text": "text-red-100"
+        },
+        {
+          "id": "ch3br",
+          "group": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "rNumber": "R-20B1",
+          "commonName": "Metil Bromida",
+          "formula": "CH3Br",
+          "uses": "Fumigasi tanah pertanian, karantina, dan pra-pengapalan.",
+          "odp": 0.6,
+          "gwp": 5,
+          "icon": "fa-wheat-awn",
+          "color": "from-yellow-400 to-yellow-600",
+          "text": "text-yellow-100"
+        },
+        {
+          "id": "ccl4",
+          "group": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "rNumber": "R-10",
+          "commonName": "Karbon Tetraklorida",
+          "formula": "CCl4",
+          "uses": "Pelarut industri, bahan baku produksi CFC.",
+          "odp": 1.1,
+          "gwp": 1400,
+          "icon": "fa-flask",
+          "color": "from-purple-400 to-purple-600",
+          "text": "text-purple-100"
+        },
+        {
+          "id": "ch3ccl3",
+          "group": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "rNumber": "R-140a",
+          "commonName": "Metil Kloroform",
+          "formula": "CH3CCl3",
+          "uses": "Pelarut pembersih logam dan presisi.",
+          "odp": 0.1,
+          "gwp": 146,
+          "icon": "fa-brush",
+          "color": "from-teal-400 to-teal-600",
+          "text": "text-teal-100"
+        },
+        {
+          "id": "hfc-134a",
+          "group": "HFC",
+          "name": "HFC-134a",
+          "rNumber": "R-134a",
+          "commonName": "Tetrafluoroethane",
+          "formula": "CH2FCF3",
+          "uses": "Refrigeran AC mobil modern, lemari es (pengganti CFC-12).",
+          "odp": 0,
+          "gwp": 1430,
+          "icon": "fa-car-side",
+          "color": "from-orange-400 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-32",
+          "group": "HFC",
+          "name": "HFC-32",
+          "rNumber": "R-32",
+          "commonName": "Difluoromethane",
+          "formula": "CH2F2",
+          "uses": "Refrigeran AC hunian teknologi inverter efisiensi tinggi.",
+          "odp": 0,
+          "gwp": 675,
+          "icon": "fa-bolt",
+          "color": "from-amber-500 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-410a",
+          "group": "HFC",
+          "name": "HFC-410a",
+          "rNumber": "R-410A",
+          "commonName": "Campuran R-32 / R-125",
+          "formula": "Campuran (Mixture)",
+          "uses": "Refrigeran AC perumahan modern (pengganti HCFC-22).",
+          "odp": 0,
+          "gwp": 2088,
+          "icon": "fa-house-chimney",
+          "color": "from-orange-500 to-orange-700",
+          "text": "text-orange-100"
+        }
+      ]
+    },
+    "en": {
+      "ui": {
+        "pageTitle": "BPO Explorer - Interactive Periodic Table",
+        "moduleTitle": "ODS & HFC Explorer",
+        "moduleDescription": "Select one of the Ozone Depleting Substances (ODS) or HFC groups below to explore the substances and their environmental impacts in detail.",
+        "welcomeModal": {
+          "heroBadge": "Green Customs eLearning • Ministry of Finance of the Republic of Indonesia",
+          "heroTitle": "ODS & HFC Explorer",
+          "heroSubtitle": "Interactive Periodic Table of ODS & HFC",
+          "heroDescription": "An interactive learning tool to recognize major groups of Ozone Depleting Substances (ODS) and HFCs, understand their industrial applications, and interpret their environmental impacts through ODP (Ozone) and GWP (Climate) indicators.",
+          "requirementTitle": "Completion Requirement",
+          "requirementText": "You must explore at least <strong class=\"text-navy underline decoration-gold decoration-2\">{required} substances</strong> to unlock and proceed to the next learning stage.",
+          "steps": [
+            "Select one of the <strong>ODS or HFC category groups</strong> on the main page.",
+            "Click on a <strong>substance card</strong> to study its characteristics as well as its <strong>ODP</strong> and <strong>GWP</strong> scores.",
+            "Explore at least <strong>{required} substances</strong> until the <em>Progress Bar</em> reaches <strong>100%</strong>."
+          ],
+          "startButton": "Start Exploring"
+        },
+        "progress": {
+          "inProgressTitle": "Learning Progress: {visited} / {required} Required Substances ({percent}%)",
+          "completedTitle": "Target Reached: {visited} / {required} Required Substances (100%)",
+          "inProgressSubtext": "Explore <strong>{remaining} more substance(s)</strong> to unlock the next stage.",
+          "completedSubtext": "Minimum requirement of {required} substances met ({visited}/{total} total). You may proceed to the next stage!",
+          "infoTooltip": "Module Information & Completion Requirements"
+        },
+        "navigation": {
+          "categoriesTab": "ODS & HFC Groups",
+          "backToCategories": "Back to Categories",
+          "selectSubstanceHint": "Select a substance to view its details",
+          "substanceCountUnit": "Substances",
+          "emptyCategory": "No data available for this category."
+        },
+        "levels": {
+          "zero": "Zero",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        },
+        "profileModal": {
+          "ashraeLabel": "ASHRAE No.",
+          "formulaLabel": "Chemical Formula",
+          "usesLabel": "Primary Uses",
+          "hfcAlertTitle": "Pedagogical Note:",
+          "hfcAlertText": "HFCs are not ODS because they do not deplete the ozone layer (ODP = 0). However, many HFCs are controlled under the Kigali Amendment due to their high Global Warming Potential (GWP).",
+          "odpTitle": "Ozone Depletion Potential",
+          "odpUnit": "(ODP)",
+          "odpInterpTemplate": "Has a <strong>{level}</strong> ozone depletion potential relative to CFC-11.",
+          "gwpTitle": "Global Warming Potential",
+          "gwpUnit": "(GWP)",
+          "gwpInterpTemplate": "Has a <strong>{level}</strong> global warming potential relative to CO2.",
+          "conclusionTitle": "Impact Conclusion",
+          "compareButton": "Compare Substances",
+          "dualInterpretations": {
+            "zeroOdp": "This substance <strong>does not deplete the ozone layer</strong>, but its climate impact must be evaluated based on its GWP score.",
+            "lowBoth": "Relatively manageable environmental impact, though still subject to monitoring.",
+            "highBoth": "<strong>WARNING:</strong> This substance severely depletes the ozone layer while also driving significant global warming.",
+            "highOdp": "The primary concern for this substance is its severe impact on <strong>Ozone Depletion</strong>.",
+            "highGwp": "Although its ozone depletion potential is low, this substance strongly drives <strong>Global Warming</strong>.",
+            "default": "Requires careful consideration between technical utility and environmental impact."
+          }
+        },
+        "compareModal": {
+          "title": "Substance Comparison",
+          "selected1Label": "Substance 1 (Selected)",
+          "vsLabel": "VS",
+          "select2Label": "Select Substance 2",
+          "select2Placeholder": "-- Select Substance to Compare --",
+          "swipeHint": "Swipe table horizontally",
+          "tableHeaders": {
+            "indicator": "Indicator",
+            "code": "ASHRAE Code",
+            "category": "Category",
+            "odp": "ODP",
+            "odpSub": "Ozone Depletion",
+            "gwp": "GWP",
+            "gwpSub": "Global Warming",
+            "uses": "Primary Uses"
+          }
+        },
+        "quadrantSection": {
+          "navLabel": "ODP vs GWP Quadrant Matrix",
+          "badge": "Environmental Risk Mapping",
+          "title": "ODP vs GWP Quadrant Matrix",
+          "subtitle": "Mapping substances based on their Ozone Depletion Potential (ODP) and Global Warming Potential (GWP) into 4 environmental risk quadrants. Click any substance to view its details.",
+          "filterCore": "15 Core Module Substances",
+          "filterAll": "All (+30 Refrigerants)",
+          "axisLow": "Low / Medium GWP Axis (≤ 1,000)",
+          "axisHigh": "High GWP Axis (> 1,000)",
+          "axisOdpHigh": "High / Medium ODP (> 0.1)",
+          "axisOdpLow": "Zero / Low ODP (≤ 0.1)",
+          "q1Badge": "Quadrant I • Managed Risk",
+          "q1Title": "Quadrant I: Zero/Low ODP & Low/Medium GWP",
+          "q1Desc": "Relatively the most environmentally friendly risk profile across both indicators (ODP ≤ 0.1 and GWP ≤ 1,000).",
+          "q2Badge": "Quadrant II • Ozone Risk",
+          "q2Title": "Quadrant II: High/Medium ODP & Low/Medium GWP",
+          "q2Desc": "Primary threat is stratospheric ozone layer depletion, with relatively low to moderate GWP (GWP ≤ 1,000).",
+          "q3Badge": "Quadrant III • Climate Risk",
+          "q3Title": "Quadrant III: Zero/Low ODP & High GWP",
+          "q3Desc": "Safe or low impact on the ozone layer (ODP ≤ 0.1), but significantly drives global climate warming (GWP > 1,000).",
+          "q4Badge": "Quadrant IV • Dual Risk",
+          "q4Title": "Quadrant IV: High/Medium ODP & High GWP",
+          "q4Desc": "Extreme dual threat: significantly depletes the ozone layer while also driving high global warming (GWP > 1,000).",
+          "countUnit": "Substances",
+          "emptyMessage": "No substances in this quadrant."
+        },
+        "refrigerantSection": {
+          "navLabel": "Refrigerant ODP & GWP Scores",
+          "badge": "Comparative Reference Table",
+          "title": "ODP & GWP Scores of Common Refrigerants",
+          "subtitle": "Comparison of Ozone Depletion Potential (ODP), Global Warming Potential (GWP), chemical family type, and ASHRAE safety classification across 30 refrigerants.",
+          "searchPlaceholder": "Search refrigerant code, common name/application, type, or ASHRAE class (e.g., R32, CO2, Natural, A2L)...",
+          "sortLabel": "Sort by:",
+          "sortOptions": {
+            "default": "Reference Table Order",
+            "gwpDesc": "GWP: Highest to Lowest",
+            "gwpAsc": "GWP: Lowest to Highest",
+            "odpDesc": "ODP: Highest to Lowest"
+          },
+          "filterAll": "All Types",
+          "emptyMessage": "No refrigerants match your search or filter.",
+          "headers": {
+            "refrigerant": "Refrigerant",
+            "commonName": "Common Name / Application",
+            "type": "Type",
+            "safetyClass": "ASHRAE Safety Class",
+            "gwp": "GWP Score",
+            "odp": "ODP Score"
+          },
+          "safetyLegendTitle": "ASHRAE 34 Safety Classification Legend:",
+          "safetyLegendItems": [
+            "<strong>A1:</strong> Low toxicity, no flame propagation (non-flammable)",
+            "<strong>A2L:</strong> Low toxicity, lower flammability (mildly flammable)",
+            "<strong>A2:</strong> Low toxicity, flammable",
+            "<strong>A3:</strong> Low toxicity, higher flammability",
+            "<strong>B1:</strong> Higher toxicity, no flame propagation (non-flammable)",
+            "<strong>B2L:</strong> Higher toxicity, lower flammability (mildly flammable)"
+          ]
+        },
+        "guideModal": {
+          "heroTitle": "ODP vs GWP Matrix Guide",
+          "heroDescription": "Guide to understanding environmental risk quadrant mapping and refrigerant score comparisons based on ozone depletion potential (ODP) and global warming potential (GWP).",
+          "thresholdTitle": "Evaluation Threshold Principles",
+          "thresholdText": "This matrix classifies substances into 4 risk quadrants based on two international reference benchmarks: <strong>ODP 0.1</strong> (relative to CFC-11) and <strong>GWP 1,000</strong> (relative to CO₂).",
+          "steps": [
+            "<strong>Quadrant I (Managed Risk):</strong> Low ODP (≤ 0.1) & Low GWP (≤ 1,000) — Most environmentally friendly alternatives.",
+            "<strong>Quadrant II (Ozone Risk):</strong> High ODP (> 0.1) & Low GWP (≤ 1,000) — Primary threat is to the stratospheric ozone layer.",
+            "<strong>Quadrant III (Climate Risk):</strong> Low ODP (≤ 0.1) & High GWP (> 1,000) — Ozone-safe but potent greenhouse gases (e.g., HFCs).",
+            "<strong>Quadrant IV (Dual Risk):</strong> High ODP (> 0.1) & High GWP (> 1,000) — Critical dual threat to ozone layer and global climate stability."
+          ],
+          "startButton": "Start Exploring Matrix"
+        }
+      },
+      "categories": [
+        {
+          "id": "CFC",
+          "name": "CFC",
+          "desc": "Chlorofluorocarbon",
+          "icon": "fa-spray-can",
+          "color": "text-blue-600",
+          "bg": "bg-blue-100"
+        },
+        {
+          "id": "HCFC",
+          "name": "HCFC",
+          "desc": "Hydrochlorofluorocarbon",
+          "icon": "fa-snowflake",
+          "color": "text-cyan-600",
+          "bg": "bg-cyan-100"
+        },
+        {
+          "id": "Halon",
+          "name": "Halon",
+          "desc": "Halon Family",
+          "icon": "fa-fire-extinguisher",
+          "color": "text-red-600",
+          "bg": "bg-red-100"
+        },
+        {
+          "id": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "desc": "Bromomethane",
+          "icon": "fa-wheat-awn",
+          "color": "text-yellow-600",
+          "bg": "bg-yellow-100"
+        },
+        {
+          "id": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "desc": "Tetrachloromethane",
+          "icon": "fa-flask",
+          "color": "text-purple-600",
+          "bg": "bg-purple-100"
+        },
+        {
+          "id": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "desc": "1,1,1-Trichloroethane",
+          "icon": "fa-bottle-droplet",
+          "color": "text-teal-600",
+          "bg": "bg-teal-100"
+        },
+        {
+          "id": "HFC",
+          "name": "HFC",
+          "desc": "Hydrofluorocarbon",
+          "icon": "fa-temperature-half",
+          "color": "text-orange-600",
+          "bg": "bg-orange-100",
+          "note": "(Non-ozone depleting, high global warming potential)"
+        }
+      ],
+      "substances": [
+        {
+          "id": "cfc-11",
+          "group": "CFC",
+          "name": "CFC-11",
+          "rNumber": "R-11",
+          "commonName": "Trichlorofluoromethane",
+          "formula": "CCl3F",
+          "uses": "Foam blowing agent, centrifugal chillers, aerosol propellant.",
+          "odp": 1.0,
+          "gwp": 4750,
+          "icon": "fa-spray-can",
+          "color": "from-blue-400 to-blue-600",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-12",
+          "group": "CFC",
+          "name": "CFC-12",
+          "rNumber": "R-12",
+          "commonName": "Dichlorodifluoromethane",
+          "formula": "CCl2F2",
+          "uses": "Refrigerant (older automotive AC, domestic refrigerators), aerosol propellant.",
+          "odp": 1.0,
+          "gwp": 10900,
+          "icon": "fa-snowflake",
+          "color": "from-blue-500 to-blue-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "cfc-113",
+          "group": "CFC",
+          "name": "CFC-113",
+          "rNumber": "R-113",
+          "commonName": "1,1,2-Trichloro-1,2,2-trifluoroethane",
+          "formula": "C2Cl3F3",
+          "uses": "Cleaning solvent for electronic circuit boards and precision instruments.",
+          "odp": 0.8,
+          "gwp": 6130,
+          "icon": "fa-microchip",
+          "color": "from-blue-600 to-indigo-700",
+          "text": "text-blue-100"
+        },
+        {
+          "id": "hcfc-22",
+          "group": "HCFC",
+          "name": "HCFC-22",
+          "rNumber": "R-22",
+          "commonName": "Chlorodifluoromethane",
+          "formula": "CHClF2",
+          "uses": "Refrigerant (residential split AC, commercial refrigeration).",
+          "odp": 0.055,
+          "gwp": 1760,
+          "icon": "fa-fan",
+          "color": "from-cyan-400 to-cyan-600",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-141b",
+          "group": "HCFC",
+          "name": "HCFC-141b",
+          "rNumber": "R-141b",
+          "commonName": "Dichlorofluoroethane",
+          "formula": "C2H3Cl2F",
+          "uses": "Foam blowing agent replacing CFC-11 and industrial solvent.",
+          "odp": 0.11,
+          "gwp": 725,
+          "icon": "fa-cubes",
+          "color": "from-cyan-500 to-cyan-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "hcfc-142b",
+          "group": "HCFC",
+          "name": "HCFC-142b",
+          "rNumber": "R-142b",
+          "commonName": "1-Chloro-1,1-difluoroethane",
+          "formula": "C2H3ClF2",
+          "uses": "Refrigerant blend component & extruded polystyrene (XPS) foam blowing agent.",
+          "odp": 0.065,
+          "gwp": 2310,
+          "icon": "fa-layer-group",
+          "color": "from-cyan-600 to-sky-700",
+          "text": "text-cyan-100"
+        },
+        {
+          "id": "halon-1211",
+          "group": "Halon",
+          "name": "Halon-1211",
+          "rNumber": "R-12B1",
+          "commonName": "Bromochlorodifluoromethane",
+          "formula": "CBrClF2",
+          "uses": "Portable fire extinguishers for aviation and military applications.",
+          "odp": 3.0,
+          "gwp": 1890,
+          "icon": "fa-plane-up",
+          "color": "from-red-400 to-rose-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-1301",
+          "group": "Halon",
+          "name": "Halon-1301",
+          "rNumber": "R-13B1",
+          "commonName": "Bromotrifluoromethane",
+          "formula": "CBrF3",
+          "uses": "Total flooding fire suppression systems (server rooms, aircraft).",
+          "odp": 10.0,
+          "gwp": 7140,
+          "icon": "fa-fire-extinguisher",
+          "color": "from-red-400 to-red-600",
+          "text": "text-red-100"
+        },
+        {
+          "id": "halon-2402",
+          "group": "Halon",
+          "name": "Halon-2402",
+          "rNumber": "R-114B2",
+          "commonName": "1,2-Dibromotetrafluoroethane",
+          "formula": "C2Br2F4",
+          "uses": "Fire suppression systems in heavy industrial & military installations.",
+          "odp": 6.0,
+          "gwp": 1640,
+          "icon": "fa-shield-halved",
+          "color": "from-red-600 to-red-800",
+          "text": "text-red-100"
+        },
+        {
+          "id": "ch3br",
+          "group": "Methyl Bromide",
+          "name": "Methyl Bromide",
+          "rNumber": "R-20B1",
+          "commonName": "Bromomethane",
+          "formula": "CH3Br",
+          "uses": "Agricultural soil fumigation, quarantine, and pre-shipment treatment.",
+          "odp": 0.6,
+          "gwp": 5,
+          "icon": "fa-wheat-awn",
+          "color": "from-yellow-400 to-yellow-600",
+          "text": "text-yellow-100"
+        },
+        {
+          "id": "ccl4",
+          "group": "Carbon Tetrachloride",
+          "name": "Carbon Tetrachloride",
+          "rNumber": "R-10",
+          "commonName": "Tetrachloromethane",
+          "formula": "CCl4",
+          "uses": "Industrial solvent and chemical feedstock for CFC production.",
+          "odp": 1.1,
+          "gwp": 1400,
+          "icon": "fa-flask",
+          "color": "from-purple-400 to-purple-600",
+          "text": "text-purple-100"
+        },
+        {
+          "id": "ch3ccl3",
+          "group": "Methyl Chloroform",
+          "name": "Methyl Chloroform",
+          "rNumber": "R-140a",
+          "commonName": "1,1,1-Trichloroethane",
+          "formula": "CH3CCl3",
+          "uses": "Industrial metal degreasing and precision cleaning solvent.",
+          "odp": 0.1,
+          "gwp": 146,
+          "icon": "fa-brush",
+          "color": "from-teal-400 to-teal-600",
+          "text": "text-teal-100"
+        },
+        {
+          "id": "hfc-134a",
+          "group": "HFC",
+          "name": "HFC-134a",
+          "rNumber": "R-134a",
+          "commonName": "Tetrafluoroethane",
+          "formula": "CH2FCF3",
+          "uses": "Modern automotive air conditioning & domestic refrigeration (CFC-12 replacement).",
+          "odp": 0,
+          "gwp": 1430,
+          "icon": "fa-car-side",
+          "color": "from-orange-400 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-32",
+          "group": "HFC",
+          "name": "HFC-32",
+          "rNumber": "R-32",
+          "commonName": "Difluoromethane",
+          "formula": "CH2F2",
+          "uses": "High-efficiency residential inverter air conditioning refrigerant.",
+          "odp": 0,
+          "gwp": 675,
+          "icon": "fa-bolt",
+          "color": "from-amber-500 to-orange-600",
+          "text": "text-orange-100"
+        },
+        {
+          "id": "hfc-410a",
+          "group": "HFC",
+          "name": "HFC-410a",
+          "rNumber": "R-410A",
+          "commonName": "R-32 / R-125 Blend",
+          "formula": "Mixture",
+          "uses": "Modern residential & commercial air conditioning refrigerant (HCFC-22 replacement).",
+          "odp": 0,
+          "gwp": 2088,
+          "icon": "fa-house-chimney",
+          "color": "from-orange-500 to-orange-700",
+          "text": "text-orange-100"
+        }
+      ]
+    }
+  },
+  "refrigerantScores": [
+    {
+      "refrigerant": "R744",
+      "commonName": "Carbon Dioxide (CO2)",
+      "commonNameId": "Karbon Dioksida (CO2)",
+      "type": "Natural",
+      "safetyClass": "A1",
+      "gwpDisplay": "1",
+      "gwp": 1,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R717",
+      "commonName": "Ammonia",
+      "commonNameId": "Amonia (Ammonia)",
+      "type": "Natural",
+      "safetyClass": "B2L",
+      "gwpDisplay": "~0",
+      "gwp": 0,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R600a",
+      "commonName": "Isobutane",
+      "commonNameId": "Isobutana (Isobutane)",
+      "type": "Hydrocarbon",
+      "safetyClass": "A3",
+      "gwpDisplay": "3",
+      "gwp": 3,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R515B",
+      "commonName": "Low GWP Chillers",
+      "commonNameId": "Chiller GWP Rendah (Low GWP Chillers)",
+      "type": "HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "293",
+      "gwp": 293,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R513A",
+      "commonName": "Low GWP R134a Replacement",
+      "commonNameId": "Pengganti R134a GWP Rendah",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "631",
+      "gwp": 631,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R507",
+      "commonName": "Commercial Refrigeration",
+      "commonNameId": "Pendingin Komersial (Commercial Refrigeration)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "3985",
+      "gwp": 3985,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R466A",
+      "commonName": "Non Flammable R410A Alternative",
+      "commonNameId": "Alternatif R410A Tidak Mudah Terbakar",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "733",
+      "gwp": 733,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R454B",
+      "commonName": "R410A Replacement",
+      "commonNameId": "Pengganti R410A (R410A Replacement)",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A2L",
+      "gwpDisplay": "466",
+      "gwp": 466,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R453A",
+      "commonName": "Refrigeration Retrofit",
+      "commonNameId": "Retrofit Sistem Pendingin",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1765",
+      "gwp": 1765,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R452A",
+      "commonName": "Transport Refrigeration",
+      "commonNameId": "Pendingin Transportasi (Transport Refrigeration)",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2141",
+      "gwp": 2141,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R449A",
+      "commonName": "Lower GWP Refrigeration",
+      "commonNameId": "Pendingin GWP Lebih Rendah",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1397",
+      "gwp": 1397,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R448A",
+      "commonName": "Lower GWP Refrigeration",
+      "commonNameId": "Pendingin GWP Lebih Rendah",
+      "type": "HFC/HFO Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1387",
+      "gwp": 1387,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R438A",
+      "commonName": "R22 Retrofit Refrigerant",
+      "commonNameId": "Refrigeran Retrofit Pengganti R22",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2265",
+      "gwp": 2265,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R410A",
+      "commonName": "Air Conditioning",
+      "commonNameId": "Pendingin Ruangan (Air Conditioning)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2088",
+      "gwp": 2088,
+      "odpDisplay": "0",
+      "odp": 0,
+      "linkedSubstanceId": "hfc-410a"
+    },
+    {
+      "refrigerant": "R407F",
+      "commonName": "Refrigeration Retrofit",
+      "commonNameId": "Retrofit Sistem Pendingin",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1824",
+      "gwp": 1824,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R407C",
+      "commonName": "Air Conditioning",
+      "commonNameId": "Pendingin Ruangan (Air Conditioning)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "1774",
+      "gwp": 1774,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R407A",
+      "commonName": "Refrigeration Retrofit",
+      "commonNameId": "Retrofit Sistem Pendingin",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "2107",
+      "gwp": 2107,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R404A",
+      "commonName": "Commercial Refrigeration",
+      "commonNameId": "Pendingin Komersial (Commercial Refrigeration)",
+      "type": "HFC Blend",
+      "safetyClass": "A1",
+      "gwpDisplay": "3922",
+      "gwp": 3922,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R32",
+      "commonName": "Lower GWP Air Conditioning",
+      "commonNameId": "AC GWP Lebih Rendah (Lower GWP AC)",
+      "type": "HFC",
+      "safetyClass": "A2L",
+      "gwpDisplay": "675",
+      "gwp": 675,
+      "odpDisplay": "0",
+      "odp": 0,
+      "linkedSubstanceId": "hfc-32"
+    },
+    {
+      "refrigerant": "R290",
+      "commonName": "Propane",
+      "commonNameId": "Propana (Propane)",
+      "type": "Hydrocarbon",
+      "safetyClass": "A3",
+      "gwpDisplay": "3",
+      "gwp": 3,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R22",
+      "commonName": "HCFC Retrofit / Air Conditioning",
+      "commonNameId": "AC / Retrofit HCFC",
+      "type": "HCFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "1810",
+      "gwp": 1810,
+      "odpDisplay": "0.06",
+      "odp": 0.06,
+      "linkedSubstanceId": "hcfc-22"
+    },
+    {
+      "refrigerant": "R152a",
+      "commonName": "Aerosol / Specialty Cooling",
+      "commonNameId": "Aerosol / Pendingin Khusus",
+      "type": "HFC",
+      "safetyClass": "A2",
+      "gwpDisplay": "124",
+      "gwp": 124,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R143a",
+      "commonName": "Low Temp Blend Component",
+      "commonNameId": "Komponen Campuran Suhu Rendah",
+      "type": "HFC",
+      "safetyClass": "A2",
+      "gwpDisplay": "4470",
+      "gwp": 4470,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R134a",
+      "commonName": "Medium Temp Refrigeration",
+      "commonNameId": "Pendingin Suhu Menengah / AC Mobil",
+      "type": "HFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "1430",
+      "gwp": 1430,
+      "odpDisplay": "0",
+      "odp": 0,
+      "linkedSubstanceId": "hfc-134a"
+    },
+    {
+      "refrigerant": "R1270",
+      "commonName": "Propylene",
+      "commonNameId": "Propilena (Propylene)",
+      "type": "Hydrocarbon",
+      "safetyClass": "A3",
+      "gwpDisplay": "2",
+      "gwp": 2,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R1234ze",
+      "commonName": "Low GWP Chillers",
+      "commonNameId": "Chiller GWP Rendah (Low GWP Chillers)",
+      "type": "HFO",
+      "safetyClass": "A2L",
+      "gwpDisplay": "<1",
+      "gwp": 0.5,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R1234yf",
+      "commonName": "Automotive / Low GWP",
+      "commonNameId": "AC Otomotif / GWP Sangat Rendah",
+      "type": "HFO",
+      "safetyClass": "A2L",
+      "gwpDisplay": "<1",
+      "gwp": 0.5,
+      "odpDisplay": "0",
+      "odp": 0
+    },
+    {
+      "refrigerant": "R123",
+      "commonName": "Centrifugal Chillers",
+      "commonNameId": "Chiller Sentrifugal (Centrifugal Chillers)",
+      "type": "HCFC",
+      "safetyClass": "B1",
+      "gwpDisplay": "77",
+      "gwp": 77,
+      "odpDisplay": "0.01",
+      "odp": 0.01
+    },
+    {
+      "refrigerant": "R12",
+      "commonName": "Dichlorodifluoromethane",
+      "commonNameId": "Dichlorodifluoromethane (Freon-12)",
+      "type": "CFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "10900",
+      "gwp": 10900,
+      "odpDisplay": "1",
+      "odp": 1,
+      "linkedSubstanceId": "cfc-12"
+    },
+    {
+      "refrigerant": "R11",
+      "commonName": "Trichlorofluoromethane",
+      "commonNameId": "Trichlorofluoromethane (Freon-11)",
+      "type": "CFC",
+      "safetyClass": "A1",
+      "gwpDisplay": "4750",
+      "gwp": 4750,
+      "odpDisplay": "1",
+      "odp": 1,
+      "linkedSubstanceId": "cfc-11"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+﻿{
+    "meta":  {
+                 "id":  "ozone-depletion-flip-cards",
+                 "version":  "1.0.0",
+                 "course":  "e-Learning Green Customs",
+                 "module":  "Protokol Montreal \u0026 Perlindungan Lapisan Ozon",
+                 "defaultLanguage":  "en",
+                 "supportedLanguages":  [
+                                            "id",
+                                            "en"
+                                        ]
+             },
+    "ui":  {
+               "id":  {
+                          "headerBadge":  "MODUL INTERAKTIF",
+                          "title":  "Proses Penipisan Lapisan Ozon",
+                          "subtitle":  "Pelajari 5 tahapan berantai bagaimana Bahan Perusak Ozon (BPO) naik ke stratosfer dan mengikis lapisan ozon pelindung bumi.",
+                          "atmosphereLabel":  "Lapisan Ozon (Oâ‚ƒ)",
+                          "sunLabel":  "Matahari",
+                          "uvRays":  {
+                                         "uvC":  "UV-C (Terserap Total)",
+                                         "uvB":  "UV-B (Terserap Sebagian)",
+                                         "uvA":  "UV-A (Menembus)"
+                                     },
+                          "flipHint":  "Klik atau tekan Enter untuk melihat penjelasan",
+                          "flipBackHint":  "Klik untuk kembali ke ilustrasi",
+                          "reset":  "Atur Ulang Kartu",
+                          "flipAll":  "Balik Semua",
+                          "progressLabel":  "Progres Pembelajaran",
+                          "completedBadge":  "Selesai Dilihat",
+                          "stagePrefix":  "Tahap",
+                          "keyPointTitle":  "Poin Kunci Ilmiah",
+                          "tagsTitle":  "Fokus Materi",
+                          "themeToggle":  "Ganti Tema (Gelap/Terang)",
+                          "langToggle":  "Ganti Bahasa (ID/EN)",
+                          "audioToggle":  "Efek Suara",
+                          "statusCompleted":  "Selamat! Anda telah mempelajari seluruh 5 tahapan proses penipisan lapisan ozon.",
+                          "ariaCard":  "Kartu tahap {order}: {title}. Status: {status}."
+                      },
+               "en":  {
+                          "headerBadge":  "INTERACTIVE MODULE",
+                          "title":  "The Ozone Depletion Process",
+                          "subtitle":  "Discover the 5 sequential stages of how Ozone-Depleting Substances (ODS) rise to the stratosphere and deplete Earth\u0027s protective ozone layer.",
+                          "atmosphereLabel":  "Ozone Layer (Oâ‚ƒ)",
+                          "sunLabel":  "Sun",
+                          "uvRays":  {
+                                         "uvC":  "UV-C (Fully Absorbed)",
+                                         "uvB":  "UV-B (Partially Absorbed)",
+                                         "uvA":  "UV-A (Penetrates)"
+                                     },
+                          "flipHint":  "Click or press Enter to read explanation",
+                          "flipBackHint":  "Click to return to illustration",
+                          "reset":  "Reset Cards",
+                          "flipAll":  "Flip All",
+                          "progressLabel":  "Learning Progress",
+                          "completedBadge":  "Fully Viewed",
+                          "stagePrefix":  "Stage",
+                          "keyPointTitle":  "Key Scientific Takeaway",
+                          "tagsTitle":  "Core Topics",
+                          "themeToggle":  "Toggle Theme (Dark/Light)",
+                          "langToggle":  "Toggle Language (ID/EN)",
+                          "audioToggle":  "Sound Effects",
+                          "statusCompleted":  "Congratulations! You have completed exploring all 5 stages of the ozone depletion process.",
+                          "ariaCard":  "Card stage {order}: {title}. Status: {status}."
+                      }
+           },
+    "cards":  [
+                  {
+                      "id":  "stage-01",
+                      "order":  1,
+                      "badge":  "1",
+                      "image":  "assets/images/stage-01.png",
+                      "arrowNext":  true,
+                      "content":  {
+                                      "id":  {
+                                                 "title":  "Pelepasan Bahan Perusak Ozon (BPO)",
+                                                 "shortTitle":  "Pelepasan BPO",
+                                                 "description":  "Senyawa kimia buatan manusia seperti Klorofluorokarbon (CFC) dan Halon dilepaskan ke atmosfer dari kebocoran atau penggunaan mesin pendingin (AC \u0026 refrigeran), kaleng aerosol semprot, insulasi busa, dan pelarut industri.",
+                                                 "keyPoint":  "Molekul BPO sangat stabil di troposfer sehingga tidak mudah terurai secara kimiawi atau hanyut terbawa air hujan.",
+                                                 "tags":  [
+                                                              "Emisi Industri",
+                                                              "Aerosol \u0026 Refrigeran",
+                                                              "Karakteristik BPO"
+                                                          ]
+                                             },
+                                      "en":  {
+                                                 "title":  "Release of Ozone-Depleting Substances (ODS)",
+                                                 "shortTitle":  "ODS Emission",
+                                                 "description":  "Synthetic chemical compounds such as Chlorofluorocarbons (CFCs) and Halons are released into the air from leaking refrigerants (ACs \u0026 chillers), aerosol spray propellants, foam insulation, and industrial solvents.",
+                                                 "keyPoint":  "ODS molecules are chemically inert and highly durable in the troposphere, meaning rain and common weather cannot wash them out.",
+                                                 "tags":  [
+                                                              "Industrial Emissions",
+                                                              "Aerosols \u0026 AC",
+                                                              "ODS Properties"
+                                                          ]
+                                             }
+                                  }
+                  },
+                  {
+                      "id":  "stage-02",
+                      "order":  2,
+                      "badge":  "2",
+                      "image":  "assets/images/stage-02.png",
+                      "arrowNext":  true,
+                      "content":  {
+                                      "id":  {
+                                                 "title":  "BPO Naik ke Stratosfer",
+                                                 "shortTitle":  "Naik ke Stratosfer",
+                                                 "description":  "Karena tidak terurai di atmosfer bawah, molekul BPO perlahan terangkat oleh sirkulasi angin global selama bertahun-tahun melintasi troposfer menuju lapisan stratosfer (ketinggian 15â€“35 km di atas permukaan bumi).",
+                                                 "keyPoint":  "Stratosfer adalah rumah bagi konsentrasi tertinggi lapisan ozon (Oâ‚ƒ) alami yang bertugas menyerap radiasi ultraviolet matahari.",
+                                                 "tags":  [
+                                                              "Sirkulasi Udara",
+                                                              "Lapisan Stratosfer",
+                                                              "Ketahanan Molekul"
+                                                          ]
+                                             },
+                                      "en":  {
+                                                 "title":  "ODS Drift into the Stratosphere",
+                                                 "shortTitle":  "Rise to Stratosphere",
+                                                 "description":  "Unaffected by rain or lower atmospheric turbulence, buoyant ODS molecules slowly drift upward over several years, propelled by global air currents until reaching the stratosphere (15â€“35 km altitude).",
+                                                 "keyPoint":  "The stratosphere houses Earth\u0027s natural ozone layer (Oâ‚ƒ), which acts as a protective sunscreen against energetic ultraviolet radiation.",
+                                                 "tags":  [
+                                                              "Atmospheric Currents",
+                                                              "Stratosphere",
+                                                              "Molecule Lifespan"
+                                                          ]
+                                             }
+                                  }
+                  },
+                  {
+                      "id":  "stage-03",
+                      "order":  3,
+                      "badge":  "3",
+                      "image":  "assets/images/stage-03.png",
+                      "arrowNext":  true,
+                      "content":  {
+                                      "id":  {
+                                                 "title":  "Pelepasan Atom Klorin oleh Sinar UV",
+                                                 "shortTitle":  "Pelepasan Klorin oleh UV",
+                                                 "description":  "Di lapisan stratosfer, molekul BPO terpapar radiasi sinar ultraviolet berenergi tinggi (terutama UV-C) dari matahari. Energi foton UV yang kuat memutus ikatan kimia senyawa CFC (fotodisosiasi) dan membebaskan atom Klorin (Cl) reaktif.",
+                                                 "keyPoint":  "Atom klorin yang terbebas berada dalam bentuk radikal bebas berenergi tinggi yang siap menyerang molekul gas di sekitarnya.",
+                                                 "tags":  [
+                                                              "Radiasi UV-C",
+                                                              "Fotodisosiasi",
+                                                              "Radikal Klorin (Cl)"
+                                                          ]
+                                             },
+                                      "en":  {
+                                                 "title":  "UV Radiation Releases Chlorine Atoms",
+                                                 "shortTitle":  "Chlorine Cleavage by UV",
+                                                 "description":  "Upon reaching the stratosphere, ODS molecules are bombarded by intense solar ultraviolet radiation (UV-C). This high-energy photolysis breaks the carbon-chlorine bond, liberating highly reactive Chlorine (Cl) atoms.",
+                                                 "keyPoint":  "The liberated chlorine exists as a high-energy free radical, primed to react vigorously with surrounding ozone molecules.",
+                                                 "tags":  [
+                                                              "UV Radiation",
+                                                              "Photolysis",
+                                                              "Chlorine Radical (Cl)"
+                                                          ]
+                                             }
+                                  }
+                  },
+                  {
+                      "id":  "stage-04",
+                      "order":  4,
+                      "badge":  "4",
+                      "image":  "assets/images/stage-04.png",
+                      "arrowNext":  true,
+                      "content":  {
+                                      "id":  {
+                                                 "title":  "Reaksi Klorin dengan Ozon",
+                                                 "shortTitle":  "Reaksi Katalitik Klorin",
+                                                 "description":  "Atom Klorin (Cl) bertindak sebagai katalis perusak: Cl bereaksi dengan molekul ozon (Oâ‚ƒ) menghasilkan Klorin Monoksida (ClO) dan Oksigen (Oâ‚‚). ClO kemudian bereaksi dengan atom oksigen bebas, melepaskan kembali atom Cl untuk mengulang siklus perusakan.",
+                                                 "keyPoint":  "Satu atom klorin tunggal dapat menghancurkan lebih dari 100.000 molekul ozon sebelum akhirnya dinetralkan keluar dari stratosfer.",
+                                                 "tags":  [
+                                                              "Siklus Katalitik",
+                                                              "Peruraian Oâ‚ƒ â†’ Oâ‚‚",
+                                                              "Reaksi Berantai"
+                                                          ]
+                                             },
+                                      "en":  {
+                                                 "title":  "Chlorine Catalytic Reaction with Ozone",
+                                                 "shortTitle":  "Catalytic Destruction",
+                                                 "description":  "Free chlorine initiates a catalytic destruction cycle: Cl strips an oxygen atom from ozone (Oâ‚ƒ) forming Chlorine Monoxide (ClO) and Oxygen (Oâ‚‚). ClO then reacts with free oxygen radicals, regenerating Cl to destroy another ozone molecule.",
+                                                 "keyPoint":  "A single chlorine atom can break down more than 100,000 ozone molecules before finally binding into a stable reservoir compound.",
+                                                 "tags":  [
+                                                              "Catalytic Cycle",
+                                                              "Oâ‚ƒ â†’ Oâ‚‚ Breakdown",
+                                                              "Chain Reaction"
+                                                          ]
+                                             }
+                                  }
+                  },
+                  {
+                      "id":  "stage-05",
+                      "order":  5,
+                      "badge":  "5",
+                      "image":  "assets/images/stage-05.png",
+                      "arrowNext":  false,
+                      "content":  {
+                                      "id":  {
+                                                 "title":  "Penipisan Lapisan Ozon",
+                                                 "shortTitle":  "Penipisan Lapisan Ozon",
+                                                 "description":  "Penghancuran ozon yang jauh melampaui laju pembentukan alaminya menyebabkan konsentrasi ozon stratosfer menipis secara drastis (dikenal sebagai \u0027lubang ozon\u0027). Hal ini memicu kebocoran radiasi ultraviolet berbahaya (UV-B dan UV-A) ke permukaan bumi.",
+                                                 "keyPoint":  "Penetrasi UV-B berlebih memicu peningkatan risiko kanker kulit, katarak, penurunan kekebalan tubuh, serta merusak fitoplankton rantai makanan laut dan tanaman pangan.",
+                                                 "tags":  [
+                                                              "Lubang Ozon",
+                                                              "Paparan UV-B \u0026 UV-A",
+                                                              "Dampak Biosfer \u0026 Manusia"
+                                                          ]
+                                             },
+                                      "en":  {
+                                                 "title":  "Ozone Layer Depletion \u0026 UV Influx",
+                                                 "shortTitle":  "Ozone Layer Depletion",
+                                                 "description":  "Because catalytic breakdown outpaces natural photochemical generation, stratospheric ozone concentration plunges drastically (creating the \u0027ozone hole\u0027). Harmful UV-B and UV-A radiation pours through the weakened shield.",
+                                                 "keyPoint":  "Unchecked UV-B penetration leads to surging skin cancers, eye cataracts, weakened immune systems, and severe harm to oceanic phytoplankton and agriculture.",
+                                                 "tags":  [
+                                                              "Ozone Hole",
+                                                              "UV-B \u0026 UV-A Influx",
+                                                              "Ecological \u0026 Health Impact"
+                                                          ]
+                                             }
+                                  }
+                  }
+              ]
+}

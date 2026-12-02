@@ -1,0 +1,55 @@
+﻿{
+    "app":  {
+                "id":  "ozone-depletion-flip-cards",
+                "name":  "Proses Penipisan Lapisan Ozon Interactive Flip Cards",
+                "version":  "1.0.0",
+                "license":  "Customs Learning Resource"
+            },
+    "behavior":  {
+                     "multipleOpen":  true,
+                     "minCardsForCompletion":  5,
+                     "enableKeyboardNav":  true,
+                     "enableSoundEffects":  false,
+                     "soundVolume":  0.2,
+                     "autoScrollOnMobile":  false
+                 },
+    "appearance":  {
+                       "defaultTheme":  "light",
+                       "allowThemeToggle":  true,
+                       "showCosmicBackground":  true,
+                       "showConnectingArrows":  true,
+                       "showProgressBar":  true
+                   },
+    "i18n":  {
+                 "defaultLanguage":  "en",
+                 "supportedLanguages":  [
+                                            "id",
+                                            "en"
+                                        ],
+                 "persistPreference":  true
+             },
+    "tracking":  {
+                     "enabled":  true,
+                     "adapter":  "auto",
+                     "debug":  true,
+                     "activityId":  "https://kemenkeu.go.id/elearning/green-customs/ozone-depletion-flip-cards",
+                     "activityType":  "http://adlnet.gov/expapi/activities/interaction",
+                     "completionRule":  "all_viewed",
+                     "scorm":  {
+                                   "autoCommit":  true,
+                                   "setCompletedOnFinish":  true,
+                                   "scoreOnCompletion":  100,
+                                   "suspendDataKey":  "ozone_stages_state"
+                               },
+                     "xapi":  {
+                                  "endpoint":  "",
+                                  "auth":  "",
+                                  "verbBase":  "https://w3id.org/xapi/adl/verbs/"
+                              }
+                 },
+    "accessibility":  {
+                          "highContrastSupport":  true,
+                          "respectReducedMotion":  true,
+                          "screenReaderAnnounce":  true
+                      }
+}

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   BPO Ada di Mana? — Design Tokens & Theming System
+   Design System: Kementerian Keuangan RI Corporate Identity & Green Customs
+   ========================================================================== */
+
+:root {
+  /* Official Kemenkeu & Green Customs Palette (Dark Mode - Default) */
+  --bg-space: #071426;              /* Midnight Navy */
+  --bg-gradient-top: #050f1d;
+  --bg-gradient-mid: #0b2a4a;       /* Kemenkeu Deep Blue */
+  --bg-gradient-bottom: #071426;
+  
+  --kemenkeu-blue: #0b2a4a;         /* Official Kemenkeu Blue */
+  --kemenkeu-blue-dark: #06192d;
+  --kemenkeu-blue-light: #164273;
+  --kemenkeu-gold: #d6ad55;         /* Official Kemenkeu Warm Gold */
+  --kemenkeu-gold-bright: #f5c45e;
+  --kemenkeu-gold-glow: rgba(214, 173, 85, 0.45);
+  
+  --ozone-cyan: #36c5e8;            /* Atmospheric Cyan */
+  --ozone-cyan-glow: rgba(54, 197, 232, 0.4);
+  --customs-teal: #27afa3;          /* Green Customs Teal */
+  --customs-teal-glow: rgba(39, 175, 163, 0.4);
+  
+  --color-danger: #ef4444;
+  --color-danger-glow: rgba(239, 68, 68, 0.4);
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+  --color-purple: #a855f7;
+
+  /* Surfaces & Glassmorphism */
+  --surface-header: rgba(7, 20, 38, 0.78);
+  --surface-header-border: rgba(54, 197, 232, 0.22);
+  --surface-card: rgba(11, 42, 74, 0.88);
+  --surface-card-border: rgba(54, 197, 232, 0.3);
+  --surface-card-hover: rgba(22, 66, 115, 0.95);
+  
+  --modal-bg: rgba(9, 27, 49, 0.94);
+  --modal-border: rgba(54, 197, 232, 0.38);
+  --modal-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(54, 197, 232, 0.25);
+  
+  --dock-bg: rgba(7, 20, 38, 0.85);
+  --dock-border: rgba(54, 197, 232, 0.25);
+  --dock-item-active: rgba(214, 173, 85, 0.2);
+  --dock-item-active-border: #d6ad55;
+
+  /* Typography Colors */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-title: #ffffff;
+  --text-gold: #f5c45e;
+  --text-cyan: #36c5e8;
+
+  /* Font Family & Metrics */
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.35s cubic-bezier(0.34, 1.25, 0.64, 1);
+  --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --bg-space: #f1f5f9;
+  --bg-gradient-top: #e2e8f0;
+  --bg-gradient-mid: #cbd5e1;
+  --bg-gradient-bottom: #f8fafc;
+  
+  --surface-header: rgba(255, 255, 255, 0.9);
+  --surface-header-border: rgba(203, 213, 225, 0.9);
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --surface-card-border: rgba(203, 213, 225, 0.85);
+  --surface-card-hover: #ffffff;
+  
+  --modal-bg: rgba(255, 255, 255, 0.98);
+  --modal-border: rgba(203, 213, 225, 0.9);
+  --modal-shadow: 0 24px 60px rgba(11, 42, 74, 0.15), 0 0 30px rgba(54, 197, 232, 0.2);
+  
+  --dock-bg: rgba(255, 255, 255, 0.92);
+  --dock-border: rgba(203, 213, 225, 0.9);
+  --dock-item-active: rgba(214, 173, 85, 0.15);
+  --dock-item-active-border: #b88f34;
+
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --text-title: #071426;
+  --text-gold: #b88f34;
+  --text-cyan: #0284c7;
+}

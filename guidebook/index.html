@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Download the guidebook on controlling ODS and HFCs, a field guide for Customs officers." />
+<title>Guidebook on Controlling Ozone-Depleting Substances & HFCs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+.pg-bk{ --ink:#102532; --muted:#5c6e75; --paper:#f6f8f5; --white:#fff; --line:#d9e5e1; --teal:#0f766e; --teal-dark:#075e59; --mint:#dff3ee; --yellow:#f2c94c; --navy:#082633; --navy-2:#103744; }
+.pg-bk *{ box-sizing:border-box; }
+.pg-bk{ scroll-behavior:smooth; scroll-padding-top:72px; }
+.pg-bk{ margin:0; background:var(--paper); color:var(--ink); font-family:Poppins, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; -webkit-text-size-adjust:100%; }
+.pg-bk a{ color:inherit; text-decoration:none; }
+.pg-bk img{ max-width:100%; display:block; }
+.pg-bk button{ font:inherit; color:inherit; }
+.pg-bk :focus-visible{ outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+.pg-bk{ overflow-x:clip; }
+.pg-bk .hero-grid > *,.pg-bk .grid-2 > *,.pg-bk .panel > *{ min-width:0; }
+.pg-bk h1,.pg-bk h2{ overflow-wrap:break-word; }
+.pg-bk .wrap{ max-width:1160px; margin:0 auto; padding:0 28px; }
+.pg-bk .skip{ position:absolute; left:-999px; top:8px; background:var(--yellow); color:#17231f; padding:10px 16px; border-radius:8px; z-index:100; font-weight:700; }
+.pg-bk .skip:focus{ left:12px; }
+.pg-bk .topbar{ position:fixed; z-index:50; top:0; left:0; right:0; color:#f8fffd; transition:background .3s ease, box-shadow .3s ease; border-bottom:1px solid rgba(255,255,255,.16); }
+.pg-bk .topbar.solid{ background:rgba(8,38,51,.96); box-shadow:0 6px 24px rgba(0,0,0,.18); }
+.pg-bk .nav{ height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.pg-bk .brand{ display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+.pg-bk .brand-mark{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.55); display:grid; place-items:center; font-size:18px; }
+.pg-bk .navlinks{ display:flex; gap:24px; font-size:14px; color:rgba(248,255,253,.82); }
+.pg-bk .navlinks a{ padding:6px 0; border-bottom:2px solid transparent; }
+.pg-bk .navlinks a:hover,.pg-bk .navlinks a.on{ color:#fff; border-color:var(--yellow); }
+.pg-bk .nav-right{ display:flex; align-items:center; gap:14px; }
+.pg-bk .nav-logo{ height:44px; width:auto; }
+.pg-bk .menu-btn{ display:none; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.45); background:transparent; cursor:pointer; }
+.pg-bk .menu-btn span{ display:block; width:18px; height:2px; background:#fff; margin:4px auto; transition:.25s; }
+.pg-bk .menu-btn[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+.pg-bk .menu-btn[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.pg-bk .menu-btn[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+.pg-bk .hero{ background:var(--navy) url('assets/hero-earth.jpg') 62% center/cover no-repeat; color:#fff; position:relative; overflow:hidden; padding:150px 0 110px; isolation:isolate; }
+.pg-bk .hero:before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(5,22,33,.94) 0%,rgba(5,22,33,.82) 38%,rgba(5,22,33,.35) 72%,rgba(5,22,33,.5) 100%); }
+.pg-bk .hero:after{ content:""; position:absolute; left:0; right:0; bottom:0; height:120px; z-index:-1; background:linear-gradient(transparent,rgba(5,22,33,.55)); }
+.pg-bk .hero-grid{ position:relative; display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; }
+.pg-bk .eyebrow{ color:#8ee0d2; text-transform:uppercase; letter-spacing:.15em; font-size:12px; font-weight:800; }
+.pg-bk h1{ font-size:clamp(32px,5.4vw,66px); letter-spacing:-.06em; line-height:1.02; margin:18px 0 14px; }
+.pg-bk .hero-subtitle{ font-size:clamp(20px,2.3vw,29px); line-height:1.2; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 22px; max-width:600px; }
+.pg-bk .hero p.lead{ font-size:18px; max-width:600px; color:rgba(255,255,255,.82); margin:0 0 32px; }
+.pg-bk .actions{ display:flex; gap:12px; flex-wrap:wrap; }
+.pg-bk .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 22px; border-radius:999px; font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+.pg-bk .btn-primary{ background:var(--yellow); color:#17231f; }
+.pg-bk .btn-primary:hover{ transform:translateY(-2px); background:#ffda64; }
+.pg-bk .btn-primary svg{ transition:transform .2s ease; }
+.pg-bk .btn-primary:hover svg{ transform:translateY(2px); }
+.pg-bk .btn-ghost{ color:#fff; border-color:rgba(255,255,255,.45); }
+.pg-bk .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,.1); }
+.pg-bk .hero-note{ margin-top:48px; display:flex; gap:12px 28px; flex-wrap:wrap; color:rgba(255,255,255,.72); font-size:14px; }
+.pg-bk .hero-note span{ display:flex; align-items:center; gap:8px; }
+.pg-bk .dot{ width:7px; height:7px; border-radius:50%; background:#8ee0d2; }
+.pg-bk .bookwrap{ position:relative; display:block; justify-self:center; width:min(100%,340px); aspect-ratio:749/1063; perspective:1600px; cursor:grab; touch-action:pan-y; --T:30px; }
+.pg-bk .bookwrap:active{ cursor:grabbing; }
+.pg-bk .book{ position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-28deg)); transition:transform .6s cubic-bezier(.2,.8,.2,1); will-change:transform; }
+.pg-bk .bookwrap.live .book{ transition:transform .1s linear; }
+.pg-bk .face{ position:absolute; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.pg-bk .face-front{ inset:0; transform:translateZ(calc(var(--T) / 2)); border-radius:2px 6px 6px 2px; overflow:hidden; background:#fff; }
+.pg-bk .face-front img{ width:100%; height:100%; object-fit:cover; display:block; }
+.pg-bk .face-front:after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(0,0,0,.32) 0,rgba(0,0,0,.06) 2.5%,rgba(255,255,255,.28) 3.6%,rgba(0,0,0,.08) 5.2%,transparent 9%); }
+.pg-bk .glare{ position:absolute; inset:0; pointer-events:none; opacity:var(--go,0); background:radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgba(255,255,255,.6), rgba(255,255,255,0) 55%); mix-blend-mode:soft-light; transition:opacity .3s; }
+.pg-bk .face-back{ inset:0; transform:translateZ(calc(var(--T) / -2)) rotateY(180deg); background:#0a2f3f; border-radius:6px 2px 2px 6px; }
+.pg-bk .face-spine{ top:0; bottom:0; left:0; width:var(--T); transform:translateX(calc(var(--T) / -2)) rotateY(-90deg); background:linear-gradient(90deg,#0a2f3f,#14587a 40%,#0a2f3f); display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:2px 0 0 2px; }
+.pg-bk .face-spine b{ writing-mode:vertical-rl; transform:rotate(180deg); color:#f2c94c; font:700 11px/1 Poppins,sans-serif; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; }
+.pg-bk .face-right,.pg-bk .face-top,.pg-bk .face-bottom{ background:#f4efe3 repeating-linear-gradient(90deg,rgba(60,50,30,.18) 0 1px,transparent 1px 3px); }
+.pg-bk .face-right{ top:3px; bottom:3px; right:0; width:var(--T); transform:translateX(calc(var(--T) / 2)) rotateY(90deg); background:#f4efe3 repeating-linear-gradient(0deg,rgba(60,50,30,.2) 0 1px,transparent 1px 3px); box-shadow:inset 6px 0 10px rgba(0,0,0,.18); }
+.pg-bk .face-top{ left:3px; right:3px; top:0; height:var(--T); transform:translateY(calc(var(--T) / -2)) rotateX(90deg); }
+.pg-bk .face-bottom{ left:3px; right:3px; bottom:0; height:var(--T); transform:translateY(calc(var(--T) / 2)) rotateX(-90deg); filter:brightness(.8); }
+.pg-bk .shadow3d{ position:absolute; left:8%; right:-4%; bottom:-34px; height:36px; background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%); filter:blur(8px); z-index:-1; transform:translateX(var(--sx,0)); transition:transform .3s; }
+.pg-bk .book-hint{ position:absolute; left:50%; bottom:-64px; transform:translateX(-50%); white-space:nowrap; font-size:12px; color:rgba(255,255,255,.75); letter-spacing:.04em; }
+.pg-bk .book-tag{ position:absolute; right:-6px; bottom:-14px; z-index:2; background:var(--yellow); color:#17231f; font-weight:800; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:9px 14px; border-radius:999px; box-shadow:0 8px 20px rgba(0,0,0,.3); }
+.pg-bk section{ padding:100px 0; }
+.pg-bk .kicker{ color:var(--teal); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:800; }
+.pg-bk h2{ font-size:clamp(32px,4vw,52px); line-height:1.05; letter-spacing:-.05em; margin:14px 0 18px; }
+.pg-bk .lede{ font-size:18px; color:var(--muted); max-width:700px; }
+.pg-bk .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+.pg-bk .dark{ background:var(--navy); color:#eaf7f4; }
+.pg-bk .dark .kicker{ color:#8ee0d2; }
+.pg-bk .dark .lede{ color:#b8c9c8; }
+.pg-bk .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:46px; }
+.pg-bk .stat{ background:var(--white); padding:24px; min-height:140px; }
+.pg-bk .stat strong{ display:block; font-size:32px; letter-spacing:-.05em; color:var(--teal-dark); line-height:1.1; }
+.pg-bk .stat span{ display:block; color:var(--muted); font-size:14px; margin-top:6px; }
+.pg-bk .callout{ background:var(--mint); border-radius:22px; padding:30px; }
+.pg-bk .callout h3{ margin:0 0 10px; font-size:24px; letter-spacing:-.04em; }
+.pg-bk .callout p{ margin:0; color:#315e5c; }
+.pg-bk .callout cite{ display:block; margin-top:14px; font-style:normal; font-size:13px; color:#235a57; font-weight:600; }
+.pg-bk .tabs{ display:flex; gap:8px; margin-top:40px; flex-wrap:wrap; }
+.pg-bk .tab{ border:1px solid rgba(255,255,255,.22); background:transparent; border-radius:999px; padding:11px 20px; cursor:pointer; font-weight:600; font-size:14px; color:#cfe3e0; transition:.2s; min-height:44px; }
+.pg-bk .tab:hover{ border-color:#8ee0d2; color:#fff; }
+.pg-bk .tab[aria-selected="true"]{ background:var(--yellow); border-color:var(--yellow); color:#17231f; }
+.pg-bk .panel{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:42px; background:var(--navy-2); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:36px; }
+.pg-bk .panel[hidden]{ display:none; }
+.pg-bk .panel h3{ font-size:28px; letter-spacing:-.04em; margin:8px 0 12px; line-height:1.1; }
+.pg-bk .panel .part-no{ color:#8ee0d2; font-size:13px; font-weight:800; letter-spacing:.12em; }
+.pg-bk .panel p{ color:#b8c9c8; margin:0; }
+.pg-bk .toc{ list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.14); align-self:start; }
+.pg-bk .toc li{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.14); font-size:16px; }
+.pg-bk .toc b{ color:#8ee0d2; font-weight:600; font-variant-numeric:tabular-nums; }
+.pg-bk .viewer{ margin-top:42px; display:grid; grid-template-columns:260px 1fr; gap:36px; align-items:start; }
+.pg-bk .thumbs{ display:grid; gap:8px; }
+.pg-bk .thumb{ text-align:left; border:1px solid var(--line); background:#fff; border-radius:14px; padding:14px 16px; cursor:pointer; transition:.2s; }
+.pg-bk .thumb:hover{ border-color:#9bcfc6; transform:translateX(3px); }
+.pg-bk .thumb[aria-selected="true"]{ border-color:var(--teal); background:var(--mint); }
+.pg-bk .thumb em{ display:block; font-style:normal; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-weight:800; }
+.pg-bk .thumb strong{ display:block; font-size:15px; letter-spacing:-.02em; margin-top:2px; }
+.pg-bk .stage{ position:relative; }
+.pg-bk .stage-frame{ display:block; width:100%; padding:0; border:1px solid var(--line); background:#fff; border-radius:16px; overflow:hidden; cursor:zoom-in; box-shadow:0 20px 40px -20px rgba(16,37,50,.28); }
+.pg-bk .stage-frame img{ width:100%; height:auto; aspect-ratio:1497/1063; object-fit:cover; transition:opacity .25s ease; }
+.pg-bk .stage-meta{ display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-top:16px; }
+.pg-bk .stage-meta p{ margin:0; color:var(--muted); font-size:15px; max-width:560px; }
+.pg-bk .stage-meta .pages{ font-weight:700; color:var(--teal-dark); font-size:13px; letter-spacing:.06em; white-space:nowrap; }
+.pg-bk .stage-hint{ position:absolute; top:14px; right:14px; background:rgba(8,38,51,.85); color:#fff; font-size:12px; padding:6px 12px; border-radius:999px; pointer-events:none; }
+.pg-bk .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
+.pg-bk .chip{ border:1px solid rgba(255,255,255,.25); background:transparent; color:#dff3ee; padding:9px 16px; border-radius:999px; cursor:pointer; font-size:14px; font-weight:600; min-height:44px; transition:.2s; }
+.pg-bk .chip:hover{ border-color:#8ee0d2; }
+.pg-bk .chip[aria-pressed="true"]{ background:#8ee0d2; border-color:#8ee0d2; color:#06242b; }
+.pg-bk .fam{ margin-top:22px; display:grid; grid-template-columns:auto 1fr; gap:10px 28px; background:var(--navy-2); border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:30px; align-items:start; }
+.pg-bk .fam .tag{ font-size:12px; font-weight:800; letter-spacing:.12em; color:#8ee0d2; text-transform:uppercase; }
+.pg-bk .fam h3{ margin:2px 0 0; font-size:26px; letter-spacing:-.04em; grid-column:1/-1; }
+.pg-bk .fam p{ margin:0; color:#b8c9c8; grid-column:1/-1; max-width:760px; }
+.pg-bk .fam .ozone{ grid-column:1/-1; display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.pg-bk .fam .ozone span{ font-size:13px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.08); color:#dff3ee; }
+.pg-bk .fam .ozone span.warn{ background:rgba(242,201,76,.18); color:#ffe38a; }
+.pg-bk .timeline{ margin-top:46px; position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.pg-bk .timeline:before{ content:""; height:2px; background:#7fc8be; position:absolute; top:19px; left:6%; right:6%; }
+.pg-bk .milestone{ position:relative; z-index:1; transition:transform .25s ease; }
+.pg-bk .milestone:hover{ transform:translateY(-6px); }
+.pg-bk .milestone-dot{ min-width:40px; height:40px; padding:0 12px; width:max-content; border-radius:999px; background:var(--yellow); display:grid; place-items:center; color:#112229; font-weight:800; font-size:14px; border:5px solid var(--navy); box-sizing:content-box; margin-bottom:17px; }
+.pg-bk .milestone strong{ font-size:20px; display:block; }
+.pg-bk .milestone p{ color:#b8c9c8; font-size:14px; margin:7px 0 0; }
+.pg-bk .check-list{ list-style:none; padding:0; margin:30px 0 0; display:grid; gap:16px; }
+.pg-bk .check-list li{ display:flex; gap:14px; font-size:17px; }
+.pg-bk .check{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; font-weight:900; font-size:14px; margin-top:2px; }
+.pg-bk .faq{ margin-top:30px; border-top:1px solid var(--line); }
+.pg-bk details{ border-bottom:1px solid var(--line); padding:20px 0; }
+.pg-bk summary{ cursor:pointer; font-weight:700; font-size:17px; list-style:none; display:flex; justify-content:space-between; gap:20px; }
+.pg-bk summary::-webkit-details-marker{ display:none; }
+.pg-bk summary:after{ content:'+'; color:var(--teal); font-size:24px; font-weight:400; line-height:1; }
+.pg-bk details[open] summary:after{ content:'−'; }
+.pg-bk details p{ color:var(--muted); max-width:760px; margin:13px 0 0; }
+.pg-bk .cta{ background:linear-gradient(135deg,#dff3ee,#fff4cb); border-radius:28px; padding:52px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.pg-bk .cta h2{ margin-bottom:8px; }
+.pg-bk .cta p{ color:#42625f; margin:0; max-width:560px; }
+.pg-bk .cta .small{ font-size:13px; margin-top:12px; color:#4f6d6a; }
+.pg-bk footer{ color:#d8ebe8; background:linear-gradient(135deg,#061d28,#0b3a45); font-size:14px; }
+.pg-bk .footer-main{ padding:58px 0 42px; display:grid; grid-template-columns:1fr auto; gap:42px; align-items:start; }
+.pg-bk .footer-brand{ display:flex; gap:18px; align-items:flex-start; }
+.pg-bk .footer-logo{ width:220px; height:auto; flex:none; border-radius:14px; }
+.pg-bk .footer-brand h3{ margin:0; color:#fff; font-size:20px; letter-spacing:-.03em; }
+.pg-bk .footer-brand p{ margin:5px 0 0; color:#a9c3c2; }
+.pg-bk .footer-links{ display:grid; gap:8px; color:#c1d7d4; text-align:right; }
+.pg-bk .footer-links a:hover{ color:#fff; }
+.pg-bk footer .footer-row{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,.14); padding:20px 0 24px; color:#94b4b2; font-size:12px; }
+.pg-bk .lb{ position:fixed; inset:0; z-index:90; background:rgba(4,16,22,.94); display:grid; grid-template-rows:auto 1fr; padding:14px; }
+.pg-bk .lb[hidden]{ display:none; }
+.pg-bk .lb-bar{ display:flex; justify-content:space-between; align-items:center; color:#dff3ee; gap:16px; padding:4px 6px 12px; font-size:14px; }
+.pg-bk .lb-bar button{ background:rgba(255,255,255,.12); border:0; color:#fff; width:44px; height:44px; border-radius:50%; font-size:22px; cursor:pointer; }
+.pg-bk .lb-bar button:hover{ background:rgba(255,255,255,.25); }
+.pg-bk .lb-scroll{ overflow:auto; display:grid; place-items:center; min-height:0; }
+.pg-bk .lb-scroll img{ max-width:none; width:min(1500px,100%); height:auto; background:#fff; }
+.pg-bk .lb.zoom .lb-scroll{ place-items:start; }
+.pg-bk .lb.zoom .lb-scroll img{ width:2000px; max-width:none; }
+.pg-bk .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+.pg-bk .reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){.pg-bk{scroll-behavior:auto}
+.pg-bk .reveal{opacity:1;transform:none;transition:none}
+.pg-bk .book,.pg-bk .shadow3d,.pg-bk .btn,.pg-bk .milestone,.pg-bk .thumb{transition:none}}
+@media (max-width:960px){.pg-bk .hero-grid,.pg-bk .grid-2,.pg-bk .panel{ grid-template-columns:minmax(0,1fr); gap:36px }
+.pg-bk .bookwrap{ width:min(68%,290px); margin-bottom:40px; --T:24px }
+.pg-bk .viewer{ grid-template-columns:1fr }
+.pg-bk .thumbs{ grid-auto-flow:column; grid-auto-columns:minmax(170px,1fr); overflow-x:auto; padding-bottom:8px; scroll-snap-type:x proximity; }
+.pg-bk .thumb{ scroll-snap-align:start }
+.pg-bk .thumb:hover{ transform:none }
+.pg-bk .stats{ grid-template-columns:repeat(2,1fr) }
+.pg-bk .timeline{ grid-template-columns:1fr; gap:26px }
+.pg-bk .timeline:before{ display:none }
+.pg-bk .milestone{ display:grid; grid-template-columns:auto 1fr; column-gap:16px }
+.pg-bk .milestone-dot{ margin:0; grid-row:span 2; min-width:52px }}
+@media (max-width:760px){.pg-bk .wrap{ padding:0 20px }
+.pg-bk .menu-btn{ display:block }
+.pg-bk .nav-logo{ display:none }
+.pg-bk .navlinks{ position:fixed; top:72px; left:0; right:0; background:var(--navy); flex-direction:column; gap:0; padding:8px 20px 20px; font-size:17px; transform:translateY(-130%); transition:transform .3s ease; border-bottom:1px solid rgba(255,255,255,.16); }
+.pg-bk .navlinks.open{ transform:none }
+.pg-bk .navlinks a{ padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1) }
+.pg-bk .topbar{ background:rgba(8,38,51,.96) }
+.pg-bk .hero{ padding:112px 0 72px }
+.pg-bk .hero-note{ margin-top:34px }
+.pg-bk section{ padding:72px 0 }
+.pg-bk .panel{ padding:24px }
+.pg-bk .cta{ padding:30px; display:block }
+.pg-bk .cta .btn{ margin-top:24px; width:100% }
+.pg-bk .actions .btn{ flex:1 1 100% }
+.pg-bk .footer-main{ grid-template-columns:1fr }
+.pg-bk .footer-brand{ flex-direction:column }
+.pg-bk .footer-links{ text-align:left }
+.pg-bk .stage-meta{ flex-direction:column; gap:8px }
+.pg-bk .stage-hint{ display:none }}
+@media (max-width:420px){.pg-bk .stats{ grid-template-columns:1fr }}
+
+:root { --ink:#102532; --muted:#5c6e75; --paper:#f6f8f5; --white:#fff; --line:#d9e5e1; --teal:#0f766e; --teal-dark:#075e59; --mint:#dff3ee; --yellow:#f2c94c; --navy:#082633; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Poppins, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.55; overflow-x:clip; -webkit-text-size-adjust:100%; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; }
+button { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+.skip { position:absolute; left:-999px; top:8px; background:var(--yellow); color:#17231f; padding:10px 16px; border-radius:8px; z-index:200; font-weight:700; }
+.skip:focus { left:12px; }
+.wrap { max-width:1160px; margin:0 auto; padding:0 28px; }
+/* shared top bar */
+.topbar { position:fixed; z-index:60; top:0; left:0; right:0; color:#f8fffd; border-bottom:1px solid rgba(255,255,255,.18); transition:background .3s ease, box-shadow .3s ease; }
+.topbar.solid { background:rgba(6,36,43,.96); box-shadow:0 6px 24px rgba(0,0,0,.18); }
+.topbar .nav { height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.topbar .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+.topbar .brand-mark { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.55); display:grid; place-items:center; font-size:15px; }
+.navlinks { display:flex; gap:24px; font-size:14px; color:rgba(248,255,253,.85); }
+.navlinks a { padding:6px 0; border-bottom:2px solid transparent; }
+.navlinks a:hover, .navlinks a.on { color:#fff; border-color:var(--yellow); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.nav-logo { height:44px; width:auto; }
+.menu-btn { display:none; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.45); background:transparent; cursor:pointer; }
+.menu-btn span { display:block; width:18px; height:2px; background:#fff; margin:4px auto; transition:.25s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+/* shared buttons */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 22px; border-radius:999px; font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease; }
+.btn-primary { background:var(--yellow); color:#17231f; }
+.btn-primary:hover { transform:translateY(-2px); background:#ffda64; }
+.btn-explore { background:#fff; color:var(--navy); }
+.btn-explore:hover { background:var(--mint); transform:translateY(-2px); }
+.btn-explore svg { transition:transform .2s ease; }
+.btn-explore:hover svg { transform:translateY(3px); }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
+/* one banner design for the programme and for each of the three pages */
+.cb { position:relative; overflow:hidden; color:#fff; padding:0; background:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px) 0 0/16px 16px, linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); }
+.cb-in { position:relative; z-index:2; max-width:640px; margin-left:max(0px, calc((100vw - 1160px) / 2)); margin-right:auto; padding:96px 28px 84px; }
+.cb-hub .cb-in { padding-top:150px; padding-bottom:96px; }
+.cb .tagpill { display:inline-block; background:var(--yellow); color:#1c2b3a; font-weight:700; font-size:14px; padding:9px 22px; border-radius:999px; }
+.cb h1 { font-size:clamp(34px,4.8vw,60px); letter-spacing:-.06em; line-height:1.02; margin:22px 0 14px; max-width:none; color:#fff; }
+.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.2; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
+.cb .cb-lead { font-size:17.5px; color:rgba(255,255,255,.88); margin:0 0 28px; max-width:560px; }
+.cb .cb-note { margin-top:36px; display:flex; gap:12px 28px; flex-wrap:wrap; color:rgba(255,255,255,.8); font-size:14px; }
+.cb .cb-note span { display:flex; align-items:center; gap:8px; }
+.cb .btn-explore { background:#fff; color:var(--navy); }
+.cb .btn-explore:hover { background:var(--mint); }
+.cb .btn-primary { background:var(--yellow); color:#17231f; }
+.cb .btn-primary:hover { background:#ffda64; }
+.cb .dot { width:7px; height:7px; border-radius:50%; background:var(--yellow); display:inline-block; }
+.cb-art { position:absolute; z-index:1; top:0; right:0; bottom:0; width:42%; }
+.cb-hub .cb-art { top:79px; }
+.cb-art .band, .cb-art > img { position:absolute; top:0; bottom:0; clip-path:polygon(26% 0,100% 0,100% 100%,26% 100%,0 50%); }
+.cb-art .band { left:-44px; right:0; background:var(--yellow); }
+.cb-art > img { left:0; right:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left center; }
+.cb-art.flip > img { object-position:58% center; }
+.cb-art .bookwrap { position:absolute; left:60%; top:50%; transform:translate(-50%,-50%); width:min(46%,250px); margin:0; }
+/* programme chooser */
+.choose { padding:80px 0 20px; }
+.choose h2 { font-size:clamp(30px,3.6vw,46px); line-height:1.05; letter-spacing:-.05em; margin:14px 0 8px; }
+.choose .kicker { color:var(--teal); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:800; }
+.choose .lede { font-size:17px; color:var(--muted); max-width:640px; margin:0; }
+.cgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
+.ccard { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px 14px 22px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.ccard .cimg { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--mint); }
+.ccard .cimg img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.ccard:hover .cimg img { transform:scale(1.05); }
+.ccard .chip { position:absolute; left:10px; top:10px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:4px 11px; border-radius:999px; }
+.ccard h3 { font-size:21px; letter-spacing:-.035em; line-height:1.2; margin:18px 8px 8px; }
+.ccard p { color:var(--muted); font-size:14.5px; margin:0 8px 14px; flex:1; }
+.ccard .facts { margin:0 8px 16px; font-size:13px; font-weight:600; color:var(--teal-dark); }
+.ccard .btn { margin:0 8px; min-height:44px; font-size:14px; align-self:flex-start; background:var(--teal); color:#fff; }
+.ccard .btn:hover { background:var(--teal-dark); transform:translateY(-2px); }
+/* shared footer */
+.sfooter { color:#d8ebe8; background:linear-gradient(135deg,#061d28,#0b3a45); font-size:14px; }
+.sfooter .footer-main { padding:58px 0 42px; display:grid; grid-template-columns:1fr auto; gap:42px; align-items:start; }
+.sfooter .footer-brand { display:flex; gap:18px; align-items:flex-start; }
+.sfooter .footer-logo { width:220px; height:auto; flex:none; border-radius:14px; }
+.sfooter h3 { margin:0; color:#fff; font-size:20px; letter-spacing:-.03em; }
+.sfooter p { margin:5px 0 0; color:#a9c3c2; }
+.sfooter .footer-links { display:grid; gap:8px; color:#c1d7d4; text-align:right; }
+.sfooter .footer-links a:hover { color:#fff; }
+.sfooter .footer-row { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,.14); padding:20px 0 24px; color:#94b4b2; font-size:12px; }
+.pg { background:var(--paper); }
+@media (max-width:960px) {
+  .cb-art { position:relative; top:auto !important; width:100%; height:230px; margin-top:0; }
+  .cb-art .band, .cb-art > img { clip-path:polygon(0 14%,100% 0,100% 100%,0 100%); }
+  .cb-art .band { left:0; top:-10px; }
+  .cb-in { max-width:none; margin:0 auto; }
+  .cb-bk .cb-art { height:440px; }
+  .cb-art .bookwrap { left:50%; width:min(60%,250px); }
+  .cgrid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:760px) {
+  .wrap { padding:0 20px; }
+  .cb-in { padding:84px 20px 40px; } .cb-hub .cb-in { padding-top:118px; }
+  .menu-btn { display:block; } .nav-logo { height:34px; }
+  .navlinks { position:fixed; top:72px; left:0; right:0; background:#06242b; flex-direction:column; gap:0; padding:8px 20px 20px; font-size:17px; transform:translateY(-130%); transition:transform .3s ease; border-bottom:1px solid rgba(255,255,255,.16); }
+  .navlinks.open { transform:none; }
+  .navlinks a { padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+  .topbar { background:rgba(6,36,43,.96); }
+  .actions .btn { flex:1 1 100%; }
+  .cgrid { grid-template-columns:1fr; }
+  .sfooter .footer-main { grid-template-columns:1fr; } .sfooter .footer-brand { flex-direction:column; } .sfooter .footer-links { text-align:left; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+/* guidebook sections follow the same palette: dark bands become the programme green */
+.pg-bk { --navy-2:#0d5f54; }
+.pg-bk .dark { background:#0a4d44; }
+
+.pg .cb .cb-in { padding-top:150px; padding-bottom:96px; }
+.pg .cb .cb-art { top:79px; }
+@media (max-width:960px) { .pg .cb .cb-art { top:auto; } }
+@media (max-width:760px) { .pg .cb .cb-in { padding-top:118px; padding-bottom:40px; } }
+.choose { padding:72px 0 96px; }
+.ccard .cimg { aspect-ratio:16/9; }
+.cb-eyebrow { color:#fff; font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" id="topbar"><div class="wrap nav">
+  <a class="brand" href="../index.html"><span class="brand-mark">O₃</span><span>Green Customs · Learning</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main"><a href="../green-customs/index.html">Green Customs Course</a><a href="../ods/index.html">Intro to ODS Course</a><a href="../guidebook/index.html" class="on">Guidebook</a></nav>
+  <div class="nav-right"><img class="nav-logo" src="../shared/logo_pill.png" alt="Logos of the Directorate General of Customs and Excise, Kemenkeu Corporate University and the Ministry of Environment" /><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</div></header>
+<main id="main">
+<div class="pg pg-bk" id="p-bk">
+<section class="cb cb-bk" id="bk-top"><div class="cb-in">
+  <span class="tagpill">Guidebook · Field guide</span>
+  <h1>Controlling Ozone-Depleting Substances &amp; HFCs</h1>
+  <div class="cb-sub">A field guide for the officers at the border.</div>
+  <p class="cb-lead">From the science behind the ozone hole to cylinder labels, import controls and real case studies: one practical book for Customs officers, industry practitioners and everyone who helps keep the sky healthy.</p>
+  <div class="actions"><a class="btn btn-primary" href="https://klc.kemenkeu.go.id/document/2026/12/2/1796210789598mcx/buku_bpo_new_gabungan.pdf" target="_blank" rel="noopener noreferrer">Download the guidebook<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-explore" href="#bk-pages">Flip through the pages<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="cb-note"><span><i class="dot"></i>3 parts</span><span><i class="dot"></i>77 pages</span><span><i class="dot"></i>Free PDF</span></div>
+</div><div class="cb-art"><div class="band" aria-hidden="true"></div><img src="../shared/earth-night.jpg" alt="" aria-hidden="true" /><a class="bookwrap" id="bookwrap" href="#bk-pages" aria-label="Guidebook cover. Move your pointer over it to rotate the book; select to preview the pages.">
+        <span class="shadow3d" aria-hidden="true"></span>
+        <span class="book" id="book" aria-hidden="false">
+          <span class="face face-back"></span><span class="face face-right"></span><span class="face face-top"></span><span class="face face-bottom"></span>
+          <span class="face face-spine"><b>Pengawasan BPO &amp; HFC</b></span>
+          <span class="face face-front"><img src="assets/cover.jpg" alt="Cover of the guidebook: Pengawasan Bahan Perusak Ozon dan Hidrofluorokarbon, with Earth seen from space" width="749" height="1063" /><span class="glare"></span></span>
+        </span>
+        <span class="book-tag">Bahasa Indonesia</span><span class="book-hint" aria-hidden="true">Drag or hover to rotate · tap to preview</span>
+      </a></div></section>
+
+    
+
+    <section id="bk-why"><div class="wrap">
+      <div class="grid-2 reveal">
+        <div>
+          <div class="kicker">Why this book exists</div>
+          <h2>A hole in the sky, a duty at the border.</h2>
+          <p class="lede">In 1985 a British expedition led by Joe Farman found a hole in the ozone layer over Antarctica. Their data ended the doubt about CFCs and set the Montreal Protocol in motion. Indonesia has an obligation under it, and Customs officers are the people who enforce it where goods cross the line.</p>
+        </div>
+        <div class="callout">
+          <h3>From the Foreword</h3>
+          <p>“The book is designed as a comprehensive guide for Customs officers on the front line, industry practitioners, and all stakeholders in understanding the urgency of protecting the Earth’s atmosphere.”</p>
+          <cite>Hanik Rustiningsih · Coordinator, Author Team</cite>
+        </div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><strong>1985</strong><span>Farman’s team reports the Antarctic ozone hole in <i>Nature</i></span></div>
+        <div class="stat"><strong>&gt;40%</strong><span>drop in ozone concentration over Halley Bay in polar spring</span></div>
+        <div class="stat"><strong>±27M km²</strong><span>area of the ozone hole the team reported</span></div>
+        <div class="stat"><strong>1987</strong><span>Montreal Protocol signed on 16 September</span></div>
+      </div>
+    </div></section>
+
+    <section class="dark" id="bk-inside"><div class="wrap">
+      <div class="kicker">What’s inside</div>
+      <h2>Three parts, from<br/>atmosphere to inspection.</h2>
+      <p class="lede">Pick a part to see the chapters it contains and the page where each one starts.</p>
+      <div class="tabs" role="tablist" aria-label="Book parts">
+        <button class="tab" role="tab" id="bk-t1" aria-controls="bk-p1" aria-selected="true">Part I</button>
+        <button class="tab" role="tab" id="bk-t2" aria-controls="bk-p2" aria-selected="false" tabindex="-1">Part II</button>
+        <button class="tab" role="tab" id="bk-t3" aria-controls="bk-p3" aria-selected="false" tabindex="-1">Part III</button>
+      </div>
+      <div class="panel" role="tabpanel" id="bk-p1" aria-labelledby="bk-t1">
+        <div><div class="part-no">PART I · PAGE 03</div><h3>The Ozone Layer &amp; Ozone-Depleting Substances</h3><p>The story of how the ozone hole was discovered, why the atmosphere deserves protection, and which substances are responsible.</p></div>
+        <ul class="toc"><li>Background<b>04</b></li><li>Why must we protect the atmosphere?<b>11</b></li><li>Ozone-depleting substances<b>20</b></li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="bk-p2" aria-labelledby="bk-t2" hidden>
+        <div><div class="part-no">PART II · PAGE 31</div><h3>Knowing &amp; Identifying ODS and HFCs</h3><p>Illustrated identification sheets, one substance at a time, plus the safety rules for handling cylinders and chemicals.</p></div>
+        <ul class="toc"><li>Knowing the types of ODS<b>32</b></li><li>Identifying ODS and HFCs<b>55</b></li><li>Safety when handling ODS<b>61</b></li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="bk-p3" aria-labelledby="bk-t3" hidden>
+        <div><div class="part-no">PART III · PAGE 64</div><h3>Controlling &amp; Violation Modus Operandi</h3><p>How imports of ODS, HFCs and ODS-containing goods are monitored, how violations are disguised, and what two real cases teach.</p></div>
+        <ul class="toc"><li>Controlling ODS<b>65</b></li><li>Violation modus operandi<b>73</b></li><li>Case studies<b>76</b></li></ul>
+      </div>
+    </div></section>
+
+    <section id="bk-pages"><div class="wrap">
+      <div class="kicker">Preview</div>
+      <h2>Read it like a field manual.</h2>
+      <p class="lede">Seven spreads straight from the book. Select one, then click the page to open it full size.</p>
+      <div class="viewer">
+        <div class="thumbs" role="tablist" aria-label="Book spreads" aria-orientation="vertical" id="bk-thumbs"></div>
+        <div class="stage">
+          <button class="stage-frame" id="bk-stageBtn" aria-label="Open this spread full size"><img id="bk-stageImg" src="assets/spread-montreal.jpg" alt="" /></button>
+          <span class="stage-hint">Click to enlarge</span>
+          <div class="stage-meta"><p id="bk-stageText"></p><span class="pages" id="bk-stagePages"></span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="dark" id="bk-substances"><div class="wrap">
+      <div class="kicker">Know the cylinder</div>
+      <h2>Not every refrigerant harms ozone.<br/>Officers still need to tell them apart.</h2>
+      <p class="lede">The book groups controlled substances into families. Choose one to see what the book says about it.</p>
+      <div class="chips" id="bk-chips" role="group" aria-label="Substances"></div>
+      <div class="fam" id="bk-fam" aria-live="polite"></div>
+    </div></section>
+
+    <section><div class="wrap">
+      <div class="kicker">The rules behind the guide</div>
+      <h2>From Vienna to Kigali.</h2>
+      <p class="lede">The book places each substance inside the international agreements that control it.</p>
+      <div class="timeline reveal">
+        <div class="milestone"><div class="milestone-dot" style="background:var(--yellow)">1985</div><div><strong>Vienna Convention</strong><p>Adopted on 22 March 1985 after the ozone hole was documented. In force from 1987.</p></div></div>
+        <div class="milestone"><div class="milestone-dot">1987</div><div><strong>Montreal Protocol</strong><p>Signed 16 September 1987. Controls production and consumption of ODS.</p></div></div>
+        <div class="milestone"><div class="milestone-dot">2016</div><div><strong>Kigali Amendment</strong><p>Brings HFCs under control for their very high global-warming potential, not for harming ozone.</p></div></div>
+        <div class="milestone"><div class="milestone-dot">2019</div><div><strong>Entry into force</strong><p>The Kigali Amendment takes effect on 1 January 2019.</p></div></div>
+      </div>
+    </div></section>
+
+    <section style="padding-top:0"><div class="wrap"><div class="grid-2">
+      <div>
+        <div class="kicker">Who it’s for</div>
+        <h2>Built for people who check, inspect and decide.</h2>
+        <ul class="check-list">
+          <li><span class="check">✓</span><span>Customs officers who examine documents and goods at the border.</span></li>
+          <li><span class="check">✓</span><span>Industry practitioners who import, store or service refrigerants and fire-suppression gear.</span></li>
+          <li><span class="check">✓</span><span>Environment and regulatory staff working on ozone and climate commitments.</span></li>
+          <li><span class="check">✓</span><span>Trainers and learners who need a reference to pair with the e-learning course.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="kicker">Quick answers</div>
+        <div class="faq">
+          <details open><summary>What language is the book in?</summary><p>The guidebook is written in Bahasa Indonesia. This page is in English to introduce it.</p></details>
+          <details><summary>Do HFCs damage the ozone layer?</summary><p>No. According to the book, HFCs are regulated through the Kigali Amendment (2016) because of their extremely high global-warming potential, not because they harm ozone.</p></details>
+          <details><summary>Which substances does the book cover?</summary><p>Halon, CFC, methyl bromide, HCFC and HFC, which are the groups the Montreal Protocol and Kigali Amendment regulate, with identification sheets for individual substances.</p></details>
+          <details><summary>Is there a case study?</summary><p>Yes. Part III closes with two illustrated cases, one on goods hidden inside a shipment and one on gas hidden behind a raincoat consignment.</p></details>
+        </div>
+      </div>
+    </div></div></section>
+
+    <section style="padding-top:0" id="bk-get"><div class="wrap">
+      <div class="cta reveal"><div><h2>Take the field guide with you.</h2><p>Download the full guidebook as a PDF and keep it on your phone or laptop for reference on inspection day.</p><p class="small">PDF · Bahasa Indonesia · opens on the Kemenkeu Learning Center</p></div>
+      <a class="btn btn-primary" href="https://klc.kemenkeu.go.id/document/2026/12/2/1796210789598mcx/buku_bpo_new_gabungan.pdf" target="_blank" rel="noopener noreferrer">Download the guidebook
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div></section>
+  
+<div class="lb" id="bk-lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged book spread">
+    <div class="lb-bar"><span id="bk-lbCap"></span><span><button id="bk-lbZoom" aria-label="Toggle zoom">⤢</button> <button id="bk-lbClose" aria-label="Close">×</button></span></div>
+    <div class="lb-scroll"><img id="bk-lbImg" alt="" /></div>
+  </div>
+</div>
+</main>
+<footer class="sfooter">
+  <div class="wrap footer-main">
+    <div class="footer-brand"><img class="footer-logo" src="../shared/logo_pill.png" alt="Logos of the Directorate General of Customs and Excise, Kemenkeu Corporate University and the Ministry of Environment" /><div><h3>Customs and Excise Training Center</h3><p>Ministry of Finance of the Republic of Indonesia, in cooperation with the Ministry of Environment</p></div></div>
+    <div class="footer-links"><a href="../index.html">All courses</a><a href="../green-customs/index.html">Introduction to Green Customs</a><a href="../ods/index.html">Introduction to ODS</a><a href="../guidebook/index.html">Guidebook on Controlling ODS &amp; HFCs</a></div>
+  </div>
+  <div class="wrap footer-row"><span>© 2026 Customs and Excise Training Center · Ministry of Finance of the Republic of Indonesia</span><span>Green Customs learning programme</span></div>
+</footer>
+<script>
+
+function scoped(root, pfx, ids) {
+  var fix = function (sel) { return sel.replace(/#([\w-]+)/g, function (m, i) { return ids[i] ? '#' + pfx + '-' + i : m; }); };
+  return new Proxy(document, {
+    get: function (t, p) {
+      if (p === 'getElementById') return function (id) { return root.querySelector('[id="' + id + '"]') || root.querySelector('[id="' + pfx + '-' + id + '"]'); };
+      if (p === 'querySelector') return function (s) { return root.querySelector(fix(s)); };
+      if (p === 'querySelectorAll') return function (s) { return root.querySelectorAll(fix(s)); };
+      var v = t[p]; return typeof v === 'function' ? v.bind(t) : v;
+    },
+    set: function (t, p, v) { t[p] = v; return true; }
+  });
+}
+(function () {
+  var bar = document.getElementById('topbar'), nav = document.getElementById('navlinks'), btn = document.getElementById('menuBtn');
+  function onScroll() { bar.classList.toggle('solid', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+})();
+;(function(document){
+
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: .12 });
+  $$('.reveal').forEach(function (el) { rv.observe(el); });
+  /* interactive 3D cover */
+  var wrap = $('#bookwrap'), book = $('#book');
+  if (wrap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var raf = 0;
+    function tilt(e) {
+      var r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      x = Math.max(-.2, Math.min(1.2, x)); y = Math.max(-.2, Math.min(1.2, y));
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var ry = -28 + (x - .5) * 70, rx = 5 + (.5 - y) * 26;
+        book.style.setProperty('--ry', ry.toFixed(1) + 'deg'); book.style.setProperty('--rx', rx.toFixed(1) + 'deg');
+        book.style.setProperty('--gx', (Math.max(0, Math.min(1, x)) * 100).toFixed(0) + '%'); book.style.setProperty('--gy', (Math.max(0, Math.min(1, y)) * 100).toFixed(0) + '%');
+        book.style.setProperty('--go', 1);
+        wrap.style.setProperty('--sx', (ry * -0.5).toFixed(1) + 'px');
+      });
+    }
+    function rest() { cancelAnimationFrame(raf); wrap.classList.remove('live'); ['--rx','--ry','--go'].forEach(function (k) { book.style.removeProperty(k); }); wrap.style.removeProperty('--sx'); }
+    wrap.addEventListener('pointerenter', function () { wrap.classList.add('live'); });
+    wrap.addEventListener('pointermove', tilt);
+    wrap.addEventListener('pointerleave', rest);
+    wrap.addEventListener('pointercancel', rest);
+    wrap.addEventListener('focus', function () { book.style.setProperty('--ry', '-52deg'); });
+    wrap.addEventListener('blur', rest);
+  }
+
+  /* part tabs with arrow-key support */
+  var tabs = $$('.tab');
+  function selectTab(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') selectTab(tabs[(i + tabs.length - 1) % tabs.length]);
+    });
+  });
+
+  /* spread viewer */
+  var spreads = [
+    { k: 'montreal', t: 'Montreal Protocol & Kigali', p: 'Pages 06–07', d: 'An illustrated summary of which substances each agreement controls, and who carries which responsibility.' },
+    { k: 'hcfc', t: 'HCFC-22 and HCFC-123', p: 'Pages 36–37', d: 'Identification sheets: key data, what the cylinder looks like, where the substance is used and what to watch for.' },
+    { k: 'hfc134a', t: 'HFCs and HFC-134a', p: 'Pages 40–41', d: 'Text on HFCs next to the identification sheet for HFC-134a, a common refrigerant.' },
+    { k: 'halon', t: 'Halon 1211 and 1301', p: 'Pages 46–47', d: 'Fire-fighting agents with a very high ozone-depleting potential, shown with their equipment and environmental impact.' },
+    { k: 'modus', t: 'Violation modus operandi', p: 'Pages 74–75', d: 'A diagram of how ODS and HFC imports can be misdeclared, with the officer’s red flags alongside.' },
+    { k: 'cases', t: 'Two case studies', p: 'Pages 76–77', d: 'Illustrated cases: goods slipped into a shipment, and material mismatch between declared and actual cargo.' },
+    { k: 'toc', t: 'Contents & Part I opener', p: 'Pages 02–03', d: 'The table of contents and the author team, facing the opening of Part I.' }
+  ];
+  var thumbs = $('#thumbs'), cur = 0;
+  spreads.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.className = 'thumb'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0); b.tabIndex = i === 0 ? 0 : -1;
+    b.innerHTML = '<em>' + s.p + '</em><strong>' + s.t + '</strong>';
+    b.addEventListener('click', function () { show(i); });
+    b.addEventListener('keydown', function (e) {
+      var n = i; if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % spreads.length; else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i + spreads.length - 1) % spreads.length; else return;
+      e.preventDefault(); show(n); thumbs.children[n].focus();
+    });
+    thumbs.appendChild(b);
+  });
+  var img = $('#stageImg');
+  function show(i) {
+    cur = i; var s = spreads[i];
+    $$('.thumb').forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    img.style.opacity = 0;
+    setTimeout(function () { img.src = 'assets/spread-' + s.k + '.jpg'; img.alt = 'Book spread, ' + s.p + ': ' + s.t; img.style.opacity = 1; }, 140);
+    $('#stageText').textContent = s.d; $('#stagePages').textContent = s.p;
+  }
+  img.alt = 'Book spread, ' + spreads[0].p + ': ' + spreads[0].t;
+  $('#stageText').textContent = spreads[0].d; $('#stagePages').textContent = spreads[0].p;
+
+  /* lightbox */
+  var lb = $('#lb'), lastFocus;
+  function openLb() { lastFocus = document.activeElement; $('#lbImg').src = 'assets/spread-' + spreads[cur].k + '.jpg'; $('#lbImg').alt = img.alt; $('#lbCap').textContent = spreads[cur].p + ' · ' + spreads[cur].t; lb.hidden = false; lb.classList.remove('zoom'); document.body.style.overflow = 'hidden'; $('#lbClose').focus(); }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  $('#stageBtn').addEventListener('click', openLb);
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbZoom').addEventListener('click', function () { lb.classList.toggle('zoom'); });
+  $('#lbImg').addEventListener('click', function () { lb.classList.toggle('zoom'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+  /* substance families (descriptions follow the book's own summaries) */
+  var fams = {
+    'Halon': { fam: 'Halon', h: 'Fire-fighting agents', p: 'Used in fire extinguishers. The book gives separate identification sheets for Halon 1211, 1301 and 2402.', z: ['Controlled by the Montreal Protocol', 'Ozone-depleting'] },
+    'CFC': { fam: 'CFC', h: 'Chlorofluorocarbons', p: 'Once found in almost every air conditioner, refrigerator and aerosol can. Chlorine in CFCs is what linked them to ozone loss.', z: ['Controlled by the Montreal Protocol', 'Ozone-depleting'] },
+    'Methyl bromide': { fam: 'Methyl bromide', h: 'Agricultural and quarantine pesticide', p: 'Used as a pesticide in farming and quarantine treatment, which is why it can turn up in plant and cargo fumigation.', z: ['Controlled by the Montreal Protocol', 'Ozone-depleting'] },
+    'HCFC': { fam: 'HCFC', h: 'Hydrochlorofluorocarbons', p: 'The interim replacement for CFCs. Less damaging, but still harmful, so it is being phased out in turn.', z: ['Controlled by the Montreal Protocol', 'Ozone-depleting, lower than CFC'] },
+    'HFC': { fam: 'HFC', h: 'Hydrofluorocarbons', p: 'Regulated since the Kigali Amendment (2016), not because they damage ozone, but because their global-warming potential is extremely high.', z: ['Controlled by the Kigali Amendment', 'Not ozone-depleting'], w: 1 }
+  };
+  var chipsData = [['Halon 1211', 'Halon'], ['Halon 1301', 'Halon'], ['Halon 2402', 'Halon'], ['CFC-11', 'CFC'], ['CFC-12', 'CFC'], ['Methyl bromide', 'Methyl bromide'], ['HCFC-22', 'HCFC'], ['HCFC-123', 'HCFC'], ['HFC-134a', 'HFC'], ['HFC-404A', 'HFC'], ['HFC-407C', 'HFC'], ['HFC-410A', 'HFC']];
+  var chips = $('#chips'), box = $('#fam');
+  function pick(name, key, btnEl) {
+    $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === btnEl); });
+    var f = fams[key];
+    box.innerHTML = '<span class="tag">' + name + ' · family</span><h3>' + f.h + '</h3><p>' + f.p + '</p><div class="ozone">' + f.z.map(function (z, i) { return '<span' + (f.w && i === 0 ? ' class="warn"' : '') + '>' + z + '</span>'; }).join('') + '</div>';
+  }
+  chipsData.forEach(function (c, i) {
+    var b = document.createElement('button'); b.className = 'chip'; b.textContent = c[0]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { pick(c[0], c[1], b); });
+    chips.appendChild(b); if (i === 8) pick(c[0], c[1], b);
+  });
+})();
+
+})(scoped(document.getElementById('p-bk'), 'bk', {"stagePages": 1, "t3": 1, "pages": 1, "t2": 1, "stageImg": 1, "t1": 1, "thumbs": 1, "lbZoom": 1, "get": 1, "p1": 1, "inside": 1, "lb": 1, "stageText": 1, "substances": 1, "fam": 1, "why": 1, "stageBtn": 1, "lbCap": 1, "chips": 1, "lbClose": 1, "lbImg": 1, "p3": 1, "p2": 1}));
+</script>
+</body>
+</html>

@@ -1,0 +1,858 @@
+/* ==========================================================================
+   Proses Penipisan Lapisan Ozon - Interactive Flip Cards System
+   Design System: Kementerian Keuangan RI Corporate Identity & Green Customs
+   Typography: Poppins (Google Fonts)
+   Layout: 4:3 Aspect Ratio (LMS & Slide Standard)
+   Color Palette: Kemenkeu Deep Blue (#0B2A4A), Warm Gold (#D6AD55), Cyan (#36C5E8)
+   WCAG 2.2 AA Compliant, Fully Responsive, 3D CSS Flip Mechanics
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  /* Official Kemenkeu & Green Customs Palette (Dark Mode - Default) */
+  --bg-space: #071426;              /* Midnight Navy */
+  --bg-gradient-top: #050f1d;
+  --bg-gradient-mid: #0b2a4a;       /* Kemenkeu Deep Blue */
+  --bg-gradient-bottom: #071426;
+  
+  --kemenkeu-blue: #0b2a4a;         /* Official Kemenkeu Blue */
+  --kemenkeu-blue-dark: #06192d;
+  --kemenkeu-blue-light: #164273;
+  --kemenkeu-gold: #d6ad55;         /* Official Kemenkeu Warm Gold */
+  --kemenkeu-gold-bright: #f5c45e;
+  --kemenkeu-gold-glow: rgba(214, 173, 85, 0.4);
+  
+  --ozone-cyan: #36c5e8;            /* Atmospheric Cyan */
+  --ozone-glow: rgba(54, 197, 232, 0.35);
+  --customs-teal: #27afa3;          /* Green Customs Teal */
+  --customs-teal-glow: rgba(39, 175, 163, 0.4);
+
+  --card-bg-front: #0c233f;
+  --card-bg-back: #091b32;
+  --card-border: rgba(54, 197, 232, 0.28);
+  --card-border-hover: rgba(214, 173, 85, 0.7);
+  --card-shadow: 0 14px 34px rgba(2, 6, 23, 0.7), 0 0 16px rgba(54, 197, 232, 0.12);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-title: #ffffff;
+  
+  --surface-panel: rgba(11, 42, 74, 0.75);
+  --surface-panel-border: rgba(54, 197, 232, 0.22);
+  --surface-highlight: rgba(54, 197, 232, 0.12);
+  --tag-bg: rgba(39, 175, 163, 0.18);
+  --tag-text: #5eead4;
+  
+  --badge-bg: #0b2a4a;
+  --badge-text: #ffffff;
+  --badge-border: #d6ad55;
+  
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --card-radius: 18px;
+  --card-height: 500px;
+  --transition-speed: 0.6s;
+  --transition-cubic: cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --bg-space: #f1f5f9;
+  --card-bg-front: #ffffff;
+  --card-bg-back: #ffffff;
+  --card-border: #e2e8f0;
+  --card-border-hover: rgba(214, 173, 85, 0.85);
+  --card-shadow: 0 10px 25px rgba(11, 42, 74, 0.08), 0 2px 8px rgba(54, 197, 232, 0.15);
+  
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --text-title: #071426;
+  
+  --surface-panel: rgba(255, 255, 255, 0.92);
+  --surface-panel-border: rgba(203, 213, 225, 0.9);
+  --surface-highlight: rgba(11, 42, 74, 0.06);
+  --tag-bg: #e0f2fe;
+  --tag-text: #0369a1;
+  
+  --badge-bg: #0b2a4a;
+  --badge-text: #ffffff;
+  --badge-border: #d6ad55;
+}
+
+/* Light Mode - Pure White Card Styling on Both Sides */
+[data-theme="light"] .flip-card-front {
+  background: #ffffff !important;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .card-front-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+[data-theme="light"] .card-front-title {
+  color: #071426 !important;
+}
+
+[data-theme="light"] .card-front-media {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .card-front-footer {
+  background: #ffffff !important;
+  border-top: 1px solid #e2e8f0;
+}
+
+[data-theme="light"] .flip-hint-text {
+  color: #0284c7;
+}
+
+[data-theme="light"] .flip-icon-btn {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0284c7;
+}
+
+[data-theme="light"] .flip-card-back {
+  background: #ffffff !important;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .card-back-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+[data-theme="light"] .card-back-title {
+  color: #071426 !important;
+}
+
+[data-theme="light"] .card-description {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .card-tags-group .card-tag-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+[data-theme="light"] .card-back-footer {
+  border-top: 1px solid #e2e8f0;
+}
+
+[data-theme="light"] .btn-flip-back {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+[data-theme="light"] .btn-flip-back:hover {
+  background: #0b2a4a;
+  border-color: #d6ad55;
+  color: #ffffff;
+}
+
+[data-theme="light"] .btn-card-close {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+[data-theme="light"] .btn-card-close:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+[data-theme="light"] .sequence-arrow-connector {
+  background: #ffffff;
+  border-color: var(--kemenkeu-gold);
+  color: var(--kemenkeu-gold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Light Mode - Solid White Header & Progress Container (No Overlay) */
+[data-theme="light"] .app-header {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .btn-control {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-theme="light"] .btn-control:hover {
+  background: #f1f5f9 !important;
+  border-color: var(--kemenkeu-gold) !important;
+}
+
+[data-theme="light"] .progress-info {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .progress-track {
+  background: #e2e8f0 !important;
+}
+
+[data-theme="light"] .app-container {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 36px rgba(11, 42, 74, 0.08) !important;
+}
+
+/* Base Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(6px, 1.2vh, 14px);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle background backdrop */
+.cosmos-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg-space);
+}
+
+[data-theme="light"] .cosmos-backdrop {
+  background-color: #f1f5f9;
+}
+
+/* Main Container - Scaled to 5:4 Aspect Ratio (736px Width Viewport) */
+.app-container {
+  width: min(calc(100vw - 16px), calc((100vh - 16px) * 5 / 4), 736px);
+  aspect-ratio: 5 / 4;
+  max-width: 736px;
+  max-height: calc(100vh - 16px);
+  height: auto;
+  margin: auto;
+  padding: 8px 12px 10px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background-color: #081729;
+  border: 1px solid rgba(54, 197, 232, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll & Entrance Animation: Fade-In-Up (Easy Ease Motion Curve)
+   -------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: opacity, transform;
+}
+
+.animate-fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animation delays for sequence cards (Fluid Easy Ease Pacing) */
+.flip-card-item.animate-fade-in-up:nth-child(1) { transition-delay: 0.1s; }
+.flip-card-item.animate-fade-in-up:nth-child(2) { transition-delay: 0.2s; }
+.flip-card-item.animate-fade-in-up:nth-child(3) { transition-delay: 0.3s; }
+.flip-card-item.animate-fade-in-up:nth-child(4) { transition-delay: 0.4s; }
+.flip-card-item.animate-fade-in-up:nth-child(5) { transition-delay: 0.5s; }
+
+/* --------------------------------------------------------------------------
+   Header & Controls (Solid Navy, No Overlay) - 736x552 Viewport
+   -------------------------------------------------------------------------- */
+.app-header {
+  position: relative;
+  margin-bottom: 7px;
+  border-radius: 8px;
+  padding: 5px 12px;
+  background: #0b2a4a !important;
+  border: 1px solid #164273;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Kemenkeu Gold Ribbon Accent at top of header */
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--kemenkeu-gold) 0%, var(--kemenkeu-gold-bright) 50%, var(--kemenkeu-gold) 100%);
+  box-shadow: 0 0 10px var(--kemenkeu-gold-glow);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: #f8fafc !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.progress-track {
+  flex: 1;
+  min-width: 80px;
+  max-width: 280px;
+  height: 6px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill,
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--kemenkeu-gold) 0%, var(--kemenkeu-gold-bright) 100%);
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 14px var(--kemenkeu-gold-glow);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+.btn-control {
+  font-family: var(--font-family);
+  background: #071a2e;
+  color: #f8fafc;
+  border: 1px solid #1e3a5f;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+  z-index: 26;
+  pointer-events: auto;
+}
+
+.btn-control:hover {
+  background: #112a47;
+  border-color: var(--kemenkeu-gold);
+  transform: translateY(-1px);
+}
+
+.btn-control:active {
+  transform: translateY(0);
+}
+
+.btn-control:focus-visible {
+  outline: 3px solid var(--kemenkeu-gold);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Flip Cards Sequence Grid - 4:3 Aspect Ratio Layout
+   -------------------------------------------------------------------------- */
+.cards-sequence-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 7px 9px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Row 1: 3 Cards (Tahap 1, 2, 3) */
+.flip-card-item:nth-child(1) {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+.flip-card-item:nth-child(2) {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+}
+
+.flip-card-item:nth-child(3) {
+  grid-column: 5 / span 2;
+  grid-row: 1;
+}
+
+/* Row 2: 2 Cards (Tahap 4, 5) - Centered Symetrically */
+.flip-card-item:nth-child(4) {
+  grid-column: 2 / span 2;
+  grid-row: 2;
+}
+
+.flip-card-item:nth-child(5) {
+  grid-column: 4 / span 2;
+  grid-row: 2;
+}
+
+/* Card Item with 3D Flip Mechanics */
+.flip-card-item {
+  position: relative;
+  perspective: 1200px;
+  height: 100%;
+  min-height: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--transition-speed) var(--transition-cubic);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.flip-card-item:hover .flip-card-inner {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 20px var(--kemenkeu-gold-glow);
+}
+
+.flip-card-item.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-item:focus-visible .flip-card-inner {
+  outline: 3px solid var(--kemenkeu-gold);
+  outline-offset: 4px;
+}
+
+/* Card Faces */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Front Face Styling */
+.flip-card-front {
+  background: var(--card-bg-front);
+  background: linear-gradient(180deg, var(--card-bg-front) 0%, rgba(7, 20, 38, 0.96) 100%);
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.card-front-header {
+  padding: clamp(3px, 0.7vh, 6px) clamp(6px, 0.9vw, 9px);
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 0.8vw, 7px);
+  background: rgba(7, 20, 38, 0.55);
+  border-bottom: 1px solid rgba(54, 197, 232, 0.15);
+  min-height: clamp(34px, 4.8vh, 42px);
+  flex-shrink: 0;
+}
+
+/* Stage Badge (Kemenkeu Blue with Warm Gold Rim) */
+.stage-badge {
+  flex-shrink: 0;
+  width: clamp(22px, 3.2vh, 26px);
+  height: clamp(22px, 3.2vh, 26px);
+  border-radius: 50%;
+  background: var(--badge-bg);
+  border: 1.5px solid var(--badge-border);
+  color: var(--badge-text);
+  font-weight: 800;
+  font-size: clamp(0.74rem, 1.2vh, 0.84rem);
+  font-family: var(--font-family);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px var(--kemenkeu-gold-glow);
+}
+
+.card-front-title {
+  font-family: var(--font-family);
+  font-size: clamp(0.68rem, 1.12vh, 0.78rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-title);
+  flex: 1;
+}
+
+.card-front-media {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.card-front-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.flip-card-item:hover .card-front-img {
+  transform: scale(1.04);
+}
+
+.card-front-footer {
+  padding: clamp(3px, 0.5vh, 5px) clamp(6px, 0.9vw, 9px);
+  background: rgba(7, 20, 38, 0.7);
+  border-top: 1px solid rgba(54, 197, 232, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.flip-hint-text {
+  font-family: var(--font-family);
+  font-size: clamp(0.6rem, 1vh, 0.66rem);
+  color: var(--ozone-cyan);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.flip-icon-btn {
+  width: clamp(18px, 2.5vh, 20px);
+  height: clamp(18px, 2.5vh, 20px);
+  border-radius: 50%;
+  background: rgba(54, 197, 232, 0.15);
+  border: 1px solid rgba(54, 197, 232, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ozone-cyan);
+  transition: transform 0.3s ease;
+}
+
+.flip-card-item:hover .flip-icon-btn {
+  transform: rotate(180deg);
+  border-color: var(--kemenkeu-gold);
+  color: var(--kemenkeu-gold);
+}
+
+/* Connecting Arrows between cards in sequence (2-Row Layout) */
+.sequence-arrow-connector {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-panel);
+  border: 1px solid var(--kemenkeu-gold);
+  color: var(--kemenkeu-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 0 8px var(--kemenkeu-gold-glow);
+  pointer-events: none;
+}
+
+/* Card 1 & 2: Point right to next card in row 1 */
+.flip-card-item:nth-child(1) .sequence-arrow-connector,
+.flip-card-item:nth-child(2) .sequence-arrow-connector {
+  top: 50%;
+  right: -11px;
+  transform: translateY(-50%);
+}
+
+/* Card 3: End of row 1, points down towards row 2 */
+.flip-card-item:nth-child(3) .sequence-arrow-connector {
+  bottom: -11px;
+  top: auto;
+  right: 50%;
+  transform: translateX(50%) rotate(90deg);
+}
+
+/* Card 4: Points right to Card 5 in row 2 */
+.flip-card-item:nth-child(4) .sequence-arrow-connector {
+  top: 50%;
+  right: -11px;
+  transform: translateY(-50%);
+}
+
+/* Back Face Styling */
+.flip-card-back {
+  background: var(--card-bg-back);
+  background: linear-gradient(180deg, var(--card-bg-back) 0%, rgba(7, 20, 38, 0.98) 100%);
+  transform: rotateY(180deg);
+  padding: clamp(5px, 0.8vh, 8px) clamp(6px, 0.9vw, 9px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.card-back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: clamp(2px, 0.5vh, 4px);
+  border-bottom: 1px solid rgba(54, 197, 232, 0.15);
+  padding-bottom: clamp(2px, 0.5vh, 4px);
+  flex-shrink: 0;
+}
+
+.card-back-title-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-back-title {
+  font-family: var(--font-family);
+  font-size: clamp(0.68rem, 1.12vh, 0.78rem);
+  font-weight: 700;
+  color: var(--text-title);
+  line-height: 1.2;
+}
+
+.btn-card-close {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text-muted);
+  width: clamp(18px, 2.5vh, 20px);
+  height: clamp(18px, 2.5vh, 20px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-card-close:hover {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+}
+
+.card-back-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.5vh, 4px);
+  overflow-y: auto;
+  padding-right: 2px;
+  min-height: 0;
+}
+
+.card-description {
+  font-family: var(--font-family);
+  font-size: clamp(0.68rem, 1.25vh, 0.78rem);
+  color: var(--text-main);
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.card-tags-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.card-tag-pill {
+  font-family: var(--font-family);
+  font-size: clamp(0.52rem, 0.85vh, 0.58rem);
+  padding: 1px 4px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.card-back-footer {
+  margin-top: clamp(2px, 0.5vh, 4px);
+  padding-top: clamp(2px, 0.5vh, 4px);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.btn-flip-back {
+  font-family: var(--font-family);
+  background: var(--surface-highlight);
+  color: var(--ozone-cyan);
+  border: 1px solid var(--card-border);
+  padding: clamp(3px, 0.5vh, 4px) 6px;
+  border-radius: 5px;
+  font-size: clamp(0.6rem, 1vh, 0.68rem);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-flip-back:hover {
+  background: var(--kemenkeu-blue);
+  border-color: var(--kemenkeu-gold);
+  color: var(--kemenkeu-gold-bright);
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .flip-card-inner {
+    transition: none !important;
+  }
+  
+  .flip-card-item.is-flipped .flip-card-front {
+    display: none;
+  }
+  
+  .flip-card-item:not(.is-flipped) .flip-card-back {
+    display: none;
+  }
+
+  .animate-fade-in-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout Breakpoints (Aspect Ratio 4:3 Scaled Without Scroll)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) and (orientation: portrait) {
+  html, body {
+    overflow-y: auto;
+    height: auto;
+  }
+  body {
+    padding: 8px;
+    justify-content: flex-start;
+  }
+  .app-container {
+    width: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    padding: 12px 10px 20px;
+    margin: 0 auto;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 12px;
+    height: auto;
+  }
+  .flip-card-item:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+    max-width: none;
+    height: 380px;
+  }
+  .sequence-arrow-connector {
+    display: none;
+  }
+}
