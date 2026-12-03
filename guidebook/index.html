@@ -83,7 +83,7 @@
 .pg-bk .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
 .pg-bk .dark{ background:var(--navy); color:#eaf7f4; }
 .pg-bk .dark .kicker{ color:#8ee0d2; }
-.pg-bk .dark .lede{ color:#b8c9c8; }
+.pg-bk .dark .lede{ color:#e3f4f0; }
 .pg-bk .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:46px; }
 .pg-bk .stat{ background:var(--white); padding:24px; min-height:140px; }
 .pg-bk .stat strong{ display:block; font-size:32px; letter-spacing:-.05em; color:var(--teal-dark); line-height:1.1; }
@@ -100,7 +100,7 @@
 .pg-bk .panel[hidden]{ display:none; }
 .pg-bk .panel h3{ font-size:28px; letter-spacing:-.04em; margin:8px 0 12px; line-height:1.1; }
 .pg-bk .panel .part-no{ color:#8ee0d2; font-size:13px; font-weight:800; letter-spacing:.12em; }
-.pg-bk .panel p{ color:#b8c9c8; margin:0; }
+.pg-bk .panel p{ color:#e3f4f0; margin:0; }
 .pg-bk .toc{ list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.14); align-self:start; }
 .pg-bk .toc li{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.14); font-size:16px; }
 .pg-bk .toc b{ color:#8ee0d2; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -112,7 +112,7 @@
 .pg-bk .thumb em{ display:block; font-style:normal; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-weight:800; }
 .pg-bk .thumb strong{ display:block; font-size:15px; letter-spacing:-.02em; margin-top:2px; }
 .pg-bk .stage{ position:relative; }
-.pg-bk .stage-frame{ display:block; width:100%; padding:0; border:1px solid var(--line); background:#fff; border-radius:16px; overflow:hidden; cursor:zoom-in; box-shadow:0 20px 40px -20px rgba(16,37,50,.28); }
+.pg-bk .stage-frame{ display:block; width:100%; padding:0; border:1px solid var(--line); background:#fff; border-radius:16px; overflow:hidden; cursor:zoom-in; box-shadow:0 20px 40px -20px rgba(0,0,0,.28); }
 .pg-bk .stage-frame img{ width:100%; height:auto; aspect-ratio:1497/1063; object-fit:cover; transition:opacity .25s ease; }
 .pg-bk .stage-meta{ display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-top:16px; }
 .pg-bk .stage-meta p{ margin:0; color:var(--muted); font-size:15px; max-width:560px; }
@@ -125,7 +125,7 @@
 .pg-bk .fam{ margin-top:22px; display:grid; grid-template-columns:auto 1fr; gap:10px 28px; background:var(--navy-2); border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:30px; align-items:start; }
 .pg-bk .fam .tag{ font-size:12px; font-weight:800; letter-spacing:.12em; color:#8ee0d2; text-transform:uppercase; }
 .pg-bk .fam h3{ margin:2px 0 0; font-size:26px; letter-spacing:-.04em; grid-column:1/-1; }
-.pg-bk .fam p{ margin:0; color:#b8c9c8; grid-column:1/-1; max-width:760px; }
+.pg-bk .fam p{ margin:0; color:#e3f4f0; grid-column:1/-1; max-width:760px; }
 .pg-bk .fam .ozone{ grid-column:1/-1; display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
 .pg-bk .fam .ozone span{ font-size:13px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.08); color:#dff3ee; }
 .pg-bk .fam .ozone span.warn{ background:rgba(242,201,76,.18); color:#ffe38a; }
@@ -135,7 +135,7 @@
 .pg-bk .milestone:hover{ transform:translateY(-6px); }
 .pg-bk .milestone-dot{ min-width:40px; height:40px; padding:0 12px; width:max-content; border-radius:999px; background:var(--yellow); display:grid; place-items:center; color:#112229; font-weight:800; font-size:14px; border:5px solid var(--navy); box-sizing:content-box; margin-bottom:17px; }
 .pg-bk .milestone strong{ font-size:20px; display:block; }
-.pg-bk .milestone p{ color:#b8c9c8; font-size:14px; margin:7px 0 0; }
+.pg-bk .milestone p{ color:var(--muted); font-size:14px; margin:7px 0 0; }
 .pg-bk .check-list{ list-style:none; padding:0; margin:30px 0 0; display:grid; gap:16px; }
 .pg-bk .check-list li{ display:flex; gap:14px; font-size:17px; }
 .pg-bk .check{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; font-weight:900; font-size:14px; margin-top:2px; }
@@ -242,12 +242,12 @@ button { font:inherit; color:inherit; }
 .btn-explore:hover svg { transform:translateY(3px); }
 .actions { display:flex; gap:12px; flex-wrap:wrap; }
 /* one banner design for the programme and for each of the three pages */
-.cb { position:relative; overflow:hidden; color:#fff; padding:0; background:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px) 0 0/16px 16px, linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); }
+.cb { position:relative; overflow:hidden; color:#fff; padding:0; background-color:#06242b; background-image:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px), linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); background-size:16px 16px, auto; }
 .cb-in { position:relative; z-index:2; max-width:640px; margin-left:max(0px, calc((100vw - 1160px) / 2)); margin-right:auto; padding:96px 28px 84px; }
 .cb-hub .cb-in { padding-top:150px; padding-bottom:96px; }
 .cb .tagpill { display:inline-block; background:var(--yellow); color:#1c2b3a; font-weight:700; font-size:14px; padding:9px 22px; border-radius:999px; }
 .cb h1 { font-size:clamp(34px,4.8vw,60px); letter-spacing:-.06em; line-height:1.02; margin:22px 0 14px; max-width:none; color:#fff; }
-.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.2; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
+.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.35; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
 .cb .cb-lead { font-size:17.5px; color:rgba(255,255,255,.88); margin:0 0 28px; max-width:560px; }
 .cb .cb-note { margin-top:36px; display:flex; gap:12px 28px; flex-wrap:wrap; color:rgba(255,255,255,.8); font-size:14px; }
 .cb .cb-note span { display:flex; align-items:center; gap:8px; }
@@ -270,7 +270,7 @@ button { font:inherit; color:inherit; }
 .choose .lede { font-size:17px; color:var(--muted); max-width:640px; margin:0; }
 .cgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
 .ccard { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px 14px 22px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(0,0,0,.12); border-color:#9bcfc6; }
 .ccard .cimg { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--mint); }
 .ccard .cimg img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
 .ccard:hover .cimg img { transform:scale(1.05); }
@@ -325,7 +325,38 @@ button { font:inherit; color:inherit; }
 .ccard .cimg { aspect-ratio:16/9; }
 .cb-eyebrow { color:#fff; font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; }
 
+/* audit fixes: footer gutters, header on narrow phones, touch targets */
+.sfooter .wrap.footer-main { padding:58px 28px 42px; }
+.sfooter .wrap.footer-row { padding:20px 28px 24px; }
+.menu-btn { flex:none; }
+@media (max-width:760px) {
+  .sfooter .wrap.footer-main { padding:44px 20px 28px; }
+  .sfooter .wrap.footer-row { padding:20px 20px 24px; }
+  .sfooter .footer-links { gap:0; }
+  .sfooter .footer-links a { display:flex; align-items:center; min-height:44px; }
+  .topbar .nav { gap:12px; }
+  .topbar .brand { gap:8px; min-height:44px; min-width:0; font-size:14px; }
+  .topbar .brand-mark { width:32px; height:32px; flex:none; }
+  .topbar .nav-right { gap:10px; flex:none; }
+  .topbar .nav-logo { height:28px; }
+  main details summary { min-height:44px; align-items:center; }
+}
+@media (max-width:374px) { .topbar .nav-logo { display:none; } }
+.pg-bk .book-hint { background:rgba(6,36,43,.88); color:#fff; padding:6px 12px; border-radius:999px; }
+.pg-bk .faq-title { margin:0; font-size:22px; letter-spacing:-.03em; }
+@media (max-width:960px) { .pg-bk .thumbs { grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; } }
+@media (max-width:760px) { .topbar .brand { font-size:12.5px; } .topbar .nav-logo { height:24px; } }
+@media (max-width:379px) { .topbar .nav-logo { display:none; } }
+@media (min-width:761px) and (max-width:960px) {
+  .topbar .nav { gap:14px; }
+  .topbar .brand { gap:8px; font-size:13px; }
+  .topbar .navlinks { gap:12px; font-size:13px; }
+  .topbar .navlinks a { white-space:nowrap; }
+  .topbar .nav-logo { height:26px; }
+}
+.pg-bk .lb-bar > :last-child { display:flex; gap:8px; flex:none; }
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23082633'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23f2c94c'%3EO3%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -341,8 +372,8 @@ button { font:inherit; color:inherit; }
   <h1>Controlling Ozone-Depleting Substances &amp; HFCs</h1>
   <div class="cb-sub">A field guide for the officers at the border.</div>
   <p class="cb-lead">From the science behind the ozone hole to cylinder labels, import controls and real case studies: one practical book for Customs officers, industry practitioners and everyone who helps keep the sky healthy.</p>
-  <div class="actions"><a class="btn btn-primary" href="https://klc.kemenkeu.go.id/document/2026/12/2/1796210789598mcx/buku_bpo_new_gabungan.pdf" target="_blank" rel="noopener noreferrer">Download the guidebook<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-explore" href="#bk-pages">Flip through the pages<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  <div class="cb-note"><span><i class="dot"></i>3 parts</span><span><i class="dot"></i>77 pages</span><span><i class="dot"></i>Free PDF</span></div>
+  <div class="actions"><a class="btn btn-primary" href="flipbook/index.html" target="_blank" rel="noopener noreferrer">Download the guidebook<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-explore" href="#bk-pages">Flip through the pages<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="cb-note"><span><i class="dot"></i>3 parts</span><span><i class="dot"></i>77 pages</span><span><i class="dot"></i>Free online flipbook</span></div>
 </div><div class="cb-art"><div class="band" aria-hidden="true"></div><img src="../shared/earth-night.jpg" alt="" aria-hidden="true" /><a class="bookwrap" id="bookwrap" href="#bk-pages" aria-label="Guidebook cover. Move your pointer over it to rotate the book; select to preview the pages.">
         <span class="shadow3d" aria-hidden="true"></span>
         <span class="book" id="book" aria-hidden="false">
@@ -358,7 +389,6 @@ button { font:inherit; color:inherit; }
     <section id="bk-why"><div class="wrap">
       <div class="grid-2 reveal">
         <div>
-          <div class="kicker">Why this book exists</div>
           <h2>A hole in the sky, a duty at the border.</h2>
           <p class="lede">In 1985 a British expedition led by Joe Farman found a hole in the ozone layer over Antarctica. Their data ended the doubt about CFCs and set the Montreal Protocol in motion. Indonesia has an obligation under it, and Customs officers are the people who enforce it where goods cross the line.</p>
         </div>
@@ -377,7 +407,6 @@ button { font:inherit; color:inherit; }
     </div></section>
 
     <section class="dark" id="bk-inside"><div class="wrap">
-      <div class="kicker">What’s inside</div>
       <h2>Three parts, from<br/>atmosphere to inspection.</h2>
       <p class="lede">Pick a part to see the chapters it contains and the page where each one starts.</p>
       <div class="tabs" role="tablist" aria-label="Book parts">
@@ -400,7 +429,6 @@ button { font:inherit; color:inherit; }
     </div></section>
 
     <section id="bk-pages"><div class="wrap">
-      <div class="kicker">Preview</div>
       <h2>Read it like a field manual.</h2>
       <p class="lede">Seven spreads straight from the book. Select one, then click the page to open it full size.</p>
       <div class="viewer">
@@ -414,7 +442,6 @@ button { font:inherit; color:inherit; }
     </div></section>
 
     <section class="dark" id="bk-substances"><div class="wrap">
-      <div class="kicker">Know the cylinder</div>
       <h2>Not every refrigerant harms ozone.<br/>Officers still need to tell them apart.</h2>
       <p class="lede">The book groups controlled substances into families. Choose one to see what the book says about it.</p>
       <div class="chips" id="bk-chips" role="group" aria-label="Substances"></div>
@@ -422,7 +449,6 @@ button { font:inherit; color:inherit; }
     </div></section>
 
     <section><div class="wrap">
-      <div class="kicker">The rules behind the guide</div>
       <h2>From Vienna to Kigali.</h2>
       <p class="lede">The book places each substance inside the international agreements that control it.</p>
       <div class="timeline reveal">
@@ -435,7 +461,6 @@ button { font:inherit; color:inherit; }
 
     <section style="padding-top:0"><div class="wrap"><div class="grid-2">
       <div>
-        <div class="kicker">Who it’s for</div>
         <h2>Built for people who check, inspect and decide.</h2>
         <ul class="check-list">
           <li><span class="check">✓</span><span>Customs officers who examine documents and goods at the border.</span></li>
@@ -445,7 +470,7 @@ button { font:inherit; color:inherit; }
         </ul>
       </div>
       <div>
-        <div class="kicker">Quick answers</div>
+        <h3 class="faq-title">Quick answers</h3>
         <div class="faq">
           <details open><summary>What language is the book in?</summary><p>The guidebook is written in Bahasa Indonesia. This page is in English to introduce it.</p></details>
           <details><summary>Do HFCs damage the ozone layer?</summary><p>No. According to the book, HFCs are regulated through the Kigali Amendment (2016) because of their extremely high global-warming potential, not because they harm ozone.</p></details>
@@ -456,14 +481,14 @@ button { font:inherit; color:inherit; }
     </div></div></section>
 
     <section style="padding-top:0" id="bk-get"><div class="wrap">
-      <div class="cta reveal"><div><h2>Take the field guide with you.</h2><p>Download the full guidebook as a PDF and keep it on your phone or laptop for reference on inspection day.</p><p class="small">PDF · Bahasa Indonesia · opens on the Kemenkeu Learning Center</p></div>
-      <a class="btn btn-primary" href="https://klc.kemenkeu.go.id/document/2026/12/2/1796210789598mcx/buku_bpo_new_gabungan.pdf" target="_blank" rel="noopener noreferrer">Download the guidebook
+      <div class="cta reveal"><div><h2>Take the field guide with you.</h2><p>Open the full guidebook on your phone or laptop and keep it at hand for reference on inspection day.</p><p class="small">Online flipbook · Bahasa Indonesia · Download the PDF</p></div>
+      <a class="btn btn-primary" href="flipbook/index.html" target="_blank" rel="noopener noreferrer">Download the guidebook
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div></section>
   
 <div class="lb" id="bk-lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged book spread">
     <div class="lb-bar"><span id="bk-lbCap"></span><span><button id="bk-lbZoom" aria-label="Toggle zoom">⤢</button> <button id="bk-lbClose" aria-label="Close">×</button></span></div>
-    <div class="lb-scroll"><img id="bk-lbImg" alt="" /></div>
+    <div class="lb-scroll"><img id="bk-lbImg" src="assets/spread-montreal.jpg" alt="" loading="lazy" /></div>
   </div>
 </div>
 </main>

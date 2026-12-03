@@ -78,7 +78,7 @@
 .pg-gc .jtext{ opacity:.55; transform:translateY(6px); transition:opacity .45s ease, transform .45s ease; }
 .pg-gc .jstep.on .jtext{ opacity:1; transform:none; }
 .pg-gc .jstep:hover .jtext{ transform:translateY(-3px); }
-.pg-gc .jtext .no{ color:var(--teal); font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.pg-gc .jtext .no{ color:var(--teal); font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
 .pg-gc .jtext h3{ margin:4px 0 4px; font-size:15px; line-height:1.25; letter-spacing:-.02em; }
 .pg-gc .jtext p{ margin:0; font-size:12.5px; line-height:1.45; color:var(--muted); }
 .pg-gc .outcomes{ padding:48px 0 52px; background:var(--mint); border-bottom:1px solid #c6e3dc; }
@@ -90,15 +90,15 @@
 .pg-gc .otext{ font-size:15.5px; line-height:1.4; transition:color .3s ease, transform .3s ease; }
 .pg-gc .otext strong{ color:var(--teal-dark); transition:color .3s ease; }
 .pg-gc .oarrow{ width:28px; height:28px; border-radius:50%; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; font-size:14px; font-weight:800; opacity:.5; transform:translateX(-5px); transition:transform .3s ease, opacity .3s ease, background .3s ease, color .3s ease; }
-.pg-gc .orow:hover{ transform:translateY(-3px) translateX(4px); background:var(--teal-dark); border-color:var(--teal-dark); box-shadow:0 14px 26px -12px rgba(7,94,89,.55); }
-.pg-gc .orow:hover .onum{ color:var(--yellow); transform:scale(1.12); }
-.pg-gc .orow:hover .otext{ color:#fff; transform:translateX(3px); }
-.pg-gc .orow:hover .otext strong{ color:#8ee0d2; }
+.pg-gc .orow:hover{ transform:translateY(-3px) translateX(4px); background-color:#ffffff; border-color:#075e59; box-shadow:0 14px 26px -12px rgba(0,0,0,.3); }
+.pg-gc .orow:hover .onum{ color:#082633; transform:scale(1.12); }
+.pg-gc .orow:hover .otext{ color:#082633; transform:translateX(3px); }
+.pg-gc .orow:hover .otext strong{ color:#075e59; }
 .pg-gc .orow:hover .oarrow{ opacity:1; transform:none; background:var(--yellow); color:#17231f; }
 .pg-gc .hook{ margin-top:36px; display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; background:var(--navy); color:#eaf7f4; border-radius:26px; padding:28px; }
 .pg-gc .hook .kicker{ color:#8ee0d2; }
 .pg-gc .hook h3{ font-size:clamp(24px,2.8vw,34px); letter-spacing:-.045em; line-height:1.1; margin:10px 0 12px; }
-.pg-gc .hook p{ color:#b8c9c8; margin:0 0 22px; }
+.pg-gc .hook p{ color:#e3f4f0; margin:0 0 22px; }
 .pg-gc .vthumb{ position:relative; display:block; width:100%; padding:0; border:0; border-radius:16px; overflow:hidden; cursor:pointer; background:#000; aspect-ratio:16/9; }
 .pg-gc .vthumb img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease, opacity .3s; opacity:.92; }
 .pg-gc .vthumb:hover img{ transform:scale(1.04); opacity:1; }
@@ -112,6 +112,12 @@
 .pg-gc .tab[aria-selected="true"]{ background:var(--teal); border-color:var(--teal); color:#fff; }
 .pg-gc .panel{ margin-top:18px; display:grid; grid-template-columns:1fr 1.1fr; gap:40px; background:#fff; border:1px solid var(--line); border-radius:22px; padding:34px; }
 .pg-gc .panel[hidden]{ display:none; }
+.pg-gc .panel .part{ margin:0; align-self:center; }
+.pg-gc .panel .part svg{ display:block; width:100%; height:auto; }
+.pg-gc .panel .pbody{ align-self:center; min-width:0; }
+.pg-gc .panel .pbody h3{ margin-top:0; }
+.pg-gc .panel .pbody .plist{ margin-top:18px; }
+@media (max-width:960px){.pg-gc .panel{ grid-template-columns:minmax(0,1fr); gap:20px } }
 .pg-gc .panel .pno{ color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
 .pg-gc .panel h3{ font-size:30px; letter-spacing:-.045em; margin:8px 0 10px; line-height:1.1; }
 .pg-gc .panel p{ color:var(--muted); margin:0; }
@@ -131,7 +137,7 @@
 .pg-gc .bar i b{ display:block; height:100%; width:0; background:var(--yellow); border-radius:7px; transition:width 1s ease; }
 .pg-gc .quotes{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-content:stretch; }
 .pg-gc .quote{ margin:0; background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:14px; transition:opacity .35s ease, transform .35s ease, box-shadow .25s ease, border-color .25s ease; }
-.pg-gc .quote:hover{ transform:translateY(-4px); box-shadow:0 16px 30px -14px rgba(16,37,50,.2); border-color:#9bcfc6; }
+.pg-gc .quote:hover{ transform:translateY(-4px); box-shadow:0 16px 30px -14px rgba(0,0,0,.2); border-color:#9bcfc6; }
 .pg-gc .quote.out{ opacity:0; transform:perspective(900px) rotateY(90deg); }
 .pg-gc .quote.pre{ opacity:0; }
 .pg-gc .quote.flip{ animation:flipIn .85s cubic-bezier(.2,.8,.2,1) backwards; animation-delay:var(--d,0ms); }
@@ -179,7 +185,7 @@
 .pg-gc .pop-close{ width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:24px; line-height:1; cursor:pointer; flex:none; }
 .pg-gc .pop-close:hover{ background:rgba(255,255,255,.28); }
 .pg-gc .pop video{ display:block; width:100%; max-height:calc(100vh - 140px); background:#000; }
-.pg-gc .pop-note{ background:var(--navy); color:#b8c9c8; font-size:12.5px; padding:8px 20px 12px; }
+.pg-gc .pop-note{ background:var(--navy); color:#e3f4f0; font-size:12.5px; padding:8px 20px 12px; }
 .pg-gc .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
 .pg-gc .reveal.in{ opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce){.pg-gc .quote.pre{opacity:1}
@@ -201,7 +207,7 @@
 .pg-gc .steps button:hover{ transform:translateX(4px); border-color:var(--teal); }
 .pg-gc .steps .n{ width:34px; height:34px; border-radius:50%; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; font-weight:800; font-size:14px; transition:.25s; }
 .pg-gc .steps b{ font-size:14.5px; line-height:1.25; letter-spacing:-.01em; }
-.pg-gc .steps button[aria-selected="true"]{ background:var(--teal-dark); border-color:var(--teal-dark); box-shadow:0 12px 24px -12px rgba(7,94,89,.6); }
+.pg-gc .steps button[aria-selected="true"]{ background:var(--teal-dark); border-color:var(--teal-dark); box-shadow:0 12px 24px -12px rgba(0,0,0,.6); }
 .pg-gc .steps button[aria-selected="true"] b{ color:#fff; }
 .pg-gc .steps button[aria-selected="true"] .n{ background:var(--yellow); color:#17231f; }
 .pg-gc .stage{ background:#fff; border:1px solid #c6e3dc; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; }
@@ -237,18 +243,30 @@
 .pg-gc .scene[data-step="4"] .cl{ transform:translate(22px,-14px); }
 @keyframes uvflow{ to { stroke-dashoffset:-24; } }
 .pg-gc .scene .uv{ stroke-dasharray:6 6; animation:uvflow 1s linear infinite; }
-.pg-gc .tgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-.pg-gc .type{ background:#fff; border:1px solid #c6e3dc; border-radius:18px; padding:20px 22px 22px; position:relative; overflow:hidden; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-.pg-gc .type:before{ content:""; position:absolute; left:0; top:0; right:0; height:5px; background:var(--teal); transform:scaleX(.25); transform-origin:left; transition:transform .35s ease; }
-.pg-gc .type:hover{ transform:translateY(-6px); box-shadow:0 18px 32px -14px rgba(16,37,50,.25); border-color:#9bcfc6; }
-.pg-gc .type:hover:before{ transform:scaleX(1); }
-.pg-gc .type.warm:before{ background:var(--yellow); }
-.pg-gc .type .code{ font-size:30px; font-weight:800; letter-spacing:-.05em; color:var(--teal-dark); line-height:1; }
-.pg-gc .type .full{ font-size:13px; color:var(--muted); margin:4px 0 10px; }
-.pg-gc .type p{ margin:0 0 14px; font-size:15px; }
 .pg-gc .tag{ display:inline-block; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; background:#fde3df; color:#9b2c1d; }
 .pg-gc .tag.mid{ background:#fdf0cc; color:#7a5a00; }
 .pg-gc .tag.climate{ background:#fff4cb; color:#6b5200; }
+.pg-gc #gc-video .hook + .hook{ margin-top:18px; }
+.pg-gc .ods-head{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:44px; align-items:center; }
+.pg-gc .sample{ background:#fff; border:1px solid var(--line); border-radius:22px; padding:12px; }
+.pg-gc .sthumb{ position:relative; display:block; width:100%; border-radius:14px; overflow:hidden; aspect-ratio:16/9; background:var(--mint); }
+.pg-gc .sthumb img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.pg-gc .sthumb:hover img{ transform:scale(1.04); }
+.pg-gc .sthumb .btn{ position:absolute; right:14px; bottom:14px; box-shadow:0 8px 22px rgba(0,0,0,.4); border:2px solid #fff; }
+.pg-gc .sthumb:hover .btn{ background:var(--teal-dark); }
+.pg-gc .btn-try{ background:var(--teal); color:#fff; min-width:130px; letter-spacing:.06em; }
+.pg-gc .btn-try:hover{ background:var(--teal-dark); transform:translateY(-2px); }
+.pg-gc .vwrap{ position:relative; background:#000; }
+.pg-gc .vcap{ position:absolute; left:50%; transform:translateX(-50%); bottom:64px; width:max-content; max-width:88%; text-align:center; background:rgba(5,22,33,.86); color:#fff; font:500 clamp(14px,1.9vw,20px)/1.4 Poppins, sans-serif; padding:6px 14px; border-radius:8px; pointer-events:none; display:none; }
+.pg-gc .vbtn{ position:absolute; top:12px; z-index:2; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 13px; border-radius:8px; border:1.5px solid rgba(255,255,255,.7); background:rgba(8,38,51,.82); color:#fff; font-size:12px; cursor:pointer; transition:background .2s, color .2s; }
+.pg-gc .vcc{ right:12px; }
+.pg-gc .vfs{ right:92px; }
+.pg-gc .vbtn:hover{ border-color:#fff; }
+.pg-gc .vcc[aria-pressed="true"]{ background:var(--yellow); color:#17231f; border-color:var(--yellow); }
+.pg-gc .vbtn b{ font-weight:800; letter-spacing:.04em; }
+.pg-gc .vwrap:fullscreen video{ max-height:100vh; height:100%; }
+.pg-gc .vwrap:fullscreen .vcap{ bottom:90px; font-size:clamp(18px,2.2vw,28px); }
+@media (max-width:960px){.pg-gc .ods-head{ grid-template-columns:minmax(0,1fr); gap:30px } }
 .pg-gc .ods-also{ margin-top:14px; font-size:14px; color:var(--muted); }
 .pg-gc .ods-also b{ color:var(--teal-dark); }
 .pg-gc .ctabs{ display:flex; gap:8px; margin-bottom:18px; }
@@ -262,7 +280,7 @@
 .pg-gc .goal p{ margin:8px 0 0; color:#cfe3e0; font-size:15px; }
 .pg-gc .mile{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .pg-gc .mile li{ background:#fff; border:1px solid #c6e3dc; border-radius:16px; padding:16px 18px; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.pg-gc .mile li:hover{ transform:translateY(-4px); border-color:#9bcfc6; box-shadow:0 14px 26px -14px rgba(16,37,50,.25); }
+.pg-gc .mile li:hover{ transform:translateY(-4px); border-color:#9bcfc6; box-shadow:0 14px 26px -14px rgba(0,0,0,.25); }
 .pg-gc .mile .yr{ display:inline-block; background:var(--yellow); color:#17231f; font-weight:800; font-size:13px; padding:4px 12px; border-radius:999px; }
 .pg-gc .mile strong{ display:block; margin:10px 0 4px; font-size:16px; letter-spacing:-.02em; line-height:1.25; }
 .pg-gc .mile span.d{ color:var(--muted); font-size:14px; line-height:1.45; display:block; }
@@ -272,11 +290,9 @@
 @media (max-width:960px){.pg-gc .lab{ grid-template-columns:1fr }
 .pg-gc .steps{ grid-template-columns:repeat(5,minmax(150px,1fr)); overflow-x:auto; padding-bottom:6px }
 .pg-gc .steps button:hover{ transform:none }
-.pg-gc .tgrid,.pg-gc .mile,.pg-gc .roles{ grid-template-columns:1fr 1fr }
 .pg-gc .goals{ grid-template-columns:1fr }}
 @media (max-width:640px){.pg-gc .ods{ padding:60px 0 }
 .pg-gc .ods-sub{ margin-top:48px }
-.pg-gc .tgrid,.pg-gc .mile,.pg-gc .roles{ grid-template-columns:1fr }
 .pg-gc .caption{ padding:18px }
 .pg-gc .steps{ grid-template-columns:repeat(5,170px) }}
 @media (prefers-reduced-motion:reduce){.pg-gc .caption.swap{ animation:none }
@@ -357,12 +373,12 @@ button { font:inherit; color:inherit; }
 .btn-explore:hover svg { transform:translateY(3px); }
 .actions { display:flex; gap:12px; flex-wrap:wrap; }
 /* one banner design for the programme and for each of the three pages */
-.cb { position:relative; overflow:hidden; color:#fff; padding:0; background:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px) 0 0/16px 16px, linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); }
+.cb { position:relative; overflow:hidden; color:#fff; padding:0; background-color:#06242b; background-image:radial-gradient(rgba(255,255,255,.10) 1.3px, transparent 1.6px), linear-gradient(120deg,#06242b 0%,#075e59 55%,#0f766e 100%); background-size:16px 16px, auto; }
 .cb-in { position:relative; z-index:2; max-width:640px; margin-left:max(0px, calc((100vw - 1160px) / 2)); margin-right:auto; padding:96px 28px 84px; }
 .cb-hub .cb-in { padding-top:150px; padding-bottom:96px; }
 .cb .tagpill { display:inline-block; background:var(--yellow); color:#1c2b3a; font-weight:700; font-size:14px; padding:9px 22px; border-radius:999px; }
 .cb h1 { font-size:clamp(34px,4.8vw,60px); letter-spacing:-.06em; line-height:1.02; margin:22px 0 14px; max-width:none; color:#fff; }
-.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.2; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
+.cb .cb-sub { font-size:clamp(19px,2.1vw,27px); line-height:1.35; letter-spacing:-.03em; font-weight:600; color:#dff3ee; margin:0 0 20px; }
 .cb .cb-lead { font-size:17.5px; color:rgba(255,255,255,.88); margin:0 0 28px; max-width:560px; }
 .cb .cb-note { margin-top:36px; display:flex; gap:12px 28px; flex-wrap:wrap; color:rgba(255,255,255,.8); font-size:14px; }
 .cb .cb-note span { display:flex; align-items:center; gap:8px; }
@@ -385,7 +401,7 @@ button { font:inherit; color:inherit; }
 .choose .lede { font-size:17px; color:var(--muted); max-width:640px; margin:0; }
 .cgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
 .ccard { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px 14px 22px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(16,37,50,.12); border-color:#9bcfc6; }
+.ccard:hover { transform:translateY(-6px); box-shadow:0 18px 32px rgba(0,0,0,.12); border-color:#9bcfc6; }
 .ccard .cimg { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/10; background:var(--mint); }
 .ccard .cimg img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
 .ccard:hover .cimg img { transform:scale(1.05); }
@@ -440,7 +456,67 @@ button { font:inherit; color:inherit; }
 .ccard .cimg { aspect-ratio:16/9; }
 .cb-eyebrow { color:#fff; font-weight:700; font-size:15px; letter-spacing:.14em; text-transform:uppercase; }
 
+/* audit fixes: footer gutters, header on narrow phones, touch targets */
+.sfooter .wrap.footer-main { padding:58px 28px 42px; }
+.sfooter .wrap.footer-row { padding:20px 28px 24px; }
+.menu-btn { flex:none; }
+@media (max-width:760px) {
+  .sfooter .wrap.footer-main { padding:44px 20px 28px; }
+  .sfooter .wrap.footer-row { padding:20px 20px 24px; }
+  .sfooter .footer-links { gap:0; }
+  .sfooter .footer-links a { display:flex; align-items:center; min-height:44px; }
+  .topbar .nav { gap:12px; }
+  .topbar .brand { gap:8px; min-height:44px; min-width:0; font-size:14px; }
+  .topbar .brand-mark { width:32px; height:32px; flex:none; }
+  .topbar .nav-right { gap:10px; flex:none; }
+  .topbar .nav-logo { height:28px; }
+  main details summary { min-height:44px; align-items:center; }
+}
+@media (max-width:374px) { .topbar .nav-logo { display:none; } }
+@media (max-width:960px) { .pg-gc .steps { grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; } }
+@media (max-width:640px) { .pg-gc .mile { grid-template-columns:minmax(0,1fr); grid-auto-flow:row; overflow:visible; } .pg-gc .caption .nav2 button { min-height:44px; } }
+@media (max-width:760px) { .topbar .brand { font-size:12.5px; } .topbar .nav-logo { height:24px; } }
+@media (max-width:379px) { .topbar .nav-logo { display:none; } }
+@media (min-width:761px) and (max-width:960px) {
+  .topbar .nav { gap:14px; }
+  .topbar .brand { gap:8px; font-size:13px; }
+  .topbar .navlinks { gap:12px; font-size:13px; }
+  .topbar .navlinks a { white-space:nowrap; }
+  .topbar .nav-logo { height:26px; }
+}
+@media (max-width:640px) {
+  .pg-gc .vwrap .vcap { position:static; display:block !important; transform:none; width:auto; max-width:none; min-height:5.6em; border-radius:0; font-size:13px; }
+  .pg-gc .vwrap .vcap:empty { visibility:hidden; }
+  .pg-gc .vwrap .vcap[style*="none"] { visibility:hidden; }
+  .pg-gc .vwrap:fullscreen .vcap { position:absolute; min-height:0; width:max-content; max-width:92%; transform:translateX(-50%); }
+}
+.pg-gc .features { padding:56px 0; background:#fff; border-top:1px solid var(--line); }
+.pg-gc .features h2 { margin:0 0 28px; font-size:clamp(28px,3.2vw,42px); letter-spacing:-.04em; line-height:1.1; }
+.pg-gc .flist { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:48px; }
+.pg-gc .flist li { display:flex; gap:18px; padding:22px 0; border-top:1px solid var(--line); }
+.pg-gc .ficon { flex:none; width:52px; height:52px; border-radius:14px; background:var(--mint); color:var(--teal-dark); display:grid; place-items:center; }
+.pg-gc .ficon svg { width:28px; height:28px; }
+.pg-gc .flist h3 { margin:2px 0 4px; font-size:19px; letter-spacing:-.025em; line-height:1.25; }
+.pg-gc .flist p { margin:0; color:var(--muted); font-size:15px; line-height:1.55; }
+@media (max-width:760px) { .pg-gc .features { padding:44px 0; } .pg-gc .flist { grid-template-columns:minmax(0,1fr); } }
+.pg-gc .results { background:var(--navy); color:#eaf7f4; padding:80px 0; }
+.pg-gc .results h2 { margin:0 0 10px; }
+.pg-gc .results .lede { color:#cfe6e2; margin:0 0 34px; }
+.pg-gc .rlist { list-style:none; margin:0; padding:0; }
+.pg-gc .rlist li { display:grid; grid-template-columns:300px minmax(0,1fr); gap:40px; padding:30px 0; border-top:1px solid rgba(255,255,255,.18); }
+.pg-gc .rfig { margin:0; }
+.pg-gc .rfig strong { display:block; font-size:clamp(44px,5vw,68px); line-height:1; letter-spacing:-.04em; color:var(--yellow); font-variant-numeric:tabular-nums; }
+.pg-gc .rfig span { display:block; margin-top:8px; color:#cfe6e2; font-size:14px; }
+.pg-gc .rlist h3 { margin:0 0 8px; font-size:24px; letter-spacing:-.03em; line-height:1.2; }
+.pg-gc .rlist div > p { margin:0; color:#e3f4f0; max-width:68ch; }
+.pg-gc .rmini { display:flex; flex-wrap:wrap; gap:14px 40px; margin:20px 0 0; }
+.pg-gc .rmini div { display:flex; flex-direction:column-reverse; }
+.pg-gc .rmini dt { font-size:13px; color:#a9d3cc; }
+.pg-gc .rmini dd { margin:0; font-size:26px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.pg-gc .rsource { margin:18px 0 0; font-size:13px; color:#a9d3cc; }
+@media (max-width:760px) { .pg-gc .results { padding:56px 0; } .pg-gc .rlist li { grid-template-columns:minmax(0,1fr); gap:16px; }   }
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23082633'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23f2c94c'%3EO3%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -465,7 +541,6 @@ button { font:inherit; color:inherit; }
     <section class="intro" id="gc-course"><div class="wrap">
       <div class="grid-2 reveal">
         <div>
-          <div class="kicker">A participant guide</div>
           <h2>Make green a part of the job.</h2>
           <p class="lede">The course builds Customs officers who understand the Green Customs concept and its Action Plan under World Customs Organization (WCO) guidance. It shows how Customs administration contributes to sustainability, and introduces the Montreal Protocol and ozone-depleting substances (ODS).</p>
         </div>
@@ -483,8 +558,18 @@ button { font:inherit; color:inherit; }
       </div>
     </div></section>
 
+    <section class="features" id="gc-features"><div class="wrap">
+      <h2>Built for how you learn today.</h2>
+      <ul class="flist">
+        <li><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M10 5c-1 4-3.5 6.500-7 8M5 8c1 2.500 3 4 5.500 5"/><path d="M12.500 21l4.500-10 4.500 10M14 18h6"/></svg></span><div><h3>Bilingual</h3><p>Learning materials in English and Bahasa Indonesia.</p></div></li>
+        <li><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8l5 3-5 3z"/><path d="M8 21h8"/></svg></span><div><h3>Multimedia learning</h3><p>Audio-visual material and interactive media: watch, explore and try things out.</p></div></li>
+        <li><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/></svg></span><div><h3>Mobile device ready</h3><p>Take the course on a phone, tablet or laptop.</p></div></li>
+        <li><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></span><div><h3>Activity tracking with xAPI</h3><p>Learning activities are tracked through xAPI (Experience API).</p></div></li>
+      </ul>
+    </div></section>
+
     <section class="journey-sec" id="gc-modules"><div class="wrap">
-      <div class="jhead"><div><div class="kicker">Your learning journey</div><h2>From concept to the cylinder.</h2></div><p class="lede">Four modules take you from the global Green Customs framework to DJBC practice, then to the ozone layer and the substances that damage it.</p></div>
+      <div class="jhead"><div><h2>From concept to the cylinder.</h2></div><p class="lede">Four modules take you from the global Green Customs framework to DJBC practice, then to the ozone layer and the substances that damage it.</p></div>
       <ol class="journey" id="gc-journey">
         <li class="jstep"><span class="jdot" aria-hidden="true">1</span><div class="jtext"><div class="no">Module 1 · 2 lesson hours</div><h3>Introduction to Green Customs</h3><p>The WCO Green Customs Action Plan, why officers matter, the main environmental agreements (CITES, Basel, Montreal) and the UN SDGs.</p></div></li>
         <li class="jstep"><span class="jdot" aria-hidden="true">2</span><div class="jtext"><div class="no">Module 2 · 3 lesson hours</div><h3>The Role of DJBC in Green Customs</h3><p>DJBC policies and regulations, with real examples of the Being and Doing pillars, including an ODS enforcement case study.</p></div></li>
@@ -495,7 +580,7 @@ button { font:inherit; color:inherit; }
     </div></section>
 
     <section class="outcomes" id="gc-outcomes"><div class="wrap">
-      <div class="kicker">Learning outcomes</div><h2>Leave with a clearer role.</h2>
+      <h2>Leave with a clearer role.</h2>
       <p class="lede">After the course, you should be able to connect the global Green Customs agenda to what you do at your desk or at the border.</p>
       <ol class="olist">
         <li class="orow reveal"><span class="onum">01</span><span class="otext"><strong>Explain</strong> the Green Customs concept and the WCO Green Customs Action Plan.</span><span class="oarrow" aria-hidden="true">→</span></li>
@@ -508,19 +593,55 @@ button { font:inherit; color:inherit; }
 
 
     <section id="gc-video"><div class="wrap">
-      <div class="kicker">Learning video</div><h2>Why this is everyone’s business.</h2>
+      <h2>Why this is everyone’s business.</h2>
       <p class="lede">Start with the course’s opening video, then dive into the modules.</p>
       <div class="hook reveal">
-        <button class="vthumb" type="button" data-video="https://klc2.kemenkeu.go.id/video/2025/10/9/1759991188647mrz/1.1_video_green_custom_bea_cukai_v3.mp4" data-title="Learning Video: Green Customs at Bea Cukai" aria-label="Watch the learning video, about 4 minutes"><img src="media/poster.jpg" alt="Still from the learning video: a Customs officer speaking in front of a bookshelf" loading="lazy" /><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#17231f"/></svg></span><span class="dur">3:56</span></button>
-        <div><div class="kicker">Module 1 video</div><h3>Green Customs is not a trend. It is a new mission.</h3><p>Every customs officer must embrace environmental awareness as an integral part of their professional duties. From enforcement and trade facilitation to policy development and daily practices, every action contributes to protecting the environment, safeguarding the nation, and ensuring sustainability.</p><button class="btn btn-primary" type="button" data-video="https://klc2.kemenkeu.go.id/video/2025/10/9/1759991188647mrz/1.1_video_green_custom_bea_cukai_v3.mp4" data-title="Learning Video: Green Customs at Bea Cukai">Watch</button></div>
+        <button class="vthumb" type="button" data-video="https://klc2.kemenkeu.go.id/video/2025/10/9/1759991188647mrz/1.1_video_green_custom_bea_cukai_v3.mp4" data-title="Learning Video: Green Customs at Bea Cukai" data-captions="module1" aria-label="Watch the learning video, about 4 minutes"><img src="media/poster.jpg" alt="Still from the learning video: a Customs officer speaking in front of a bookshelf" loading="lazy" /><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#17231f"/></svg></span><span class="dur">3:56</span></button>
+        <div><h3>Green Customs is not a trend. It is a new mission.</h3><p>Module 1 video. Every customs officer must embrace environmental awareness as an integral part of their professional duties. From enforcement and trade facilitation to policy development and daily practices, every action contributes to protecting the environment, safeguarding the nation, and ensuring sustainability.</p><button class="btn btn-primary" type="button" data-video="https://klc2.kemenkeu.go.id/video/2025/10/9/1759991188647mrz/1.1_video_green_custom_bea_cukai_v3.mp4" data-title="Learning Video: Green Customs at Bea Cukai" data-captions="module1">Watch</button></div>
+      </div>
+      <div class="hook reveal">
+        <button class="vthumb" type="button" data-video="https://klc2.kemenkeu.go.id/video/2025/10/20/1760929944046mqk/video_2.3_contoh_penerapan_pilar_doing_-_kantor_wilayah_djbc_jawa_timur_i.mp4" data-title="Doing pillar: Regional Office of East Java I" data-poster="media/poster-doing.jpg" data-captions="doing" aria-label="Watch the Doing pillar case video, about 6 minutes"><img src="media/poster-doing.jpg" alt="Still from the case video: a container being lifted by a crane at Tanjung Perak Port" loading="lazy" /><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#17231f"/></svg></span><span class="dur">6:14</span></button>
+        <div><h3>Uncovering a cold trail inside the container.</h3><p>Module 2 video, Doing pillar. A case from the DJBC Regional Office of East Java I: two attempts to bring in R-22, an ozone-depleting substance, through Tanjung Perak Port, and how officers uncovered them.</p><button class="btn btn-primary" type="button" data-video="https://klc2.kemenkeu.go.id/video/2025/10/20/1760929944046mqk/video_2.3_contoh_penerapan_pilar_doing_-_kantor_wilayah_djbc_jawa_timur_i.mp4" data-title="Doing pillar: Regional Office of East Java I" data-poster="media/poster-doing.jpg" data-captions="doing">Watch</button></div>
+      </div>
+    </div></section>
+
+    <section id="gc-pillars" style="padding-top:20px"><div class="wrap">
+      <h2>Being. Doing. Innovating.</h2>
+      <p class="lede">Green Customs groups what Customs administrations can do for the environment into three pillars, all in support of the Sustainable Development Goals.</p>
+      <div class="tabs" role="tablist" aria-label="Green Customs pillars">
+        <button class="tab" role="tab" id="gc-t1" aria-controls="gc-p1" aria-selected="true">Being</button>
+        <button class="tab" role="tab" id="gc-t2" aria-controls="gc-p2" aria-selected="false" tabindex="-1">Doing</button>
+        <button class="tab" role="tab" id="gc-t3" aria-controls="gc-p3" aria-selected="false" tabindex="-1">Innovating</button>
+      </div>
+      <div class="panel" role="tabpanel" id="gc-p1" aria-labelledby="gc-t1">
+        <figure class="part"><svg viewBox="0 0 400 300" role="img" aria-label="Illustration: a Customs office with solar panels, trees and sorted waste bins"><rect width="400" height="300" rx="18" fill="#dff3ee"/><g stroke="#082633" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="330" cy="62" r="28" fill="#f2c94c"/><path d="M330 18v-6M330 112v-6M286 62h-6M380 62h-6M299 31l-5-5M366 98l-5-5M361 31l5-5M294 98l5-5" fill="none"/><path d="M20 252h360" fill="none"/><path d="M100 252V120h160v132z" fill="#ffffff"/><path d="M92 120l22-34h132l22 34z" fill="#075e59"/><path d="M128 86l-14 34M160 86l-8 34M192 86v34M224 86l8 34M106 103h148" fill="none" stroke="#dff3ee"/><rect x="118" y="138" width="28" height="26" rx="3" fill="#dff3ee"/><rect x="166" y="138" width="28" height="26" rx="3" fill="#dff3ee"/><rect x="214" y="138" width="28" height="26" rx="3" fill="#dff3ee"/><rect x="118" y="176" width="28" height="26" rx="3" fill="#dff3ee"/><rect x="166" y="176" width="28" height="26" rx="3" fill="#dff3ee"/><rect x="214" y="176" width="28" height="26" rx="3" fill="#dff3ee"/><path d="M164 252v-36h32v36" fill="#0f766e"/><path d="M58 252v-48" fill="none"/><circle cx="58" cy="178" r="32" fill="#0f766e"/><path d="M58 204l-14-16M58 192l13-13" fill="none"/><path d="M282 216h30l-4 36h-22z" fill="#0f766e"/><path d="M278 216h38" fill="none"/><path d="M326 216h30l-4 36h-22z" fill="#f2c94c"/><path d="M322 216h38" fill="none"/></g></svg></figure>
+        <div class="pbody"><div><h3>Reduce our own footprint.</h3><p>Customs organizations lower the environmental footprint of their own operations, and help each employee see that their contribution counts.</p></div>
+        <ul class="plist"><li><span class="check">✓</span>Green infrastructure and Eco-Office practices in DJBC offices</li><li><span class="check">✓</span>Energy-saving buildings, solar power and sorted waste</li><li><span class="check">✓</span>Capacity building to green the Customs administration itself</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="gc-p2" aria-labelledby="gc-t2" hidden>
+        <figure class="part"><svg viewBox="0 0 400 300" role="img" aria-label="Illustration: a Customs officer inspection of gas cylinders from a shipping container"><rect width="400" height="300" rx="18" fill="#dff3ee"/><g stroke="#082633" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 252h360" fill="none"/><rect x="32" y="92" width="190" height="160" rx="6" fill="#075e59"/><path d="M56 110v124" fill="none" stroke="#dff3ee"/><path d="M80 110v124" fill="none" stroke="#dff3ee"/><path d="M104 110v124" fill="none" stroke="#dff3ee"/><rect x="124" y="108" width="82" height="144" fill="#082633"/><rect x="132" y="126" width="30" height="52" rx="10" fill="#0f766e" stroke="#dff3ee"/><path d="M141 126v-7h12v7" fill="none" stroke="#dff3ee"/><rect x="168" y="126" width="30" height="52" rx="10" fill="#0f766e" stroke="#dff3ee"/><path d="M177 126v-7h12v7" fill="none" stroke="#dff3ee"/><rect x="132" y="192" width="30" height="52" rx="10" fill="#0f766e" stroke="#dff3ee"/><path d="M141 192v-7h12v7" fill="none" stroke="#dff3ee"/><rect x="168" y="192" width="30" height="52" rx="10" fill="#0f766e" stroke="#dff3ee"/><path d="M177 192v-7h12v7" fill="none" stroke="#dff3ee"/><path d="M300 66l62 22v46c0 40-27 66-62 80-35-14-62-40-62-80V88z" fill="#ffffff"/><circle cx="292" cy="130" r="28" fill="#f2c94c"/><path d="M312 150l24 24" fill="none" stroke-width="9"/><path d="M279 130l9 9 17-18" fill="none"/></g></svg></figure>
+        <div class="pbody"><div><h3>Protect and facilitate.</h3><p>Customs protects the environment at the border and makes legitimate green trade easier.</p></div>
+        <ul class="plist"><li><span class="check">✓</span>Customs facilities for recycling and renewable-energy industries</li><li><span class="check">✓</span>Control of natural-resource exports and imports of hazardous materials</li><li><span class="check">✓</span>Enforcement and joint operations, such as ODS cases</li><li><span class="check">✓</span>Cooperation with other agencies and use of the WCO Customs Enforcement Network</li></ul></div>
+      </div>
+      <div class="panel" role="tabpanel" id="gc-p3" aria-labelledby="gc-t3" hidden>
+        <figure class="part"><svg viewBox="0 0 400 300" role="img" aria-label="Illustration: a container tracked by an electronic seal and a connected digital system"><rect width="400" height="300" rx="18" fill="#dff3ee"/><g stroke="#082633" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 252h360" fill="none"/><path d="M200 118L86 74M200 118l114-44M200 118V50" fill="none" stroke="#0f766e" stroke-dasharray="2 10"/><circle cx="200" cy="44" r="22" fill="#f2c94c"/><path d="M200 33v22M189 44h22" fill="none"/><rect x="52" y="48" width="58" height="44" rx="8" fill="#ffffff"/><path d="M64 62h34M64 76h22" fill="none"/><rect x="290" y="48" width="58" height="44" rx="8" fill="#ffffff"/><path d="M303 80v-9M319 80V62M335 80v-14" fill="none" stroke="#0f766e" stroke-width="7"/><rect x="92" y="118" width="216" height="104" rx="6" fill="#075e59"/><path d="M116 134v72" fill="none" stroke="#dff3ee"/><path d="M140 134v72" fill="none" stroke="#dff3ee"/><path d="M260 134v72" fill="none" stroke="#dff3ee"/><path d="M284 134v72" fill="none" stroke="#dff3ee"/><rect x="174" y="152" width="52" height="46" rx="8" fill="#f2c94c"/><path d="M186 152v-10a14 14 0 0128 0v10" fill="none" stroke="#f2c94c" stroke-width="7"/><circle cx="200" cy="175" r="6" fill="#082633"/><circle cx="130" cy="236" r="16" fill="#ffffff"/><circle cx="270" cy="236" r="16" fill="#ffffff"/></g></svg></figure>
+        <div class="pbody"><div><h3>Try what has not been tried.</h3><p>Customs develops transformative ideas and tools that make sustainable practice the normal way of working.</p></div>
+        <ul class="plist"><li><span class="check">✓</span>Smart Customs, including the use of AI</li><li><span class="check">✓</span>Green logistics and tracking, such as electronic seals</li><li><span class="check">✓</span>Digital, paperless and low-carbon business processes</li><li><span class="check">✓</span>Green planning and budgeting</li></ul></div>
       </div>
     </div></section>
 
     <section class="ods" id="gc-ods"><div class="wrap">
-      <span class="core"><i></i>Core topic · Modules 3 and 4</span>
-      <h2>Ozone-Depleting Substances.<br/>The heart of this course.</h2>
-      <p class="lede">Two of the four modules, 4 of the 9 lesson hours, are about the ozone layer and the substances that damage it. This is where Customs officers meet Green Customs at the border: on cylinders, in refrigerators and in import declarations.</p>
-      <div class="ods-share"><span>Module 3 · Montreal Protocol and Indonesia</span><span>Module 4 · Ozone-depleting substances</span></div>
+      <div class="ods-head">
+        <div>
+          <span class="core"><i></i>Core topic · Modules 3 and 4</span>
+          <h2>Ozone-Depleting Substances.<br/>The heart of this course.</h2>
+          <p class="lede">Two of the four modules, 4 of the 9 lesson hours, are about the ozone layer and the substances that damage it. This is where Customs officers meet Green Customs at the border: on cylinders, in refrigerators and in import declarations.</p>
+          <div class="ods-share"><span>Module 3 · Montreal Protocol and Indonesia</span><span>Module 4 · Ozone-depleting substances</span></div>
+        </div>
+        <aside class="sample">
+          <a class="sthumb" href="https://klc2.kemenkeu.go.id/scorm/2026/9/2/1788324812429oyf/green_customs_3_2/index.html" target="_blank" rel="noopener noreferrer" data-popup aria-label="Try the Module 3.2 sample material in a pop-up window"><img src="media/thumb-bpo.jpg" alt="Opening screen of the Green Customs e-learning module" loading="lazy" /><span class="btn btn-try">TRY</span></a>
+        </aside>
+      </div>
 
       <div class="ods-sub reveal">
         <h3>How ODS thin the ozone layer</h3>
@@ -537,19 +658,6 @@ button { font:inherit; color:inherit; }
             
             <div class="caption" id="gc-caption" aria-live="polite"></div>
           </div>
-        </div>
-      </div>
-
-      <div class="ods-sub reveal">
-        <h3>What counts as ODS</h3>
-        <p>The substances you will learn to recognize, and why each one matters.</p>
-        <div class="tgrid">
-          <article class="type"><div class="code">CFC</div><div class="full">Chlorofluorocarbons</div><p>Once found in almost every air conditioner, refrigerator and aerosol can. The chlorine they carry is what linked them to ozone loss.</p><span class="tag">Ozone-depleting</span></article>
-          <article class="type"><div class="code">Halon</div><div class="full">Fire-fighting agents</div><p>Used in fire extinguishers. A very small leak can matter, so they are tightly controlled.</p><span class="tag">Ozone-depleting</span></article>
-          <article class="type"><div class="code">Methyl bromide</div><div class="full">Pesticide</div><p>Used as a pesticide in farming and quarantine, so it can appear in fumigation of plants and cargo.</p><span class="tag">Ozone-depleting</span></article>
-          <article class="type"><div class="code">HCFC</div><div class="full">Hydrochlorofluorocarbons</div><p>The interim replacement for CFCs. Less damaging, but still harmful, so it is being phased out in turn.</p><span class="tag mid">Ozone-depleting, lower impact</span></article>
-          <article class="type warm"><div class="code">HFC</div><div class="full">Hydrofluorocarbons</div><p>Not ozone-depleting, but an extremely strong greenhouse gas. The Kigali Amendment (2016) phases them down.</p><span class="tag climate">Climate gas</span></article>
-          <article class="type"><div class="code">And more</div><div class="full">Other controlled chemicals</div><p>The list also includes carbon tetrachloride and methyl chloroform. Module 4 shows the main types and how they are commonly used.</p><span class="tag mid">Learn in Module 4</span></article>
         </div>
       </div>
 
@@ -591,30 +699,29 @@ button { font:inherit; color:inherit; }
       </div>
     </div></section>
 
-    <section id="gc-pillars" style="padding-top:20px"><div class="wrap">
-      <div class="kicker">The framework</div><h2>Being. Doing. Innovating.</h2>
-      <p class="lede">Green Customs groups what Customs administrations can do for the environment into three pillars, all in support of the Sustainable Development Goals.</p>
-      <div class="tabs" role="tablist" aria-label="Green Customs pillars">
-        <button class="tab" role="tab" id="gc-t1" aria-controls="gc-p1" aria-selected="true">Being</button>
-        <button class="tab" role="tab" id="gc-t2" aria-controls="gc-p2" aria-selected="false" tabindex="-1">Doing</button>
-        <button class="tab" role="tab" id="gc-t3" aria-controls="gc-p3" aria-selected="false" tabindex="-1">Innovating</button>
-      </div>
-      <div class="panel" role="tabpanel" id="gc-p1" aria-labelledby="gc-t1">
-        <div><div class="pno">Pillar 01</div><h3>Reduce our own footprint.</h3><p>Customs organizations lower the environmental footprint of their own operations, and help each employee see that their contribution counts.</p></div>
-        <ul class="plist"><li><span class="check">✓</span>Green infrastructure and Eco-Office practices in DJBC offices</li><li><span class="check">✓</span>Energy-saving buildings, solar power and sorted waste</li><li><span class="check">✓</span>Capacity building to green the Customs administration itself</li></ul>
-      </div>
-      <div class="panel" role="tabpanel" id="gc-p2" aria-labelledby="gc-t2" hidden>
-        <div><div class="pno">Pillar 02</div><h3>Protect and facilitate.</h3><p>Customs protects the environment at the border and makes legitimate green trade easier.</p></div>
-        <ul class="plist"><li><span class="check">✓</span>Customs facilities for recycling and renewable-energy industries</li><li><span class="check">✓</span>Control of natural-resource exports and imports of hazardous materials</li><li><span class="check">✓</span>Enforcement and joint operations, such as ODS cases</li><li><span class="check">✓</span>Cooperation with other agencies and use of the WCO Customs Enforcement Network</li></ul>
-      </div>
-      <div class="panel" role="tabpanel" id="gc-p3" aria-labelledby="gc-t3" hidden>
-        <div><div class="pno">Pillar 03</div><h3>Try what has not been tried.</h3><p>Customs develops transformative ideas and tools that make sustainable practice the normal way of working.</p></div>
-        <ul class="plist"><li><span class="check">✓</span>Smart Customs, including the use of AI</li><li><span class="check">✓</span>Green logistics and tracking, such as electronic seals</li><li><span class="check">✓</span>Digital, paperless and low-carbon business processes</li><li><span class="check">✓</span>Green planning and budgeting</li></ul>
-      </div>
+    <section class="results" id="gc-results"><div class="wrap">
+      <h2>The 2026 run: key messages.</h2>
+      <p class="lede">16 batches, 11 June to 10 November 2026, delivered through the Kemenkeu Learning Center.</p>
+      <ol class="rlist">
+        <li>
+          <p class="rfig"><strong>3,950</strong><span>employees reached</span></p>
+          <div><h3>Reach achieved.</h3><p>16 batches reached 3,950 employees from 97 echelon II units of DJBC. Completion was 98.9%, and 97.5% finished within schedule.</p>
+          <dl class="rmini"><div><dt>Batches</dt><dd>16</dd></div><div><dt>Echelon II units</dt><dd>97</dd></div><div><dt>Completed</dt><dd>98.9%</dd></div><div><dt>On schedule</dt><dd>97.5%</dd></div></dl></div>
+        </li>
+        <li>
+          <p class="rfig"><strong>5 + 11</strong><span>batches: training centre and BDK</span></p>
+          <div><h3>Equal delivery by Pusdiklat BC and the BDKs.</h3><p>The Customs and Excise Training Center (Pusdiklat BC) and the regional Finance Training Centers (BDK) performed on a par: completion, evaluation response and satisfaction fall in the same range.</p></div>
+        </li>
+        <li>
+          <p class="rfig"><strong>99.4%</strong><span>of respondents rated it 5</span></p>
+          <div><h3>Very high satisfaction.</h3><p>99.4% of respondents gave the course a rating of 5.</p></div>
+        </li>
+      </ol>
+      <p class="rsource">Source: course evaluation report. Progress data as of 16 November 2026 (3,950 participants); evaluation data as of 17 November 2026 (1,036 respondents).</p>
     </div></section>
 
     <section class="voices" id="gc-voices"><div class="wrap">
-      <div class="kicker">In their words</div><h2>What participants say.</h2>
+      <h2>What participants say.</h2>
       <p class="lede">Real comments from participants who completed the evaluation, in random order.</p>
       <div class="vgrid">
         <div class="score" id="gc-score">
@@ -633,7 +740,7 @@ button { font:inherit; color:inherit; }
     </div></section>
 
     <section class="words" id="gc-words"><div class="wrap"><div class="grid-2">
-      <div><div class="kicker">Words worth knowing</div><h2>Keep these close.</h2><p class="lede">Terms you will meet throughout the modules.</p></div>
+      <div><h2>Keep these close.</h2><p class="lede">Terms you will meet throughout the modules.</p></div>
       <div class="faq">
         <details open><summary>Green Customs</summary><p>Measures a Customs administration can take to reduce its own environmental footprint (being), protect the environment and facilitate green trade (doing), and develop transformative ideas for sustainability (innovating), in support of the SDGs.</p></details>
         <details><summary>Green Customs Initiative (GCI)</summary><p>Launched in 2004 and coordinated by the United Nations with several international organizations, it builds the capacity of Customs and border authorities to prevent illegal trade and to facilitate legal trade in environmentally sensitive commodities.</p></details>
@@ -750,14 +857,37 @@ function scoped(root, pfx, ids) {
     t.addEventListener('click', function () { ct.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); });
   });
 
-  /* video pop-up */
+  /* video pop-up with switchable English subtitles */
+  var CAPS = { module1: [[2.76, 6.35, "You think Customs work is just about handling containers,"], [6.5, 10.05, "chasing revenue targets and catching cigarette smugglers?"], [10.08, 11.32, "Think again."], [11.34, 15.95, "Behind all of this, there is another, much bigger war."], [15.98, 20.01, "A war that will determine whether this planet remains livable."], [20.26, 24.59, "And whether we like it or not, we are on the front line."], [27.32, 29.93, "Problem one: our sky is leaking."], [29.98, 37.89, "The ozone layer, Earth’s natural sunscreen, is damaged by ozone-depleting substances, or ODS."], [38.38, 39.8, "These substances are everywhere."], [39.8, 41.68, "Air conditioners, refrigerators, aerosol sprays."], [41.68, 46.11, "Whose job is it to stop these goods from entering illegally?"], [46.66, 47.86, "Ours."], [47.9, 53.79, "Whenever a rogue importer tries to smuggle in ODS, they are not only breaking the rules."], [53.82, 56.67, "They are also damaging our planet’s shield."], [58.14, 60.93, "Problem two: Earth has a fever."], [61.02, 62.9, "Global warming is real."], [62.9, 68.71, "International trade—our bread and butter—is one of its biggest contributors."], [68.94, 71.45, "Emissions from ships, planes, and trucks."], [71.6, 73.61, "Not to mention the goods we regulate."], [73.74, 78.17, "Illegal timber exports that strip forests bare, and coal imports or exports."], [78.32, 81.6, "All of it adds to the carbon blanket heating our planet."], [81.6, 87.29, "The question is: will we be part of the problem or part of the solution?"], [88.44, 93.63, "Worst of all, problem three: the world is becoming a dumping ground."], [93.8, 97.0, "Some countries do not want to manage their own waste."], [97.0, 99.77, "So they export it to other countries."], [100.14, 105.13, "Illegal waste imports, especially plastic and hazardous waste, are a real threat."], [105.3, 107.2, "They say the shipment contains plastic pellets."], [107.2, 109.32, "But when opened, it contains used diapers."], [109.32, 114.29, "Who is the last line of defense that can reject this waste at the border?"], [115.2, 116.4, "Customs and Excise."], [117.82, 120.43, "Okay, the problem is huge."], [120.44, 121.87, "So what do we do?"], [122.2, 123.88, "Here is the answer."], [123.88, 126.74, "Green Customs. This is not just another program."], [126.74, 128.97, "It is our new framework."], [129.02, 132.24, "It has three main pillars. Put simply:"], [132.24, 135.24, "Being: look in the mirror. Put our own house in order first."], [135.24, 136.9, "Is our office environmentally friendly yet?"], [136.9, 139.25, "This is about integrity."], [139.74, 143.24, "Doing: taking action. This is our core duty."], [143.24, 145.27, "But through a green lens."], [145.36, 149.19, "Stopping waste smugglers and facilitating solar-panel imports,"], [149.46, 151.27, "while preventing illegal timber exports."], [151.5, 152.7, "Innovating."], [152.72, 154.05, "Thinking ahead."], [154.18, 156.56, "The world is changing. Criminals are becoming more cunning."], [156.56, 158.55, "We must be smarter."], [158.66, 162.23, "Use technology to track high-risk trade."], [163.4, 165.66, "So why does this matter to us?"], [165.66, 169.12, "Because Green Customs is everyone’s job."], [169.12, 171.91, "In Enforcement and Investigation, stop ODS smuggling."], [171.96, 176.55, "In Facilities, create policies that speed the clean-energy transition."], [176.64, 179.92, "In International Customs Cooperation, collaborate with the global community."], [179.92, 184.27, "In General Affairs, strengthen the Being pillar through Eco-Office programs."], [184.4, 187.26, "But this is not only the work of colleagues at headquarters."], [187.26, 190.15, "It is everyone’s work."], [190.24, 193.44, "Every small action, such as sorting waste,"], [193.44, 197.18, "saving water, and turning off your computer before leaving,"], [197.18, 199.23, "is at the heart of this initiative."], [200.08, 202.71, "Every step, no matter how small,"], [202.74, 207.1, "shows that you are part of Green Customs."], [207.1, 211.08, "Green Customs is no longer a choice. It is a necessity."], [211.08, 213.59, "It is our new identity."], [213.76, 217.39, "Customs and Excise protects the country while protecting the Earth."], [217.54, 219.95, "Enjoy the journey."]], doing: [[0.1, 4.5, "The declared goods were only part of the actual contents,"], [4.7, 7.6, "namely R-22 refrigerant."], [8.5, 16.0, "[Title: Uncovering a Cold Trail Inside the Container]"], [17.0, 21.76, "Every container movement is a promise of international trade."], [21.84, 24.92, "But not all of them carry the truth."], [24.95, 28.9, "Behind the cold steel lies a looming threat:"], [29.48, 34.4, "not only a violation of the law, but also harm to the environment."], [38.92, 42.7, "On 24 August 2022,"], [42.9, 47.2, "a container from China arrived at Tanjung Perak Port."], [47.6, 51.1, "On paper, it held only motor vehicle spare parts."], [51.14, 56.4, "The Customs risk management system assigned it to the red channel."], [56.9, 63.7, "Intelligence analysis also recommended special attention:"], [63.88, 68.0, "an in-depth physical inspection of the goods."], [69.34, 72.45, "The physical examiners began their work,"], [72.54, 76.45, "matching the container number and the container seal number,"], [76.48, 81.6, "and checking the contents against the customs supporting documents."], [81.9, 83.9, "The result was startling."], [84.22, 88.5, "The declared goods were only part of the actual contents."], [89.44, 91.0, "Hidden among the cartons"], [91.05, 95.7, "were 500 green metal cylinders that caught our attention:"], [96.4, 98.8, "R-22 refrigerant."], [102.18, 105.0, "One thing that caught my attention"], [105.05, 109.65, "was the hundreds of boxes wrapped in green plastic,"], [109.7, 114.1, "very neatly stacked and uniform in size."], [114.36, 118.2, "That is very unusual packaging for vehicle spare parts."], [118.6, 124.15, "From my experience in the field, such a pattern is no coincidence."], [124.24, 131.35, "It points to an attempt to disguise illegal goods so they do not stand out."], [131.4, 135.7, "And sure enough, when I opened one of the boxes,"], [135.8, 140.2, "I found a green cylinder that turned out to be R-22 refrigerant."], [140.5, 146.9, "R-22, or chlorodifluoromethane, better known as HCFC-22,"], [147.0, 149.0, "is an ozone-depleting substance"], [149.05, 156.35, "which, once in the atmosphere, damages Earth's shield against ultraviolet radiation."], [156.42, 163.6, "Under import policy and regulation, HCFC-22 imports are restricted in Indonesia."], [165.0, 170.7, "As document examiners, we send the SPBL, the notice of prohibited or restricted goods,"], [170.76, 176.0, "and we also send an official memo to the enforcement unit"], [176.05, 182.2, "to seal the goods in question at the temporary storage area."], [183.32, 187.6, "One year later, the red-channel alarm sounded again."], [188.02, 192.4, "This time, the ozone threat arrived in the form of machinery."], [198.34, 203.9, "On 8 August 2023, a smuggling attempt from China happened again."], [204.94, 210.9, "Using the same method, a container declared as plastic food storage boxes"], [210.98, 215.5, "turned out to hide machines that are harmful to the environment."], [217.16, 222.3, "This was a red-channel import declaration flagged by intelligence."], [222.44, 230.9, "Because of that special alert, the goods examiner had to carry out a 100% inspection."], [231.38, 237.0, "The import declaration listed only one item: food storage boxes."], [237.06, 242.1, "But because of the alert, the examiner inspected everything."], [242.78, 247.75, "The inspection found no food storage boxes at all."], [247.92, 250.4, "The declared goods simply were not there."], [250.84, 256.3, "Instead, there were 15 other kinds of goods that had not been declared,"], [257.2, 262.1, "including 12 cartons of ice cube makers and 5 cartons of ice cream machines."], [262.36, 265.85, "They seem harmless, but they carry the same danger."], [265.9, 273.4, "Both machines run on cooling systems that use R-22,"], [273.66, 278.2, "and importing them is prohibited in Indonesia."], [285.02, 292.0, "Gas cylinders in 2022, refrigeration machinery in 2023."], [292.05, 298.6, "The form changed, but the violation was the same: ODS smuggling."], [300.0, 304.5, "Any undeclared goods, especially those containing hazardous substances,"], [304.86, 308.0, "will face the full force of the law."], [308.68, 315.9, "Both cases show the same violation: undeclared goods that breach import rules."], [317.42, 320.0, "Following action by the enforcement unit,"], [320.02, 324.7, "and under Article 53 paragraph 4 of the Customs Law,"], [324.76, 328.8, "the goods were declared to be under state control."], [330.68, 336.1, "Through risk management, document detection and physical inspection in the field,"], [336.6, 340.9, "every attempt to smuggle hazardous materials is dealt with firmly."], [341.98, 344.3, "We have no spare Earth."], [344.48, 348.15, "Every ODS that slips through threatens future generations."], [348.2, 354.4, "Customs not only guards the nation, but also keeps our sky blue."], [355.84, 361.0, "Together, let us prevent ozone depletion, protect the air and safeguard the Earth."]] };
   var pop = $('#pop'), body = $('#popBody'), last = null;
   function openV(b) {
     last = b; $('#popTitle').textContent = b.dataset.title; body.innerHTML = '';
-    var v = document.createElement('video'); v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = 'media/poster.jpg'; v.src = b.dataset.video; body.appendChild(v);
+    var w = document.createElement('div'); w.className = 'vwrap';
+    var v = document.createElement('video'); v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = b.dataset.poster || 'media/poster.jpg'; v.src = b.dataset.video; v.setAttribute('controlslist', 'nofullscreen');
+    var cap = document.createElement('div'); cap.className = 'vcap';
+    var cc = document.createElement('button'); cc.type = 'button'; cc.className = 'vbtn vcc'; cc.setAttribute('aria-pressed', 'true'); cc.setAttribute('aria-label', 'Toggle subtitles'); cc.innerHTML = '<b>CC</b><span>On</span>';
+    var fs = document.createElement('button'); fs.type = 'button'; fs.className = 'vbtn vfs'; fs.setAttribute('aria-label', 'Full screen'); fs.textContent = 'Full screen';
+    var cues = CAPS[b.dataset.captions] || [], on = true;
+    function render() {
+      var t = v.currentTime, txt = '';
+      for (var i = 0; i < cues.length; i++) { if (t >= cues[i][0] && t < cues[i][1]) { txt = cues[i][2]; break; } }
+      cap.textContent = txt; cap.style.display = (on && txt) ? 'block' : 'none';
+    }
+    ['timeupdate', 'seeked', 'play', 'loadedmetadata'].forEach(function (ev) { v.addEventListener(ev, render); });
+    cc.addEventListener('click', function () { on = !on; cc.setAttribute('aria-pressed', on); cc.querySelector('span').textContent = on ? 'On' : 'Off'; render(); });
+    fs.addEventListener('click', function () { var f = w.requestFullscreen || w.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else if (f) f.call(w); });
+    w.appendChild(v); w.appendChild(cap); w.appendChild(cc); w.appendChild(fs); body.appendChild(w);
     pop.hidden = false; document.body.style.overflow = 'hidden'; $('#popClose').focus();
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
+  /* sample module: the course server refuses to be framed, so it gets its own pop-up window */
+  $$('[data-popup]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var width = Math.min(1280, screen.availWidth), height = Math.min(780, screen.availHeight);
+      var win = window.open(a.href, 'gcSample', 'popup,width=' + width + ',height=' + height + ',left=' + Math.round((screen.availWidth - width) / 2) + ',top=' + Math.round((screen.availHeight - height) / 2));
+      if (win) { e.preventDefault(); win.opener = null; win.focus(); }
+    });
+  });
   function closeV() { pop.hidden = true; body.innerHTML = ''; document.body.style.overflow = ''; if (last) last.focus(); }
   $$('[data-video]').forEach(function (b) { b.addEventListener('click', function () { openV(b); }); });
   $('#popClose').addEventListener('click', closeV);
