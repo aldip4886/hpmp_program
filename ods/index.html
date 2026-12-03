@@ -466,8 +466,8 @@ button { font:inherit; color:inherit; }
     <section id="ods-try"><div class="wrap">
       <h2>See it. Touch it.<br/>Then take the course.</h2><p class="lede">A preview of the interactions you will meet in the course. Each one opens in a pop-up, and you can play with it right here.</p>
       <div class="hook">
-        <button class="vthumb" type="button" data-open="video" data-src="https://klc.kemenkeu.go.id/video/2026/12/3/1796257033538ljg/opener.mp4" data-title="Learning Video: The invisible shield" aria-label="Watch the learning video, 53 seconds"><img src="media/opener-poster.jpg" alt="Still from the learning video" loading="lazy" /><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#17231f"/></svg></span><span class="dur">0:53</span></button>
-        <div><h3>Have you ever imagined an invisible shield protects us every day?</h3><p>The course opens with a short animated hook on the ozone layer: where it sits, what it blocks and why it matters for life on Earth. It opens in a pop-up player with captions you can switch on or off.</p><button class="btn btn-primary" type="button" data-open="video" data-src="https://klc.kemenkeu.go.id/video/2026/12/3/1796257033538ljg/opener.mp4" data-title="Learning Video: The invisible shield">Watch</button></div>
+        <button class="vthumb" type="button" data-open="video" data-src="https://klc.kemenkeu.go.id/video/2026/12/3/1796292673115wsm/opener.mp4" data-title="Learning Video: The invisible shield" aria-label="Watch the learning video, 53 seconds"><img src="media/opener-poster.jpg" alt="Still from the learning video" loading="lazy" /><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#17231f"/></svg></span><span class="dur">0:53</span></button>
+        <div><h3>Have you ever imagined an invisible shield protects us every day?</h3><p>The course opens with a short animated hook on the ozone layer: where it sits, what it blocks and why it matters for life on Earth. It opens in a pop-up player with captions you can switch on or off.</p><button class="btn btn-primary" type="button" data-open="video" data-src="https://klc.kemenkeu.go.id/video/2026/12/3/1796292673115wsm/opener.mp4" data-title="Learning Video: The invisible shield">Watch</button></div>
       </div>
       <div class="fgrid">
         <article class="fcard"><button class="fthumb" type="button" data-open="iframe" data-src="demos/flip-cards/index.html" data-title="Ozone depletion in five steps" aria-label="Try: Ozone depletion in five steps"><img src="media/thumbs/flip-cards.jpg" alt="Preview of Ozone depletion in five steps" loading="lazy" /><span class="fno">01 · Flip cards</span></button><h3>Ozone depletion in five steps</h3><p>Flip five illustrated cards, from the release of ODS to the UV that reaches the surface.</p><button class="btn btn-try" type="button" data-open="iframe" data-src="demos/flip-cards/index.html" data-title="Ozone depletion in five steps">TRY ME</button></article>
@@ -535,7 +535,7 @@ function scoped(root, pfx, ids) {
     var cap = document.createElement('div'); cap.className = 'vcap';
     var cc = document.createElement('button'); cc.type = 'button'; cc.className = 'vbtn vcc'; cc.setAttribute('aria-pressed', 'true'); cc.setAttribute('aria-label', 'Toggle subtitles'); cc.innerHTML = '<b>CC</b><span>On</span>';
     var fs = document.createElement('button'); fs.type = 'button'; fs.className = 'vbtn vfs'; fs.setAttribute('aria-label', 'Full screen'); fs.textContent = 'Full screen';
-    var on = true;
+    var on = true, cues = CUES;
     function render() {
       var t = v.currentTime, txt = '';
       for (var i = 0; i < CUES.length; i++) { if (t >= CUES[i][0] && t < CUES[i][1]) { txt = CUES[i][2]; break; } }
@@ -543,7 +543,24 @@ function scoped(root, pfx, ids) {
     }
     ['timeupdate', 'seeked', 'play', 'loadedmetadata'].forEach(function (ev) { v.addEventListener(ev, render); });
     cc.addEventListener('click', function () { on = !on; cc.setAttribute('aria-pressed', on); cc.querySelector('span').textContent = on ? 'On' : 'Off'; render(); });
-    fs.addEventListener('click', function () { var f = w.requestFullscreen || w.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else if (f) f.call(w); });
+    /* iPhone Safari can only show the video itself full screen, where our overlay is not drawn,
+       so a native subtitle track takes over for as long as that view is open */
+    var track = null;
+    function nativeTrack() {
+      if (!track && window.VTTCue) { track = v.addTextTrack('subtitles', 'English', 'en'); track.mode = 'hidden'; cues.forEach(function (c) { track.addCue(new VTTCue(c[0], c[1], c[2])); }); }
+      return track;
+    }
+    if ('webkitEnterFullscreen' in v) {
+      v.addEventListener('loadedmetadata', nativeTrack);
+      v.addEventListener('webkitbeginfullscreen', function () { if (nativeTrack()) track.mode = on ? 'showing' : 'hidden'; });
+      v.addEventListener('webkitendfullscreen', function () { if (track) track.mode = 'hidden'; });
+    }
+    fs.addEventListener('click', function () {
+      var f = w.requestFullscreen || w.webkitRequestFullscreen;
+      if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else if (f) f.call(w);
+      else if (v.webkitEnterFullscreen) { if (v.readyState) v.webkitEnterFullscreen(); else v.addEventListener('loadedmetadata', function () { v.webkitEnterFullscreen(); }, { once: true }); }
+    });
     w.appendChild(v); w.appendChild(cap); w.appendChild(cc); w.appendChild(fs); body.appendChild(w);
     var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
   }
