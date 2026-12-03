@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "guidebook/flipbook/**"
+        ],
+        "createdAt": "2026-12-02T23:47:17.032Z",
+        "reason": "Claude triage: vendor-generated FlipBuilder export supplied by user, hosted unmodified"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "guidebook/flipbook/files/basic-html/page1.html"
+        ],
+        "createdAt": "2026-12-02T23:47:17.118Z",
+        "reason": "Claude triage: vendor-generated FlipBuilder export supplied by user, hosted unmodified"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "guidebook/flipbook/files/basic-html/page1.html"
+        ],
+        "createdAt": "2026-12-02T23:47:17.224Z",
+        "reason": "Claude triage: vendor-generated FlipBuilder export supplied by user, hosted unmodified"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "guidebook/flipbook/index.html"
+        ],
+        "createdAt": "2026-12-02T23:47:17.321Z",
+        "reason": "Claude triage: vendor-generated FlipBuilder export supplied by user, hosted unmodified"
+      }
+    ]
+  }
+}
