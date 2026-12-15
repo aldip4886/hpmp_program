@@ -372,9 +372,9 @@ button { font:inherit; color:inherit; }
   <h1>Controlling Ozone-Depleting Substances &amp; HFCs</h1>
   <div class="cb-sub">A field guide for the officers at the border.</div>
   <p class="cb-lead">From the science behind the ozone hole to cylinder labels, import controls and real case studies: one practical book for Customs officers, industry practitioners and everyone who helps keep the sky healthy.</p>
-  <div class="actions"><a class="btn btn-primary guidebook-popup" href="./flipbook/index.html">Download the guidebook<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-explore" href="#bk-pages">Flip through the pages<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="actions"><a class="btn btn-primary" href="https://klc.kemenkeu.go.id/document/2026/12/15/1797339619527osd/buku_bpo_new_gabungan.pdf">Download the guidebook<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-explore flipbook-popup" href="./flipbook/index.html">Flip through the pages<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   <div class="cb-note"><span><i class="dot"></i>3 parts</span><span><i class="dot"></i>77 pages</span><span><i class="dot"></i>Free online flipbook</span></div>
-</div><div class="cb-art"><div class="band" aria-hidden="true"></div><img src="../shared/earth-night.jpg" alt="" aria-hidden="true" /><a class="bookwrap" id="bookwrap" href="#bk-pages" aria-label="Guidebook cover. Move your pointer over it to rotate the book; select to preview the pages.">
+</div><div class="cb-art"><div class="band" aria-hidden="true"></div><img src="../shared/earth-night.jpg" alt="" aria-hidden="true" /><a class="bookwrap flipbook-popup" id="bookwrap" href="./flipbook/index.html" aria-label="Guidebook cover. Move your pointer over it to rotate the book; select to open the flipbook in a pop-up window.">
         <span class="shadow3d" aria-hidden="true"></span>
         <span class="book" id="book" aria-hidden="false">
           <span class="face face-back"></span><span class="face face-right"></span><span class="face face-top"></span><span class="face face-bottom"></span>
@@ -482,7 +482,7 @@ button { font:inherit; color:inherit; }
 
     <section style="padding-top:0" id="bk-get"><div class="wrap">
       <div class="cta reveal"><div><h2>Take the field guide with you.</h2><p>Open the full guidebook on your phone or laptop and keep it at hand for reference on inspection day.</p><p class="small">Online flipbook · Bahasa Indonesia · Download the PDF</p></div>
-      <a class="btn btn-primary guidebook-popup" href="./flipbook/index.html">Download the guidebook
+      <a class="btn btn-primary flipbook-popup" href="./flipbook/index.html">Open the flipbook
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0L4 7m4 4l4-4M2 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div></section>
   
@@ -520,19 +520,23 @@ function scoped(root, pfx, ids) {
   btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
 })();
 ;(function () {
-  var links = document.querySelectorAll('.guidebook-popup');
+  var links = document.querySelectorAll('.flipbook-popup');
   links.forEach(function (link) {
     link.addEventListener('click', function (event) {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
 
-      var popupWidth = Math.min(1100, window.screen.availWidth - 40);
-      var popupHeight = Math.min(800, window.screen.availHeight - 40);
-      var left = Math.max(0, Math.round((window.screen.availWidth - popupWidth) / 2));
-      var top = Math.max(0, Math.round((window.screen.availHeight - popupHeight) / 2));
+      var screenWidth = window.screen.availWidth || window.innerWidth;
+      var screenHeight = window.screen.availHeight || window.innerHeight;
+      var popupWidth = Math.min(960, Math.max(280, screenWidth - 64));
+      var popupHeight = Math.min(720, Math.max(400, screenHeight - 96));
+      var left = Math.max(0, Math.round((screenWidth - popupWidth) / 2));
+      var top = Math.max(0, Math.round((screenHeight - popupHeight) / 2));
       var features = 'popup=yes,width=' + popupWidth + ',height=' + popupHeight + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes';
 
-      window.open(link.href, 'guidebookFlipbook', features);
+      var popup = window.open(link.href, 'guidebookFlipbook', features);
+      if (popup) popup.focus();
+      else window.location.assign(link.href);
     });
   });
 })();
