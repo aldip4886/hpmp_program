@@ -1,0 +1,40 @@
+/* Shared hero (.cb) sizing for every page. Loaded after each page's own <style>,
+   so these rules settle the hero's size and spacing in one place. */
+
+:root { --topbar-h: 73px; }
+
+/* desktop: hero fits a 768px-tall laptop screen, text stays clear of the yellow band */
+@media (min-width: 961px) {
+  .cb .cb-in,
+  .cb-hub .cb-in,
+  .pg .cb .cb-in {
+    max-width: min(640px, calc(58vw - 40px));
+    padding-top: calc(var(--topbar-h) + 48px);
+    padding-bottom: 64px;
+  }
+  .cb-hub .cb-art,
+  .pg .cb .cb-art { top: var(--topbar-h); }
+
+  .cb h1 { font-size: clamp(36px, 4.2vw, 56px); margin: 18px 0 12px; }
+  .cb .cb-sub { font-size: clamp(18px, 1.75vw, 23px); margin: 0 0 16px; }
+  .cb .cb-lead { font-size: 16.5px; margin: 0 0 24px; }
+  .cb .cb-note { margin-top: 24px; }
+
+  /* the home hero carries less text; give it more air so it does not look cramped */
+  .cb-hub .cb-in { padding-top: calc(var(--topbar-h) + 72px); padding-bottom: 88px; }
+}
+
+/* small laptops: narrow the picture so three buttons and the headline still fit beside it */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .cb-art { width: 34%; }
+  .cb .cb-in,
+  .cb-hub .cb-in,
+  .pg .cb .cb-in { max-width: min(640px, calc(66vw - 40px)); }
+}
+
+/* tablet and phone: hero stacks above the picture; trim the space under the header */
+@media (max-width: 760px) {
+  .cb .cb-in,
+  .cb-hub .cb-in,
+  .pg .cb .cb-in { padding-top: calc(var(--topbar-h) + 32px); }
+}
