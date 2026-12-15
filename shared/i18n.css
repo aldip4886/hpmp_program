@@ -1,0 +1,12 @@
+/* hidden only while shared/i18n.js loads the page text (it removes the class, with a failsafe) */
+.i18n-wait body { visibility: hidden; }
+
+/* ID / EN switch in the top bar */
+.lang-switch { display: inline-flex; flex: none; gap: 2px; padding: 3px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; }
+.lang-switch button { min-width: 40px; min-height: 36px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: rgba(248,255,253,.85); font: 700 12px/1 Poppins, ui-sans-serif, system-ui, sans-serif; letter-spacing: .06em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.lang-switch button:hover { color: #fff; background: rgba(255,255,255,.12); }
+.lang-switch button[aria-pressed="true"] { background: var(--yellow, #f2c94c); color: #17231f; }
+@media (max-width: 520px) {
+  .topbar .nav-logo { display: none; }
+  .lang-switch button { min-width: 36px; padding: 0 6px; font-size: 11px; }
+}

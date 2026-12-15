@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>Interactive Timeline HPMP | Kementerian Keuangan</title>
+    <title data-i18n="timeline.page_title"></title>
+    <link rel="stylesheet" href="../../../shared/i18n.css" />
+    <script src="../../../shared/i18n.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -671,7 +673,7 @@
   <body>
     <main class="shell">
       <header class="topbar">
-        <div class="language" role="group" aria-label="Language selector">
+        <div class="language" role="group" aria-label="" data-i18n-attr="aria-label:timeline.lang_group">
           <button type="button" data-lang="id" aria-pressed="true">ID</button
           ><button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
@@ -687,58 +689,44 @@
         <button
           class="modal-backdrop"
           type="button"
-          aria-label="Close introduction"
+          aria-label="" data-i18n-attr="aria-label:timeline.close_intro"
           data-close-modal
         ></button>
         <section class="hero hero-popup">
           <button
             class="modal-close"
             type="button"
-            aria-label="Close introduction"
+            aria-label="" data-i18n-attr="aria-label:timeline.close_intro"
             data-close-modal
           >
             ×
           </button>
-          <div class="eyebrow" data-i18n="eyebrow">
-            Perlindungan lapisan ozon
-          </div>
-          <h1 id="heroTitle" data-i18n="title">Perjalanan HPMP di Indonesia</h1>
-          <p id="heroSubtitle" data-i18n="subtitle">
-            Jelajahi tahapan upaya Indonesia untuk mengurangi dan menghentikan
-            penggunaan HCFC secara bertahap, sekaligus mempersiapkan peralihan
-            menuju teknologi yang lebih ramah lingkungan.
-          </p>
+          <div class="eyebrow" data-i18n="timeline.eyebrow"></div>
+          <h1 id="heroTitle" data-i18n="timeline.title"></h1>
+          <p id="heroSubtitle" data-i18n="timeline.subtitle"></p>
           <div class="hero-note"></div>
           <button
             class="btn modal-start"
             type="button"
             data-close-modal
-            data-i18n="start"
-          >
-            Mulai menjelajah →
-          </button>
+            data-i18n="timeline.start"
+          ></button>
         </section>
       </div>
       <section class="timeline-section" aria-labelledby="timelineHeading">
         <div class="section-head">
           <div>
-            <h2 id="timelineHeading" data-i18n="timelineHeading">
-              Jelajahi garis waktu
-            </h2>
-            <p data-i18n="timelineSub">
-              Pilih tahun untuk melihat fokus dan dampak setiap tahap.
-            </p>
+            <h2 id="timelineHeading" data-i18n="timeline.timelineHeading"></h2>
+            <p data-i18n="timeline.timelineSub"></p>
           </div>
-          <div class="progress-label" id="progressLabel" aria-live="polite">
-            Tonggak 1 dari 6
-          </div>
+          <div class="progress-label" id="progressLabel" aria-live="polite"></div>
         </div>
         <div class="timeline-scroll" id="timelineScroll">
           <div
             class="timeline"
             id="timeline"
             role="group"
-            aria-label="HPMP timeline"
+            aria-label="" data-i18n-attr="aria-label:timeline.timeline_label"
           >
             <div class="timeline-fill" id="timelineFill"></div>
           </div>
@@ -746,24 +734,24 @@
         <div class="detail" aria-live="polite">
           <article class="detail-main">
             <div class="detail-top">
-              <div class="year-big" id="yearBig">2012</div>
-              <span class="phase" id="phase">Tahap I</span>
+              <div class="year-big" id="yearBig"></div>
+              <span class="phase" id="phase"></span>
             </div>
-            <h3 id="detailTitle">Memulai peralihan teknologi</h3>
+            <h3 id="detailTitle"></h3>
             <p id="detailDescription"></p>
           </article>
           <div class="detail-side">
             <section class="info-card">
               <h4>
                 <span aria-hidden="true">↗</span
-                ><span id="actionsHeading">Apa yang dilakukan?</span>
+                ><span id="actionsHeading"></span>
               </h4>
               <ul id="actionsList"></ul>
             </section>
             <section class="info-card impact">
               <h4>
                 <span aria-hidden="true">✦</span
-                ><span id="impactHeading">Mengapa ini penting?</span>
+                ><span id="impactHeading"></span>
               </h4>
               <p id="impactText"></p>
             </section>
@@ -772,272 +760,41 @@
         <div class="controls">
           <div class="nav-buttons">
             <button class="btn" id="prevBtn" type="button">
-              ← <span data-i18n="previous">Sebelumnya</span></button
+              ← <span data-i18n="timeline.previous"></span></button
             ><button class="btn primary" id="nextBtn" type="button">
-              <span data-i18n="next">Berikutnya</span> →
+              <span data-i18n="timeline.next"></span> →
             </button>
           </div>
-          <div class="hint" data-i18n="hint">
-            Tip: Anda juga dapat memilih tahun pada garis waktu.
-          </div>
+          <div class="hint" data-i18n="timeline.hint"></div>
         </div>
       </section>
       <section class="takeaway">
         <div class="takeaway-icon" aria-hidden="true">◎</div>
         <div>
-          <h3 data-i18n="takeawayTitle">Pesan utama</h3>
-          <p data-i18n="takeawayText">
-            Pengurangan HCFC perlu dilakukan secara terencana. Pemerintah,
-            industri, teknisi, dan masyarakat berperan dalam mendukung peralihan
-            teknologi yang aman dan lebih ramah lingkungan.
-          </p>
+          <h3 data-i18n="timeline.takeawayTitle"></h3>
+          <p data-i18n="timeline.takeawayText"></p>
         </div>
       </section>
       <!-- <footer class="footer">
-        <span data-i18n="footerLeft"
-          >Materi edukasi • HPMP dan perlindungan lapisan ozon</span
+        <span data-i18n="timeline.footerLeft"
+          ></span
         ><span
-          ><strong data-i18n="footerRight"
-            >Kementerian Keuangan Republik Indonesia</strong
+          ><strong data-i18n="timeline.footerRight"
+            ></strong
           ></span
         >
       </footer> -->
     </main>
     <script>
-      const copy = {
-        id: {
-          start: "Mulai menjelajah →",
-          eyebrow: "Perlindungan lapisan ozon",
-          title: "Perjalanan HPMP di Indonesia",
-          subtitle:
-            "Jelajahi tahapan upaya Indonesia untuk mengurangi dan menghentikan penggunaan HCFC secara bertahap, sekaligus mempersiapkan peralihan menuju teknologi yang lebih ramah lingkungan.",
-          timelineHeading: "Jelajahi garis waktu",
-          timelineSub:
-            "Pilih tahun untuk melihat fokus dan dampak setiap tahap.",
-          actionsHeading: "Apa yang dilakukan?",
-          impactHeading: "Mengapa ini penting?",
-          previous: "Sebelumnya",
-          next: "Berikutnya",
-          hint: "Tip: Anda juga dapat memilih tahun pada garis waktu.",
-          takeawayTitle: "Pesan utama",
-          takeawayText:
-            "Pengurangan HCFC perlu dilakukan secara terencana. Pemerintah, industri, teknisi, dan masyarakat berperan dalam mendukung peralihan teknologi yang aman dan lebih ramah lingkungan.",
-          footerLeft: "Materi edukasi • HPMP dan perlindungan lapisan ozon",
-          footerRight: "Kementerian Keuangan Republik Indonesia",
-          milestone: "Tonggak {n} dari {total}",
-          events: [
-            {
-              year: "2012",
-              label: "HPMP dimulai",
-              phase: "Tahap I",
-              title: "Memulai peralihan teknologi",
-              description:
-                "Indonesia mulai melaksanakan HPMP dengan dukungan pendanaan internasional. Tahap awal berfokus pada perubahan proses produksi agar penggunaan HCFC dapat dikurangi.",
-              actions: [
-                "Mendorong konversi teknologi di sektor manufaktur",
-                "Memperkuat pengendalian penggunaan dan impor HCFC",
-              ],
-              impact:
-                "Menyiapkan industri untuk beralih dari bahan perusak ozon.",
-            },
-            {
-              year: "2013",
-              label: "Pengendalian HCFC",
-              phase: "Tonggak kebijakan",
-              title: "Mengendalikan konsumsi HCFC",
-              description:
-                "Indonesia membekukan konsumsi HCFC mulai 1 Januari 2013 sesuai komitmen pengendalian dalam Protokol Montreal.",
-              actions: [
-                "Memperkuat kerangka regulasi",
-                "Membatasi impor HCFC melalui ketentuan yang berlaku",
-              ],
-              impact:
-                "Membangun dasar pengendalian konsumsi HCFC secara bertahap.",
-            },
-            {
-              year: "2017",
-              label: "Tahap II",
-              phase: "Tahap II",
-              title: "Memperluas peralihan ke sektor layanan",
-              description:
-                "Tahap II memperluas upaya pengurangan HCFC, khususnya pada sektor servis refrigerasi dan tata udara, serta aplikasi pemadam kebakaran tertentu.",
-              actions: [
-                "Memberikan bantuan teknis dan pelatihan",
-                "Memperkuat kompetensi teknisi dan penerapan regulasi",
-              ],
-              impact:
-                "Mendukung penanganan refrigeran yang lebih baik serta mengurangi ketergantungan pada HCFC.",
-            },
-            {
-              year: "2023",
-              label: "Tahap III dimulai",
-              phase: "Tahap III",
-              title: "Mempercepat penghapusan HCFC",
-              description:
-                "Tahap III dirancang untuk periode 2023–2030. Fokusnya adalah memenuhi target pengendalian HCFC berikutnya dan menuju penghapusan konsumsi HCFC sesuai komitmen Indonesia.",
-              actions: [
-                "Melanjutkan pengendalian konsumsi dan impor",
-                "Mendukung peralihan teknologi dan penguatan kapasitas sektor terkait",
-              ],
-              impact:
-                "Mengarahkan upaya nasional menuju penghentian penggunaan HCFC.",
-            },
-            {
-              year: "2025",
-              label: "Target pengendalian",
-              phase: "Tonggak Protokol Montreal",
-              title: "Memenuhi target pengurangan berikutnya",
-              description:
-                "Tahun 2025 merupakan salah satu tonggak pengendalian HCFC dalam jadwal Protokol Montreal. Pelaksanaannya bergantung pada pengendalian konsumsi, kebijakan, dan kemajuan peralihan teknologi.",
-              actions: [
-                "Memantau kepatuhan terhadap target",
-                "Melanjutkan penyesuaian teknologi dan praktik sektor terkait",
-              ],
-              impact: "Menjaga kemajuan pengurangan HCFC menuju target 2030.",
-            },
-            {
-              year: "2030",
-              label: "Target penghapusan",
-              phase: "Target utama",
-              title: "Menuju penghapusan HCFC",
-              description:
-                "Indonesia berkomitmen untuk menghentikan konsumsi HCFC dan melarang impornya mulai 1 Januari 2030, dengan pengecualian terbatas untuk kebutuhan servis yang diperbolehkan berdasarkan ketentuan Protokol Montreal.",
-              actions: [
-                "Memastikan kepatuhan pada ketentuan nasional dan internasional",
-                "Mengelola kebutuhan servis yang masih diizinkan sesuai aturan",
-              ],
-              impact:
-                "Memperkuat perlindungan lapisan ozon melalui pengurangan HCFC secara menyeluruh sesuai komitmen.",
-            },
-          ],
-        },
-        en: {
-          start: "Start exploring →",
-          eyebrow: "Ozone layer protection",
-          title: "Indonesia’s HPMP Journey",
-          subtitle:
-            "Explore Indonesia’s efforts to gradually reduce and phase out HCFC use while preparing for a transition to more environmentally friendly technologies.",
-          timelineHeading: "Explore the timeline",
-          timelineSub:
-            "Select a year to explore the focus and impact of each milestone.",
-          actionsHeading: "What is being done?",
-          impactHeading: "Why does it matter?",
-          previous: "Previous",
-          next: "Next",
-          hint: "Tip: You can also select a year on the timeline.",
-          takeawayTitle: "Key takeaway",
-          takeawayText:
-            "HCFC reduction needs careful planning. Government, industry, technicians, and the public all have a role in supporting a safe transition to more environmentally friendly technologies.",
-          footerLeft: "Learning resource • HPMP and ozone layer protection",
-          footerRight: "Ministry of Finance of the Republic of Indonesia",
-          milestone: "Milestone {n} of {total}",
-          events: [
-            {
-              year: "2012",
-              label: "HPMP begins",
-              phase: "Stage I",
-              title: "Starting the technology transition",
-              description:
-                "Indonesia began implementing its HPMP with international funding support. The initial stage focused on changing manufacturing processes to reduce HCFC use.",
-              actions: [
-                "Encouraging technology conversion in manufacturing",
-                "Strengthening controls on HCFC use and imports",
-              ],
-              impact:
-                "Preparing industry to move away from ozone-depleting substances.",
-            },
-            {
-              year: "2013",
-              label: "HCFC controls",
-              phase: "Policy milestone",
-              title: "Controlling HCFC consumption",
-              description:
-                "Indonesia froze HCFC consumption from 1 January 2013 in line with the control schedule under the Montreal Protocol.",
-              actions: [
-                "Strengthening the regulatory framework",
-                "Restricting HCFC imports under applicable rules",
-              ],
-              impact:
-                "Establishing a foundation for the gradual control of HCFC consumption.",
-            },
-            {
-              year: "2017",
-              label: "Stage II",
-              phase: "Stage II",
-              title: "Expanding the transition to servicing",
-              description:
-                "Stage II expanded HCFC reduction efforts, particularly in refrigeration and air-conditioning servicing, as well as certain fire-extinguishing applications.",
-              actions: [
-                "Providing technical assistance and training",
-                "Strengthening technician skills and regulatory implementation",
-              ],
-              impact:
-                "Supporting better refrigerant handling and reducing reliance on HCFCs.",
-            },
-            {
-              year: "2023",
-              label: "Stage III begins",
-              phase: "Stage III",
-              title: "Accelerating the HCFC phase-out",
-              description:
-                "Stage III covers the 2023–2030 period. It focuses on meeting the next HCFC control targets and moving toward the phase-out of HCFC consumption in line with Indonesia’s commitments.",
-              actions: [
-                "Continuing controls on HCFC consumption and imports",
-                "Supporting technology transitions and capacity building",
-              ],
-              impact: "Moving national efforts toward ending HCFC use.",
-            },
-            {
-              year: "2025",
-              label: "Control target",
-              phase: "Montreal Protocol milestone",
-              title: "Meeting the next reduction target",
-              description:
-                "2025 is a key HCFC control milestone under the Montreal Protocol schedule. Progress depends on consumption controls, policy implementation, and technology transition.",
-              actions: [
-                "Monitoring compliance with targets",
-                "Continuing technology and sector-practice improvements",
-              ],
-              impact:
-                "Maintaining progress toward the 2030 HCFC phase-out target.",
-            },
-            {
-              year: "2030",
-              label: "Phase-out target",
-              phase: "Key target",
-              title: "Working toward the HCFC phase-out",
-              description:
-                "Indonesia has committed to ending HCFC consumption and prohibiting imports from 1 January 2030, with limited exceptions for permitted servicing needs under Montreal Protocol rules.",
-              actions: [
-                "Ensuring compliance with national and international requirements",
-                "Managing any servicing needs still permitted under the rules",
-              ],
-              impact:
-                "Strengthening ozone layer protection through the committed phase-out of HCFCs.",
-            },
-          ],
-        },
-      };
-      let lang = "en",
-        active = 0;
+      const copy = () => I18N.t("timeline");
+      let active = 0;
       const $ = (id) => document.getElementById(id);
-      function setLanguage(next) {
-        lang = next;
-        document.documentElement.lang = lang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const v = copy[lang][el.dataset.i18n];
-          if (v !== undefined) el.innerHTML = v;
-        });
-        document
-          .querySelectorAll("[data-lang]")
-          .forEach((b) =>
-            b.setAttribute("aria-pressed", String(b.dataset.lang === lang)),
-          );
+      function render() {
         renderTimeline();
         renderDetail();
       }
       function renderTimeline() {
-        const data = copy[lang].events,
+        const data = copy().events,
           t = $("timeline");
         t.querySelectorAll(".milestone").forEach((e) => e.remove());
         data.forEach((e, i) => {
@@ -1054,13 +811,13 @@
           `calc((100% - 44px) * ${active / (data.length - 1)})`;
       }
       function renderDetail() {
-        const e = copy[lang].events[active];
+        const e = copy().events[active];
         $("yearBig").textContent = e.year;
         $("phase").textContent = e.phase;
         $("detailTitle").textContent = e.title;
         $("detailDescription").textContent = e.description;
-        $("actionsHeading").textContent = copy[lang].actionsHeading;
-        $("impactHeading").textContent = copy[lang].impactHeading;
+        $("actionsHeading").textContent = copy().actionsHeading;
+        $("impactHeading").textContent = copy().impactHeading;
         $("actionsList").replaceChildren(
           ...e.actions.map((s) => {
             const li = document.createElement("li");
@@ -1070,10 +827,10 @@
         );
         $("impactText").textContent = e.impact;
         $("prevBtn").disabled = active === 0;
-        $("nextBtn").disabled = active === copy[lang].events.length - 1;
-        $("progressLabel").textContent = copy[lang].milestone
+        $("nextBtn").disabled = active === copy().events.length - 1;
+        $("progressLabel").textContent = copy().milestone
           .replace("{n}", active + 1)
-          .replace("{total}", copy[lang].events.length);
+          .replace("{total}", copy().events.length);
         document
           .querySelectorAll(".milestone")
           .forEach((e, i) =>
@@ -1087,16 +844,11 @@
         if (scroll && window.matchMedia("(max-width:760px)").matches)
           $("yearBig").scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
-      document
-        .querySelectorAll("[data-lang]")
-        .forEach((b) =>
-          b.addEventListener("click", () => setLanguage(b.dataset.lang)),
-        );
       $("prevBtn").addEventListener("click", () => {
         if (active > 0) selectMilestone(active - 1, true);
       });
       $("nextBtn").addEventListener("click", () => {
-        if (active < copy[lang].events.length - 1)
+        if (active < copy().events.length - 1)
           selectMilestone(active + 1, true);
       });
       const heroModal = $("heroModal");
@@ -1112,7 +864,8 @@
           closeHeroModal();
       });
       document.body.classList.add("modal-open");
-      setLanguage("en");
+      I18N.ready.then(render);
+      I18N.onChange(render);
     </script>
   </body>
 </html>

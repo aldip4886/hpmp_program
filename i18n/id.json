@@ -1,0 +1,1608 @@
+{
+  "home": {
+    "meta": {
+      "content": "Program pembelajaran Green Customs: dua course e-learning dan satu buku panduan lapangan untuk pegawai Bea dan Cukai.",
+      "title": "Program Pembelajaran Green Customs"
+    },
+    "top": {
+      "h1": "Pelajari. Awasi. Lindungi.",
+      "cb_sub": "Dua course e-learning dan satu panduan lapangan untuk pegawai Bea dan Cukai.",
+      "cb_lead": "Pahami konsepnya lewat e-learning, lalu gunakan buku panduan saat bertugas.",
+      "btn": "Mulai Belajar"
+    },
+    "courses": {
+      "h2": "Pilih materi untuk memulai.",
+      "chip": "E-learning",
+      "h3": "Pengantar Green Customs",
+      "p": "Gagasan Green Customs, peran DJBC, Protokol Montreal, dan bahan perusak ozon.",
+      "btn": "Mulai course",
+      "h32": "Pengantar Bahan Perusak Ozon",
+      "p2": "Dari siklus ozon hingga Protokol Montreal dan Amandemen Kigali, dilengkapi aktivitas interaktif.",
+      "chip2": "Buku Panduan",
+      "h33": "Pengawasan BPO &amp; HFC",
+      "p3": "Panduan lapangan praktis untuk identifikasi, pengawasan impor, dan studi kasus.",
+      "btn2": "Buka buku panduan"
+    }
+  },
+  "common": {
+    "page": {
+      "skip": "Langsung ke konten"
+    },
+    "nav": {
+      "span": "e-Learning Green Customs",
+      "aria_label": "Navigasi utama",
+      "a": "e-Learning Green Customs",
+      "a2": "e-Learning Pengenalan BPO",
+      "a3": "Buku Panduan",
+      "alt": "Logo Direktorat Jenderal Bea dan Cukai, Kemenkeu Corporate University, dan Kementerian Lingkungan Hidup"
+    },
+    "footer": {
+      "alt": "Logo Direktorat Jenderal Bea dan Cukai, Kemenkeu Corporate University, dan Kementerian Lingkungan Hidup",
+      "h3": "Pusat Pendidikan dan Pelatihan Bea dan Cukai",
+      "p": "Kementerian Keuangan Republik Indonesia, bekerja sama dengan Kementerian Lingkungan Hidup",
+      "a": "Semua course",
+      "a2": "Pengantar Green Customs",
+      "a3": "Pengantar BPO",
+      "a4": "Buku Panduan Pengawasan BPO &amp; HFC",
+      "span": "© 2026 Pusat Pendidikan dan Pelatihan Bea dan Cukai · Kementerian Keuangan Republik Indonesia",
+      "span2": "AP",
+      "span3": "Program pembelajaran Green Customs"
+    },
+    "ui": {
+      "menu_open": "Buka menu",
+      "menu_close": "Tutup menu",
+      "lang_group": "Pilih bahasa",
+      "cc_toggle": "Nyalakan atau matikan subtitel",
+      "cc_on": "Aktif",
+      "cc_off": "Mati",
+      "fullscreen": "Layar penuh",
+      "subtitle_label": "Bahasa Indonesia"
+    }
+  },
+  "gc": {
+    "meta": {
+      "content": "E-learning Pengantar Green Customs, dengan penilaian 4,99 dari 5 oleh peserta.",
+      "title": "Pengantar Green Customs: Penguatan Peran Pegawai DJBC sebagai Wujud Tanggung Jawab terhadap Lingkungan"
+    },
+    "top": {
+      "tagpill": "E-Learning",
+      "h1": "Pengantar Green Customs",
+      "cb_sub": "Penguatan peran pegawai DJBC sebagai wujud tanggung jawab terhadap lingkungan.",
+      "cb_lead": "Pelajari arti Green Customs, bagaimana Direktorat Jenderal Bea dan Cukai menerapkannya, dan mengapa pekerjaan sehari-hari setiap pegawai berarti bagi lingkungan.",
+      "btn": "Mulai Belajar",
+      "btn2": "Tonton videonya",
+      "btn3": "Analitik",
+      "span": "100% daring",
+      "span2": "Belajar mandiri",
+      "span3": "Nilai 4,99 / 5"
+    },
+    "course": {
+      "h2": "Jadikan kepedulian lingkungan bagian dari tugas sehari-hari.",
+      "lede": "Pembelajaran ini membantu pegawai Bea dan Cukai memahami konsep Green Customs dan Rencana Aksinya berdasarkan panduan World Customs Organization (WCO). Anda juga akan melihat peran administrasi kepabeanan dalam menjaga lingkungan, serta mengenal Protokol Montreal dan bahan perusak ozon (BPO).",
+      "h3": "Sebelum mulai",
+      "p": "Siapkan laptop atau ponsel dengan koneksi internet. Pembelajaran ini ditujukan bagi pegawai Direktorat Jenderal Bea dan Cukai (DJBC) dan berjalan di Kemenkeu Learning Center.",
+      "pill": "E-learning daring",
+      "pill2": "Belajar mandiri",
+      "pill3": "Pegawai DJBC",
+      "pill4": "Materi dalam Bahasa Indonesia dan Inggris",
+      "span": "modul, dari konsep Green Customs hingga BPO",
+      "span2": "jam pelajaran belajar mandiri",
+      "span3": "pilar Green Customs: Being, Doing, Innovating",
+      "span4": "rata-rata penilaian peserta"
+    },
+    "features": {
+      "h2": "Fitur yang memudahkan Anda belajar.",
+      "h3": "Dwibahasa",
+      "p": "Materi pembelajaran dalam Bahasa Indonesia dan Inggris.",
+      "h32": "Pembelajaran multimedia",
+      "p2": "Materi audio-visual dan media interaktif: tonton, jelajahi, dan coba langsung.",
+      "h33": "Bisa diakses dari ponsel",
+      "p3": "Ikuti pembelajaran lewat ponsel, tablet, atau laptop.",
+      "h34": "Pelacakan aktivitas dengan xAPI",
+      "p4": "Aktivitas belajar dicatat melalui xAPI (Experience API)."
+    },
+    "modules": {
+      "h2": "Dari konsep hingga praktik di lapangan.",
+      "lede": "Empat modul disusun berurutan: dimulai dari kerangka Green Customs global dan penerapannya di DJBC, lalu lapisan ozon dan zat-zat yang merusaknya."
+    },
+    "journey": {
+      "no": "Modul 1 · 2 jam pelajaran",
+      "h3": "Pengantar Green Customs",
+      "p": "Rencana Aksi Green Customs WCO, pentingnya peran Direktorat Jenderal Bea dan Cukai, Multilateral Environmental Agreements (MEAs), dan SDGs PBB.",
+      "no2": "Modul 2 · 3 jam pelajaran",
+      "h32": "Peran DJBC dalam Green Customs",
+      "p2": "Kebijakan dan regulasi DJBC, dengan contoh nyata pilar Being dan Doing, termasuk studi kasus penindakan BPO.",
+      "no3": "Modul 3 · 2 jam pelajaran",
+      "h33": "Protokol Montreal di Indonesia",
+      "p3": "Apa itu ozon, bagaimana lapisannya rusak dan apa dampaknya, serta bagaimana BPO dikendalikan di dunia dan di Indonesia.",
+      "no4": "Modul 4 · 2 jam pelajaran",
+      "h34": "Bahan Perusak Ozon",
+      "p4": "Zat apa saja yang tergolong BPO, di mana zat itu umum digunakan, dan jenis-jenis utama yang mungkin Anda temui.",
+      "no5": "Penutup",
+      "h35": "Evaluasi",
+      "p5": "Sampaikan pengalaman Anda melalui evaluasi singkat kepuasan peserta."
+    },
+    "outcomes": {
+      "h2": "Pahami peran Anda dalam Green Customs dengan lebih jelas.",
+      "lede": "Setelah pembelajaran, Anda diharapkan mampu menghubungkan agenda Green Customs global dengan pekerjaan Anda di meja kerja maupun di perbatasan.",
+      "otext": "<strong>Menjelaskan</strong> konsep Green Customs dan Rencana Aksi Green Customs WCO.",
+      "otext2": "<strong>Menguraikan</strong> mengapa pegawai Bea dan Cukai berperan penting dalam menjaga kelestarian lingkungan.",
+      "otext3": "<strong>Mengenali</strong> perjanjian lingkungan utama: CITES, Konvensi Basel, dan Protokol Montreal.",
+      "otext4": "<strong>Mengaitkan</strong> SDGs PBB dan kebijakan DJBC dengan pilar Being, Doing, dan Innovating.",
+      "otext5": "<strong>Mengidentifikasi</strong> bahan perusak ozon dan penerapan Protokol Montreal di Indonesia."
+    },
+    "video": {
+      "h2": "Menjaga lingkungan adalah tugas kita semua.",
+      "lede": "Tonton video pembuka pembelajaran, lalu lanjutkan ke modul-modulnya.",
+      "aria_label": "Tonton video pembelajaran, sekitar 4 menit",
+      "title": "Video Pembelajaran: Green Customs di Bea Cukai",
+      "alt": "Cuplikan video pembelajaran: seorang pegawai Bea Cukai berbicara di depan rak buku",
+      "h3": "Green Customs bukan tren, melainkan misi baru.",
+      "p": "Video Modul 1. Setiap pegawai Bea dan Cukai perlu menjadikan kepedulian lingkungan bagian tak terpisahkan dari tugas profesionalnya. Dari penegakan hukum dan fasilitasi perdagangan hingga penyusunan kebijakan dan kebiasaan sehari-hari, setiap tindakan turut melindungi lingkungan, menjaga negara, dan memastikan keberlanjutan.",
+      "btn": "Tonton",
+      "aria_label2": "Tonton video kasus pilar Doing, sekitar 6 menit",
+      "title2": "Pilar Doing: Kantor Wilayah DJBC Jawa Timur I",
+      "alt2": "Cuplikan video kasus: sebuah kontainer diangkat crane di Pelabuhan Tanjung Perak",
+      "h32": "Menguak jejak dingin di dalam kontainer.",
+      "p2": "Video Modul 2, pilar Doing. Kasus dari Kantor Wilayah DJBC Jawa Timur I: dua upaya memasukkan R-22, bahan perusak ozon, melalui Pelabuhan Tanjung Perak, dan bagaimana petugas mengungkapnya."
+    },
+    "pillars": {
+      "h2": "Being. Doing. Innovating.",
+      "lede": "Green Customs membagi upaya administrasi kepabeanan untuk lingkungan ke dalam tiga pilar. Ketiganya mendukung Tujuan Pembangunan Berkelanjutan (SDGs).",
+      "aria_label": "Pilar Green Customs"
+    },
+    "t1": {
+      "tab": "Being"
+    },
+    "t2": {
+      "tab": "Doing"
+    },
+    "t3": {
+      "tab": "Innovating"
+    },
+    "p1": {
+      "aria_label": "Ilustrasi: kantor Bea Cukai dengan panel surya, pepohonan, dan tempat sampah terpilah",
+      "h3": "Kurangi dampak lingkungan dari kantor kita sendiri.",
+      "p": "Kantor Bea Cukai mengurangi dampak lingkungan dari kegiatan operasionalnya sendiri, dan setiap pegawai diajak menyadari bahwa kontribusinya berarti.",
+      "li": "Infrastruktur hijau dan praktik Eco-Office di kantor-kantor DJBC",
+      "li2": "Gedung hemat energi, tenaga surya, dan pemilahan sampah",
+      "li3": "Peningkatan kapasitas pegawai agar administrasi kepabeanan lebih ramah lingkungan"
+    },
+    "p2": {
+      "aria_label": "Ilustrasi: pegawai Bea Cukai memeriksa tabung gas dari kontainer pengapalan",
+      "h3": "Lindungi lingkungan di perbatasan, permudah perdagangan hijau.",
+      "p": "Bea Cukai mencegah masuknya barang yang merusak lingkungan dan memberi kemudahan bagi perdagangan barang ramah lingkungan yang sah.",
+      "li": "Fasilitas kepabeanan bagi industri daur ulang dan energi terbarukan",
+      "li2": "Pengawasan ekspor sumber daya alam dan impor bahan berbahaya",
+      "li3": "Penindakan dan operasi bersama, misalnya kasus BPO",
+      "li4": "Kerja sama dengan instansi lain dan pemanfaatan WCO Customs Enforcement Network"
+    },
+    "p3": {
+      "aria_label": "Ilustrasi: kontainer yang dilacak dengan segel elektronik dan sistem digital terhubung",
+      "h3": "Manfaatkan teknologi untuk kepabeanan yang berkelanjutan.",
+      "p": "Bea Cukai mengembangkan gagasan dan teknologi baru agar cara kerja yang ramah lingkungan menjadi kebiasaan sehari-hari.",
+      "li": "Smart Customs, termasuk pemanfaatan AI",
+      "li2": "Logistik ramah lingkungan dan pelacakan barang, misalnya dengan segel elektronik",
+      "li3": "Proses bisnis digital, tanpa kertas, dan rendah karbon",
+      "li4": "Perencanaan dan penganggaran yang memperhitungkan dampak lingkungan"
+    },
+    "ods": {
+      "core": "Topik inti · Modul 3 dan 4",
+      "h2": "Bahan Perusak Ozon:<br/>inti pembelajaran ini.",
+      "lede": "Dua dari empat modul (4 dari 9 jam pelajaran) membahas lapisan ozon dan zat yang merusaknya. Materi ini paling dekat dengan tugas pegawai Bea dan Cukai di perbatasan, yaitu saat memeriksa tabung gas, peralatan pendingin seperti kulkas dan AC, serta dokumen pemberitahuan impor.",
+      "span": "Modul 3 · Protokol Montreal dan Indonesia",
+      "span2": "Modul 4 · Bahan perusak ozon",
+      "aria_label": "Coba contoh materi Modul 3.2 di jendela pop-up",
+      "alt": "Layar pembuka modul e-learning Green Customs",
+      "btn": "COBA",
+      "h3": "Bagaimana BPO menipiskan lapisan ozon",
+      "p": "Pelajari prosesnya dalam lima langkah, dari ozon alami hingga reaksi berantai klorin.",
+      "h32": "Bagaimana BPO dikendalikan",
+      "p2": "Protokol Montreal bertujuan menghentikan produksi dan konsumsi BPO serta mengurangi HFC secara bertahap sesuai jadwal yang disepakati.",
+      "aria_label2": "Lini masa pengendalian"
+    },
+    "steps": {
+      "aria_label": "Tahapan penipisan ozon",
+      "b": "Apa itu ozon?",
+      "b2": "Perisai terhadap UVB",
+      "b3": "BPO terlepas ke udara",
+      "b4": "UV melepaskan klorin",
+      "b5": "Klorin menghancurkan ozon"
+    },
+    "c1": {
+      "ctab": "Dunia"
+    },
+    "c2": {
+      "ctab": "Di Indonesia"
+    },
+    "cp1": {
+      "lbl": "Tujuan 1",
+      "p": "Mengurangi dan menghapus penggunaan serta produksi bahan perusak ozon.",
+      "lbl2": "Tujuan 2",
+      "p2": "Mengurangi produksi dan konsumsi HFC sesuai jadwal yang disepakati, baik bagi negara maju maupun berkembang.",
+      "strong": "Konvensi Wina",
+      "d": "Negara-negara sepakat bekerja sama melindungi lapisan ozon.",
+      "strong2": "Protokol Montreal ditandatangani",
+      "d2": "Ditandatangani pada 16 September 1987 sebagai pelaksanaan Konvensi Wina.",
+      "strong3": "Mulai berlaku",
+      "d3": "Protokol berlaku sejak 1 Januari 1989.",
+      "strong4": "Lima amandemen",
+      "d4": "London (1990), Kopenhagen (1992), Wina (1995), Montreal (1997), dan Beijing (1999) memperketat pengendalian.",
+      "strong5": "Amandemen Kigali",
+      "d5": "Mengurangi HFC secara bertahap. HFC menggantikan BPO, tetapi berkontribusi besar pada pemanasan global."
+    },
+    "cp2": {
+      "strong": "Ratifikasi",
+      "d": "Indonesia meratifikasi Konvensi Wina dan Protokol Montreal serta berkomitmen menghapus BPO.",
+      "strong2": "Larangan impor halon",
+      "d2": "Impor BPO jenis halon dilarang.",
+      "strong3": "CFC dan metil bromida",
+      "d3": "Impor seluruh CFC dan metil bromida non-karantina dilarang, begitu pula penggunaan CFC pada AC, aerosol, alat pemadam kebakaran, dan kulkas.",
+      "strong4": "Obat-obatan",
+      "d4": "Produksi obat jadi dan inhaler dosis terukur yang menggunakan CFC dilarang.",
+      "strong5": "HCFC-22 dan HCFC-141b",
+      "d5": "Impor peralatan pendingin yang menggunakan HCFC-22 dan produksi AC ber-HCFC-22 dilarang, begitu pula busa kaku yang dibuat dengan HCFC-141b.",
+      "strong6": "Kuota impor",
+      "yr": "Kini",
+      "d6": "Impor HCFC dan HFC diatur melalui ketentuan pembatasan impor.",
+      "role": "<b>Alokasi</b>Kementerian Lingkungan Hidup bersama DJBC, Kementerian Perdagangan, Kementerian Perindustrian, dan LNSW menetapkan alokasi impor HCFC dan HFC setiap tahun.",
+      "role2": "<b>Batas</b>Indonesia tidak boleh mengimpor HCFC atau HFC melebihi batas yang diizinkan Protokol Montreal.",
+      "role3": "<b>Kapasitas</b>Kementerian Lingkungan Hidup dan Pusdiklat Bea dan Cukai meningkatkan keterampilan pegawai DJBC dalam mengawasi impor BPO dan HFC."
+    },
+    "results": {
+      "h2": "Hasil penyelenggaraan 2026.",
+      "lede": "16 angkatan, 11 Juni hingga 10 November 2026, diselenggarakan melalui Kemenkeu Learning Center.",
+      "span": "pegawai menjadi peserta",
+      "h3": "Diikuti pegawai dari 97 unit eselon II.",
+      "p": "16 angkatan diikuti 3.950 pegawai dari 97 unit eselon II DJBC. Sebanyak 98,9% peserta menyelesaikan pembelajaran, dan 97,5% menyelesaikannya tepat waktu.",
+      "dt": "Angkatan",
+      "dt2": "Unit eselon II",
+      "dt3": "Selesai",
+      "dt4": "Sesuai jadwal",
+      "span2": "angkatan di Pusdiklat BC dan BDK",
+      "h32": "Kualitas penyelenggaraan merata di Pusdiklat BC dan BDK.",
+      "p2": "Dari 16 angkatan, 5 diselenggarakan oleh Pusat Pendidikan dan Pelatihan Bea dan Cukai (Pusdiklat BC) dan 11 oleh Balai Diklat Keuangan (BDK) di berbagai daerah. Hasilnya setara: tingkat penyelesaian, jumlah peserta yang mengisi evaluasi, dan tingkat kepuasan berada pada kisaran yang sama.",
+      "span3": "responden memberi nilai 5",
+      "h33": "Kepuasan sangat tinggi.",
+      "p3": "99,4% responden memberi nilai 5 untuk course ini.",
+      "rsource": "Sumber: laporan evaluasi course. Data progres per 16 November 2026 (3.950 peserta); data evaluasi per 17 November 2026 (1.036 responden)."
+    },
+    "voices": {
+      "h2": "Apa kata peserta?",
+      "lede": "Komentar peserta dari hasil evaluasi, ditampilkan secara acak.",
+      "small": "Komentar ditampilkan tanpa nama peserta."
+    },
+    "score": {
+      "aria_label": "4,99 dari 5 bintang",
+      "p": "Rata-rata penilaian dari 1.036 evaluasi peserta."
+    },
+    "shuffle": {
+      "btn": "Tampilkan komentar lain"
+    },
+    "words": {
+      "h2": "Istilah yang perlu diingat.",
+      "lede": "Istilah yang akan Anda temui di sepanjang modul.",
+      "summary": "Green Customs",
+      "p": "Langkah-langkah administrasi kepabeanan untuk mengurangi dampak lingkungan dari kegiatannya sendiri (being), melindungi lingkungan dan memfasilitasi perdagangan ramah lingkungan (doing), serta mengembangkan gagasan baru bagi keberlanjutan (innovating), dalam rangka mendukung SDGs.",
+      "summary2": "Green Customs Initiative (GCI)",
+      "p2": "Inisiatif yang diluncurkan pada 2004 dan dikoordinasikan PBB bersama sejumlah organisasi internasional. Tujuannya meningkatkan kemampuan otoritas kepabeanan dan perbatasan dalam mencegah perdagangan ilegal serta memfasilitasi perdagangan legal atas komoditas yang sensitif bagi lingkungan.",
+      "summary3": "MEAs · Perjanjian Lingkungan Multilateral",
+      "p3": "Perjanjian internasional seperti CITES, Konvensi Basel, dan Protokol Montreal. Memahaminya membantu Bea Cukai menegakkan aturan dengan tepat dan menjaga prosedur tetap sejalan dengan standar internasional.",
+      "summary4": "WCO · World Customs Organization",
+      "p4": "Organisasi kepabeanan dunia yang menyusun Rencana Aksi Green Customs dengan pilar Being, Doing, dan Innovating. Rencana aksi inilah yang menjadi acuan pembelajaran ini.",
+      "summary5": "BPO · Bahan Perusak Ozon",
+      "p5": "Zat yang merusak lapisan ozon. Protokol Montreal mengendalikannya secara internasional, sedangkan Modul 3 dan 4 membahas pengendaliannya di Indonesia serta jenis-jenis utamanya."
+    },
+    "page": {
+      "h2": "Siap memulai?",
+      "p": "Mulai e-learning di Kemenkeu Learning Center dan pelajari bagaimana tugas Anda sehari-hari ikut melindungi lingkungan.",
+      "btn": "Mulai Belajar"
+    },
+    "popClose": {
+      "aria_label": "Tutup"
+    },
+    "pop": {
+      "pop_note": "Narasi dalam Bahasa Indonesia."
+    },
+    "js": {
+      "step_of": "Langkah {n} dari 5",
+      "back": "Kembali",
+      "next_step": "Langkah berikutnya",
+      "participant": "Peserta DJBC",
+      "stars5": "5 dari 5 bintang",
+      "steps": [
+        {
+          "title": "Apa itu ozon?",
+          "intro": "Ozon adalah gas alami yang tersusun dari tiga atom oksigen (O₃). Ozon berada di dua ketinggian, dan letaknya menentukan apakah ia bermanfaat atau berbahaya.",
+          "points": [
+            "Sekitar 90% berada di stratosfer dan membentuk lapisan ozon, ozon yang “baik”.",
+            "Sekitar 10% berada di troposfer, dekat permukaan tanah, ozon yang “buruk”.",
+            "Lapisan ozon inilah yang dilindungi melalui Protokol Montreal, termasuk lewat pengawasan Bea Cukai."
+          ],
+          "eq": ""
+        },
+        {
+          "title": "Perisai terhadap UVB",
+          "intro": "Lapisan ozon bekerja sebagai penyaring yang menahan sebagian besar radiasi ultraviolet B (UVB) dari sinar matahari agar tidak mencapai permukaan Bumi. Jika lapisan ini menipis, dampaknya antara lain:",
+          "points": [
+            "Risiko kanker kulit meningkat.",
+            "Risiko katarak dan kerusakan mata lainnya meningkat.",
+            "Rantai makanan terganggu, baik di darat maupun di laut."
+          ],
+          "eq": ""
+        },
+        {
+          "title": "BPO lepas ke udara",
+          "intro": "Lapisan ozon rusak akibat senyawa karbon halogen buatan manusia, terutama CFC dan HCFC. Senyawa inilah yang disebut bahan perusak ozon (BPO).",
+          "points": [
+            "BPO terlepas ke atmosfer dari produk dan peralatan yang mengandungnya.",
+            "Lambat laun BPO naik hingga ke stratosfer.",
+            "Di sinilah peran pegawai Bea dan Cukai: mengawasi impor dan penggunaannya."
+          ],
+          "eq": ""
+        },
+        {
+          "title": "UV melepaskan klorin",
+          "intro": "Di lapisan stratosfer, radiasi ultraviolet memecah molekul BPO.",
+          "points": [
+            "UV memecah molekul CFC.",
+            "Satu atom klorin (Cl) terlepas.",
+            "Atom klorin inilah yang memulai kerusakan."
+          ],
+          "eq": ""
+        },
+        {
+          "title": "Klorin menghancurkan ozon",
+          "intro": "Atom klorin bebas memecah satu molekul ozon, lalu berpindah ke molekul berikutnya, berulang kali.",
+          "points": [
+            "Satu atom klorin terus memecah molekul ozon yang baru.",
+            "Molekul ozon hancur dan lapisan ozon menipis.",
+            "Lebih banyak UVB berbahaya mencapai permukaan Bumi."
+          ],
+          "eq": "Cl + O₃ → O₂ + ClO"
+        }
+      ],
+      "quotes": [
+        {
+          "text": "Memberi saya cara pandang baru tentang tugas Bea Cukai.",
+          "unit": "Sekretariat Direktorat Jenderal"
+        },
+        {
+          "text": "Mari wujudkan Bea Cukai yang lebih hijau, responsif, dan akuntabel!",
+          "unit": "Kantor Wilayah Kalimantan Bagian Barat"
+        },
+        {
+          "text": "Materinya mudah dipahami dan menambah pengetahuan saya. Terima kasih.",
+          "unit": "Sekretariat Direktorat Jenderal"
+        },
+        {
+          "text": "Materinya sangat sesuai dengan perkembangan terkini di lapangan.",
+          "unit": "Kantor Wilayah Khusus Papua"
+        },
+        {
+          "text": "E-learning yang bagus. Materinya sangat bermanfaat, terutama bagi pegawai DJBC.",
+          "unit": "Kantor Pelayanan Utama Bea dan Cukai Tanjung Priok"
+        },
+        {
+          "text": "Course ini menambah wawasan dan pengetahuan tentang Green Customs.",
+          "unit": "Sekretariat Direktorat Jenderal"
+        },
+        {
+          "text": "Menambah pengetahuan dan memperkuat kemampuan kepemimpinan digital.",
+          "unit": "Sekretariat Direktorat Jenderal"
+        },
+        {
+          "text": "Kontennya sangat bermanfaat. Semoga DJBC dapat menerapkannya demi kehidupan yang lebih baik bagi generasi mendatang.",
+          "unit": "Sekretariat Direktorat Jenderal"
+        },
+        {
+          "text": "Sangat baik dan bermanfaat sebagai pedoman dalam menjalankan tugas.",
+          "unit": "Direktorat Interdiksi Narkotika"
+        },
+        {
+          "text": "Menumbuhkan kesadaran bahwa menjaga lingkungan adalah tanggung jawab setiap orang di bumi ini.",
+          "unit": "Direktorat Keberatan Banding dan Peraturan"
+        },
+        {
+          "text": "Mencerahkan dan mempertajam pemahaman, didukung materi dan video pembelajaran yang sangat baik.",
+          "unit": "Direktorat Fasilitas Kepabeanan"
+        },
+        {
+          "text": "Menambah literasi kita tentang pentingnya menjaga lingkungan sambil bekerja.",
+          "unit": "Direktorat Fasilitas Kepabeanan"
+        },
+        {
+          "text": "Menarik dan membuka wawasan tentang penerapan Green Customs dalam tugas DJBC. Materinya jelas, narasumbernya kompeten, dan penyampaiannya mudah diikuti. Sangat direkomendasikan.",
+          "unit": "Direktorat Audit Kepabeanan dan Cukai"
+        },
+        {
+          "text": "Menambah pengetahuan saya dan menyoroti apa yang harus kita lakukan dalam tugas untuk melindungi lingkungan.",
+          "unit": "Direktorat Penerimaan dan Perencanaan Strategis"
+        },
+        {
+          "text": "Sangat bermanfaat. Membantu kami memahami konsep Green Customs dengan jauh lebih baik.",
+          "unit": "Direktorat Kerja Sama Internasional Kepabeanan dan Cukai"
+        },
+        {
+          "text": "E-learning yang sangat baik untuk membangun pemahaman konsep Green Customs bagi seluruh pegawai DJBC.",
+          "unit": "Direktorat Kerja Sama Internasional Kepabeanan dan Cukai"
+        },
+        {
+          "text": "Materinya disampaikan dengan cara yang sangat mudah dipahami.",
+          "unit": "Kantor Wilayah Sumatera Utara"
+        },
+        {
+          "text": "Mengedukasi setiap pegawai untuk peduli lingkungan, terlebih karena lapisan ozon kian menipis.",
+          "unit": "Kantor Wilayah Khusus Kepulauan Riau"
+        },
+        {
+          "text": "Materi e-learning mudah dipahami dan disajikan melalui media yang menarik.",
+          "unit": "Kantor Pelayanan Utama Bea dan Cukai Batam"
+        },
+        {
+          "text": "Membuat kita lebih memahami keseimbangan alam dan kaitannya dengan penerimaan negara.",
+          "unit": "Kantor Wilayah Khusus Kepulauan Riau"
+        }
+      ],
+      "captions": {
+        "module1": [
+          [
+            2.76,
+            6.35,
+            "Anda kira tugas Bea Cukai cuma mengurus kontainer,"
+          ],
+          [
+            6.5,
+            10.05,
+            "mengejar target penerimaan, dan menangkap penyelundup rokok?"
+          ],
+          [
+            10.08,
+            11.32,
+            "Jangan salah."
+          ],
+          [
+            11.34,
+            15.95,
+            "Di balik semua itu, ada perang lain yang jauh lebih besar."
+          ],
+          [
+            15.98,
+            20.01,
+            "Perang yang menentukan apakah planet ini tetap layak huni."
+          ],
+          [
+            20.26,
+            24.59,
+            "Dan suka atau tidak, kita berada di garis depan."
+          ],
+          [
+            27.32,
+            29.93,
+            "Masalah pertama: langit kita bocor."
+          ],
+          [
+            29.98,
+            37.89,
+            "Lapisan ozon, tabir surya alami Bumi, dirusak oleh bahan perusak ozon atau BPO."
+          ],
+          [
+            38.38,
+            39.8,
+            "Zat-zat ini ada di mana-mana."
+          ],
+          [
+            39.8,
+            41.68,
+            "AC, kulkas, semprotan aerosol."
+          ],
+          [
+            41.68,
+            46.11,
+            "Siapa yang bertugas mencegah barang-barang ini masuk secara ilegal?"
+          ],
+          [
+            46.66,
+            47.86,
+            "Kita."
+          ],
+          [
+            47.9,
+            53.79,
+            "Setiap kali importir nakal mencoba menyelundupkan BPO, mereka bukan hanya melanggar aturan."
+          ],
+          [
+            53.82,
+            56.67,
+            "Mereka juga merusak perisai planet kita."
+          ],
+          [
+            58.14,
+            60.93,
+            "Masalah kedua: Bumi sedang demam."
+          ],
+          [
+            61.02,
+            62.9,
+            "Pemanasan global itu nyata."
+          ],
+          [
+            62.9,
+            68.71,
+            "Perdagangan internasional, ladang kerja kita, adalah salah satu penyumbang terbesarnya."
+          ],
+          [
+            68.94,
+            71.45,
+            "Emisi dari kapal, pesawat, dan truk."
+          ],
+          [
+            71.6,
+            73.61,
+            "Belum lagi barang-barang yang kita awasi."
+          ],
+          [
+            73.74,
+            78.17,
+            "Ekspor kayu ilegal yang menggunduli hutan, serta impor atau ekspor batu bara."
+          ],
+          [
+            78.32,
+            81.6,
+            "Semuanya menambah selimut karbon yang memanaskan planet kita."
+          ],
+          [
+            81.6,
+            87.29,
+            "Pertanyaannya: kita akan menjadi bagian dari masalah, atau bagian dari solusi?"
+          ],
+          [
+            88.44,
+            93.63,
+            "Yang paling parah, masalah ketiga: dunia sedang menjadi tempat pembuangan sampah."
+          ],
+          [
+            93.8,
+            97.0,
+            "Ada negara yang tidak mau mengelola sampahnya sendiri."
+          ],
+          [
+            97.0,
+            99.77,
+            "Jadi mereka mengekspornya ke negara lain."
+          ],
+          [
+            100.14,
+            105.13,
+            "Impor limbah ilegal, terutama plastik dan limbah B3, adalah ancaman nyata."
+          ],
+          [
+            105.3,
+            107.2,
+            "Katanya isi kirimannya biji plastik."
+          ],
+          [
+            107.2,
+            109.32,
+            "Tetapi saat dibuka, isinya popok bekas."
+          ],
+          [
+            109.32,
+            114.29,
+            "Siapa benteng terakhir yang dapat menolak limbah ini di perbatasan?"
+          ],
+          [
+            115.2,
+            116.4,
+            "Bea dan Cukai."
+          ],
+          [
+            117.82,
+            120.43,
+            "Oke, masalahnya sangat besar."
+          ],
+          [
+            120.44,
+            121.87,
+            "Lalu, apa yang kita lakukan?"
+          ],
+          [
+            122.2,
+            123.88,
+            "Inilah jawabannya."
+          ],
+          [
+            123.88,
+            126.74,
+            "Green Customs. Ini bukan sekadar program baru."
+          ],
+          [
+            126.74,
+            128.97,
+            "Ini kerangka kerja baru kita."
+          ],
+          [
+            129.02,
+            132.24,
+            "Ada tiga pilar utama. Sederhananya:"
+          ],
+          [
+            132.24,
+            135.24,
+            "Being: bercermin. Benahi rumah sendiri lebih dulu."
+          ],
+          [
+            135.24,
+            136.9,
+            "Sudahkah kantor kita ramah lingkungan?"
+          ],
+          [
+            136.9,
+            139.25,
+            "Ini soal integritas."
+          ],
+          [
+            139.74,
+            143.24,
+            "Doing: bertindak. Inilah tugas inti kita."
+          ],
+          [
+            143.24,
+            145.27,
+            "Namun dengan kacamata hijau."
+          ],
+          [
+            145.36,
+            149.19,
+            "Menghentikan penyelundup limbah dan memfasilitasi impor panel surya,"
+          ],
+          [
+            149.46,
+            151.27,
+            "sambil mencegah ekspor kayu ilegal."
+          ],
+          [
+            151.5,
+            152.7,
+            "Innovating."
+          ],
+          [
+            152.72,
+            154.05,
+            "Berpikir ke depan."
+          ],
+          [
+            154.18,
+            156.56,
+            "Dunia berubah. Pelaku kejahatan makin licin."
+          ],
+          [
+            156.56,
+            158.55,
+            "Kita harus lebih cerdas."
+          ],
+          [
+            158.66,
+            162.23,
+            "Gunakan teknologi untuk melacak perdagangan berisiko tinggi."
+          ],
+          [
+            163.4,
+            165.66,
+            "Jadi, mengapa ini penting bagi kita?"
+          ],
+          [
+            165.66,
+            169.12,
+            "Karena Green Customs adalah tugas semua orang."
+          ],
+          [
+            169.12,
+            171.91,
+            "Di bidang Penindakan dan Penyidikan, hentikan penyelundupan BPO."
+          ],
+          [
+            171.96,
+            176.55,
+            "Di bidang Fasilitas, buat kebijakan yang mempercepat transisi energi bersih."
+          ],
+          [
+            176.64,
+            179.92,
+            "Di bidang Kerja Sama Internasional, berkolaborasilah dengan komunitas global."
+          ],
+          [
+            179.92,
+            184.27,
+            "Di bidang Umum, perkuat pilar Being melalui program Eco-Office."
+          ],
+          [
+            184.4,
+            187.26,
+            "Namun ini bukan hanya pekerjaan rekan-rekan di kantor pusat."
+          ],
+          [
+            187.26,
+            190.15,
+            "Ini pekerjaan kita semua."
+          ],
+          [
+            190.24,
+            193.44,
+            "Setiap tindakan kecil, seperti memilah sampah,"
+          ],
+          [
+            193.44,
+            197.18,
+            "menghemat air, dan mematikan komputer sebelum pulang,"
+          ],
+          [
+            197.18,
+            199.23,
+            "adalah inti dari inisiatif ini."
+          ],
+          [
+            200.08,
+            202.71,
+            "Setiap langkah, sekecil apa pun,"
+          ],
+          [
+            202.74,
+            207.1,
+            "menunjukkan bahwa Anda bagian dari Green Customs."
+          ],
+          [
+            207.1,
+            211.08,
+            "Green Customs bukan lagi pilihan. Ini keharusan."
+          ],
+          [
+            211.08,
+            213.59,
+            "Ini identitas baru kita."
+          ],
+          [
+            213.76,
+            217.39,
+            "Bea dan Cukai menjaga negeri sekaligus menjaga Bumi."
+          ],
+          [
+            217.54,
+            219.95,
+            "Selamat belajar."
+          ]
+        ],
+        "doing": [
+          [
+            0.1,
+            4.5,
+            "Barang yang diberitahukan hanyalah sebagian dari isi sebenarnya,"
+          ],
+          [
+            4.7,
+            7.6,
+            "yaitu refrigeran R-22."
+          ],
+          [
+            8.5,
+            16.0,
+            "[Judul: Menguak Jejak Dingin di Dalam Kontainer]"
+          ],
+          [
+            17.0,
+            21.76,
+            "Setiap pergerakan kontainer adalah janji perdagangan internasional."
+          ],
+          [
+            21.84,
+            24.92,
+            "Namun tidak semuanya membawa kebenaran."
+          ],
+          [
+            24.95,
+            28.9,
+            "Di balik baja yang dingin, mengintai ancaman:"
+          ],
+          [
+            29.48,
+            34.4,
+            "bukan hanya pelanggaran hukum, tetapi juga kerusakan lingkungan."
+          ],
+          [
+            38.92,
+            42.7,
+            "Pada 24 Agustus 2022,"
+          ],
+          [
+            42.9,
+            47.2,
+            "sebuah kontainer dari Tiongkok tiba di Pelabuhan Tanjung Perak."
+          ],
+          [
+            47.6,
+            51.1,
+            "Di atas kertas, isinya hanya suku cadang kendaraan bermotor."
+          ],
+          [
+            51.14,
+            56.4,
+            "Sistem manajemen risiko kepabeanan menetapkannya masuk jalur merah."
+          ],
+          [
+            56.9,
+            63.7,
+            "Analisis intelijen juga merekomendasikan perhatian khusus:"
+          ],
+          [
+            63.88,
+            68.0,
+            "pemeriksaan fisik barang secara mendalam."
+          ],
+          [
+            69.34,
+            72.45,
+            "Para pemeriksa fisik mulai bekerja,"
+          ],
+          [
+            72.54,
+            76.45,
+            "mencocokkan nomor kontainer dan nomor segel kontainer,"
+          ],
+          [
+            76.48,
+            81.6,
+            "serta mencocokkan isinya dengan dokumen pelengkap pabean."
+          ],
+          [
+            81.9,
+            83.9,
+            "Hasilnya mengejutkan."
+          ],
+          [
+            84.22,
+            88.5,
+            "Barang yang diberitahukan hanyalah sebagian dari isi sebenarnya."
+          ],
+          [
+            89.44,
+            91.0,
+            "Tersembunyi di antara karton,"
+          ],
+          [
+            91.05,
+            95.7,
+            "ada 500 tabung logam hijau yang menarik perhatian kami:"
+          ],
+          [
+            96.4,
+            98.8,
+            "refrigeran R-22."
+          ],
+          [
+            102.18,
+            105.0,
+            "Satu hal yang menarik perhatian saya"
+          ],
+          [
+            105.05,
+            109.65,
+            "adalah ratusan kotak berbungkus plastik hijau,"
+          ],
+          [
+            109.7,
+            114.1,
+            "tersusun sangat rapi dan ukurannya seragam."
+          ],
+          [
+            114.36,
+            118.2,
+            "Itu kemasan yang sangat tidak lazim untuk suku cadang kendaraan."
+          ],
+          [
+            118.6,
+            124.15,
+            "Dari pengalaman saya di lapangan, pola seperti itu bukan kebetulan."
+          ],
+          [
+            124.24,
+            131.35,
+            "Itu menandakan upaya menyamarkan barang ilegal agar tidak mencolok."
+          ],
+          [
+            131.4,
+            135.7,
+            "Benar saja, ketika saya membuka salah satu kotak,"
+          ],
+          [
+            135.8,
+            140.2,
+            "saya menemukan tabung hijau yang ternyata berisi refrigeran R-22."
+          ],
+          [
+            140.5,
+            146.9,
+            "R-22 atau klorodifluorometana, lebih dikenal sebagai HCFC-22,"
+          ],
+          [
+            147.0,
+            149.0,
+            "adalah bahan perusak ozon"
+          ],
+          [
+            149.05,
+            156.35,
+            "yang, begitu berada di atmosfer, merusak perisai Bumi dari radiasi ultraviolet."
+          ],
+          [
+            156.42,
+            163.6,
+            "Berdasarkan kebijakan dan ketentuan impor, impor HCFC-22 dibatasi di Indonesia."
+          ],
+          [
+            165.0,
+            170.7,
+            "Sebagai pemeriksa dokumen, kami menerbitkan SPBL, surat pemberitahuan barang larangan atau pembatasan,"
+          ],
+          [
+            170.76,
+            176.0,
+            "dan kami juga mengirim nota dinas kepada unit penindakan"
+          ],
+          [
+            176.05,
+            182.2,
+            "untuk menyegel barang tersebut di tempat penimbunan sementara."
+          ],
+          [
+            183.32,
+            187.6,
+            "Setahun kemudian, alarm jalur merah kembali berbunyi."
+          ],
+          [
+            188.02,
+            192.4,
+            "Kali ini, ancaman ozon datang dalam wujud mesin."
+          ],
+          [
+            198.34,
+            203.9,
+            "Pada 8 Agustus 2023, upaya penyelundupan dari Tiongkok kembali terjadi."
+          ],
+          [
+            204.94,
+            210.9,
+            "Dengan modus yang sama, sebuah kontainer yang diberitahukan berisi kotak penyimpanan makanan plastik"
+          ],
+          [
+            210.98,
+            215.5,
+            "ternyata menyembunyikan mesin-mesin yang berbahaya bagi lingkungan."
+          ],
+          [
+            217.16,
+            222.3,
+            "Pemberitahuan impor ini masuk jalur merah dan mendapat nota intelijen."
+          ],
+          [
+            222.44,
+            230.9,
+            "Karena peringatan khusus itu, pemeriksa barang harus melakukan pemeriksaan 100%."
+          ],
+          [
+            231.38,
+            237.0,
+            "Pemberitahuan impor hanya mencantumkan satu jenis barang: kotak penyimpanan makanan."
+          ],
+          [
+            237.06,
+            242.1,
+            "Namun karena ada peringatan, pemeriksa memeriksa seluruhnya."
+          ],
+          [
+            242.78,
+            247.75,
+            "Pemeriksaan tidak menemukan satu pun kotak penyimpanan makanan."
+          ],
+          [
+            247.92,
+            250.4,
+            "Barang yang diberitahukan sama sekali tidak ada."
+          ],
+          [
+            250.84,
+            256.3,
+            "Sebaliknya, ada 15 jenis barang lain yang tidak diberitahukan,"
+          ],
+          [
+            257.2,
+            262.1,
+            "termasuk 12 karton mesin pembuat es batu dan 5 karton mesin es krim."
+          ],
+          [
+            262.36,
+            265.85,
+            "Tampaknya tidak berbahaya, tetapi membawa bahaya yang sama."
+          ],
+          [
+            265.9,
+            273.4,
+            "Kedua mesin itu menggunakan sistem pendingin dengan R-22,"
+          ],
+          [
+            273.66,
+            278.2,
+            "dan impornya dilarang di Indonesia."
+          ],
+          [
+            285.02,
+            292.0,
+            "Tabung gas pada 2022, mesin pendingin pada 2023."
+          ],
+          [
+            292.05,
+            298.6,
+            "Wujudnya berubah, tetapi pelanggarannya sama: penyelundupan BPO."
+          ],
+          [
+            300.0,
+            304.5,
+            "Setiap barang yang tidak diberitahukan, terlebih yang mengandung zat berbahaya,"
+          ],
+          [
+            304.86,
+            308.0,
+            "akan ditindak tegas sesuai hukum."
+          ],
+          [
+            308.68,
+            315.9,
+            "Kedua kasus menunjukkan pelanggaran yang sama: barang tidak diberitahukan yang melanggar ketentuan impor."
+          ],
+          [
+            317.42,
+            320.0,
+            "Menyusul tindakan unit penindakan,"
+          ],
+          [
+            320.02,
+            324.7,
+            "dan berdasarkan Pasal 53 ayat 4 Undang-Undang Kepabeanan,"
+          ],
+          [
+            324.76,
+            328.8,
+            "barang-barang tersebut dinyatakan sebagai barang yang dikuasai negara."
+          ],
+          [
+            330.68,
+            336.1,
+            "Melalui manajemen risiko, deteksi dokumen, dan pemeriksaan fisik di lapangan,"
+          ],
+          [
+            336.6,
+            340.9,
+            "setiap upaya penyelundupan bahan berbahaya ditindak tegas."
+          ],
+          [
+            341.98,
+            344.3,
+            "Kita tidak punya Bumi cadangan."
+          ],
+          [
+            344.48,
+            348.15,
+            "Setiap BPO yang lolos mengancam generasi mendatang."
+          ],
+          [
+            348.2,
+            354.4,
+            "Bea Cukai tidak hanya menjaga negara, tetapi juga menjaga langit tetap biru."
+          ],
+          [
+            355.84,
+            361.0,
+            "Mari bersama mencegah penipisan ozon, melindungi udara, dan menjaga Bumi."
+          ]
+        ]
+      }
+    }
+  },
+  "ods": {
+    "meta": {
+      "content": "Panduan peserta untuk course e-learning Pengantar Bahan Perusak Ozon.",
+      "title": "Pengantar Bahan Perusak Ozon"
+    },
+    "top": {
+      "tagpill": "E-Learning · Pengenalan Bahan Perusak Ozon",
+      "h1": "Pengantar Bahan Perusak Ozon (BPO)",
+      "cb_sub": "Lindungi perisai yang melindungi kita.",
+      "cb_lead": "Pahami lapisan ozon, zat-zat yang mengancamnya, dan pilihan praktis yang melindungi atmosfer sekaligus iklim kita.",
+      "btn": "Mulai Belajar",
+      "btn2": "Coba interaksinya",
+      "span": "Belajar mandiri, sesuai waktu Anda",
+      "span2": "Video + aktivitas",
+      "span3": "Asesmen akhir"
+    },
+    "course": {
+      "h2": "Memahami ancaman yang tak terlihat.",
+      "lede": "Ozon tidak terlihat, tetapi perlindungannya menjadi tanggung jawab bersama. Pembelajaran ini menjelaskan sains dan kebijakan seputar ozon secara runtut, bagi siapa saja yang membeli, menggunakan, merawat, atau mengawasi peralatan pendingin.",
+      "h3": "Sebelum mulai",
+      "p": "Sediakan waktu khusus untuk belajar, kerjakan setiap aktivitas interaktif, dan kaitkan materinya dengan produk serta peralatan yang Anda temui sehari-hari.",
+      "pill": "Tanpa prasyarat",
+      "pill2": "Bahasa Indonesia dan Inggris",
+      "pill3": "Latihan interaktif",
+      "span": "halaman pembelajaran terpandu",
+      "span2": "bagian pembelajaran inti",
+      "span3": "soal asesmen akhir",
+      "span4": "tindakan: kenali, pilih, kelola"
+    },
+    "features": {
+      "h2": "Fitur yang memudahkan Anda belajar.",
+      "h3": "Dwibahasa",
+      "p": "Materi pembelajaran dalam Bahasa Indonesia dan Inggris.",
+      "h32": "Pembelajaran multimedia",
+      "p2": "Materi audio-visual dan media interaktif: tonton, jelajahi, dan coba langsung.",
+      "h33": "Bisa diakses dari ponsel",
+      "p3": "Ikuti pembelajaran lewat ponsel, tablet, atau laptop.",
+      "h34": "Pelacakan aktivitas dengan xAPI",
+      "p4": "Aktivitas belajar dicatat melalui xAPI (Experience API)."
+    },
+    "modules": {
+      "h2": "Dari ilmu tentang ozon hingga tindakan nyata.",
+      "lede": "Materi dimulai dari siklus ozon alami, lalu perjanjian internasional, hingga pilihan sehari-hari yang ikut menentukan kondisi lapisan ozon."
+    },
+    "journey": {
+      "module_no": "01 · LAPISAN OZON",
+      "h3": "Memahami lapisan ozon",
+      "p": "Jelajahi siklus pembentukan ozon, posisinya di stratosfer, dan bagaimana ozon menyerap radiasi UV yang berbahaya.",
+      "module_no2": "02 · ANCAMAN",
+      "h32": "Penipisan lapisan ozon",
+      "p2": "Pelajari bagaimana BPO mencapai stratosfer, melepaskan klorin, dan merusak lapisan yang melindungi kehidupan di Bumi.",
+      "module_no3": "03 · JENIS ZAT",
+      "h33": "BPO, HFC, ODP &amp; GWP",
+      "p3": "Kenali CFC, HCFC, halon, dan zat lainnya, serta bedakan dampak terhadap ozon dari dampak pemanasan global.",
+      "module_no4": "04 · KEBIJAKAN",
+      "h34": "Dari Montreal ke Kigali",
+      "p4": "Telusuri kerja sama internasional, Protokol Montreal, Amandemen Kigali, dan perjalanan HPMP Indonesia.",
+      "module_no5": "05 · TINDAKAN",
+      "h35": "Apa yang bisa kita lakukan?",
+      "p5": "Terapkan pendekatan Kenali → Pilih → Kelola pada peralatan, refrigeran, perawatan, dan pembuangan yang bertanggung jawab.",
+      "module_no6": "ASESMEN",
+      "h36": "Uji pemahaman Anda",
+      "p6": "Akhiri dengan asesmen 10 soal yang mencakup sains, jenis zat, kebijakan, dan pengambilan keputusan praktis."
+    },
+    "outcomes": {
+      "h2": "Kenali dampak lingkungan di balik label produk.",
+      "lede": "Di akhir pembelajaran, Anda diharapkan mampu membaca informasi pada label produk dan memahami dampaknya bagi lingkungan.",
+      "otext": "<strong>Menjelaskan</strong> apa itu lapisan ozon dan mengapa penting bagi kesehatan manusia dan ekosistem.",
+      "otext2": "<strong>Menguraikan</strong> bagaimana penipisan ozon terjadi dan mengapa klorin dapat memicu reaksi berulang.",
+      "otext3": "<strong>Membandingkan</strong> ODP dan GWP saat menimbang refrigeran dan alternatifnya.",
+      "otext4": "<strong>Mengenali</strong> peran Protokol Montreal, Amandemen Kigali, dan HPMP.",
+      "otext5": "<strong>Memilih dan mengelola</strong> peralatan secara lebih bertanggung jawab, dengan dukungan teknisi yang kompeten."
+    },
+    "try": {
+      "h2": "Coba dulu di sini,<br/>lalu ikuti pembelajarannya.",
+      "lede": "Berikut contoh aktivitas interaktif dalam pembelajaran. Setiap aktivitas terbuka di jendela pop-up dan bisa langsung Anda coba.",
+      "aria_label": "Tonton video pembelajaran, 53 detik",
+      "title": "Video Pembelajaran: Perisai tak kasatmata",
+      "alt": "Cuplikan video pembelajaran",
+      "h3": "Pernahkah Anda membayangkan ada perisai tak kasatmata yang melindungi kita setiap hari?",
+      "p": "Pembelajaran dibuka dengan animasi singkat tentang lapisan ozon: di mana letaknya, apa yang disaringnya, dan mengapa penting bagi kehidupan di Bumi. Video terbuka di jendela pop-up dengan subtitel yang bisa dinyalakan atau dimatikan.",
+      "btn": "Tonton",
+      "aria_label2": "Coba: Penipisan ozon dalam lima tahap",
+      "title2": "Penipisan ozon dalam lima tahap",
+      "alt2": "Pratinjau Penipisan ozon dalam lima tahap",
+      "fno": "01 · Kartu bolak-balik",
+      "p2": "Balik lima kartu bergambar, dari lepasnya BPO hingga sinar UV yang mencapai permukaan Bumi.",
+      "btn2": "COBA",
+      "aria_label3": "Coba: Tempat BPO bersembunyi di rumah",
+      "title3": "Tempat BPO bersembunyi di rumah",
+      "alt3": "Pratinjau Tempat BPO bersembunyi di rumah",
+      "fno2": "02 · Eksplorasi hotspot",
+      "p3": "Ketuk titik-titik hotspot pada gambar potongan rumah: AC, kulkas, aerosol, busa insulasi, dan pemadam kebakaran.",
+      "aria_label4": "Coba: BPO Explorer",
+      "title4": "BPO Explorer",
+      "alt4": "Pratinjau BPO Explorer",
+      "fno3": "03 · Eksplorasi zat",
+      "p4": "Telusuri tujuh golongan zat, dari CFC hingga HFC, dan jelajahi minimal delapan zat untuk membuka tahap berikutnya.",
+      "aria_label5": "Coba: Matriks ODP vs GWP",
+      "title5": "Matriks ODP vs GWP",
+      "alt5": "Pratinjau Matriks ODP vs GWP",
+      "fno4": "04 · Matriks risiko",
+      "p5": "Kelompokkan refrigeran ke empat kuadran risiko berdasarkan potensi perusakan ozon dan potensi pemanasan global.",
+      "aria_label6": "Coba: Perjalanan HPMP Indonesia",
+      "title6": "Perjalanan HPMP Indonesia",
+      "alt6": "Pratinjau Perjalanan HPMP Indonesia",
+      "fno5": "05 · Lini masa interaktif",
+      "p6": "Telusuri tonggak-tonggak rencana Indonesia untuk menghapus HCFC secara bertahap."
+    },
+    "words": {
+      "h2": "Istilah yang perlu diingat.",
+      "lede": "Istilah-istilah ini akan sering muncul di sepanjang pembelajaran.",
+      "summary": "BPO · Bahan Perusak Ozon",
+      "p": "Bahan kimia yang dapat mencapai stratosfer dan memicu reaksi yang menguraikan ozon. Contoh di pembelajaran antara lain CFC, HCFC, halon, metil bromida, karbon tetraklorida, dan metil kloroform.",
+      "summary2": "ODP · Ozone-Depletion Potential",
+      "p2": "Ukuran potensi suatu zat dalam menipiskan lapisan ozon.",
+      "summary3": "GWP · Global-Warming Potential",
+      "p3": "Ukuran seberapa besar suatu zat berkontribusi pada pemanasan global. HFC memiliki ODP nol, tetapi banyak di antaranya ber-GWP tinggi.",
+      "summary4": "HPMP · HCFC Phase-out Management Plan",
+      "p4": "Pendekatan terencana yang memadukan teknologi, perizinan, kuota, pelatihan, pemantauan, dan bantuan teknis untuk mengurangi penggunaan HCFC."
+    },
+    "actions": {
+      "h2": "Kenali. Pilih. Kelola.",
+      "lede": "Tiga langkah sederhana untuk mengubah kesadaran menjadi tindakan.",
+      "em": "01 · Kenali",
+      "h3": "Identifikasi",
+      "p": "Periksa label, spesifikasi produk, atau informasi pabrikan untuk memahami peralatan dan refrigeran yang digunakan.",
+      "em2": "02 · Pilih",
+      "h32": "Bandingkan",
+      "p2": "Pilih alternatif yang dampaknya lebih rendah dengan tetap mempertimbangkan efisiensi energi, keselamatan, kinerja, kesesuaian, dan regulasi yang berlaku.",
+      "em3": "03 · Kelola",
+      "h33": "Rawat",
+      "p3": "Ikuti petunjuk pemakaian, gunakan jasa teknisi yang kompeten, dan pastikan refrigeran ditampung kembali (recovery) serta ditangani dengan benar.",
+      "aria_label": "Perbesar infografik Kenali, Pilih, Kelola",
+      "title": "Apa yang bisa kita lakukan?",
+      "alt": "Infografik: Kenali, Pilih, Kelola. Identifikasi refrigeran pada label, bandingkan pilihan berdasarkan ODP, GWP, dan efisiensi, serta serahkan perawatan peralatan kepada teknisi yang kompeten.",
+      "span": "Klik untuk memperbesar",
+      "h22": "Siap memulai?",
+      "p4": "Mulai pembelajaran interaktif dan pelajari bagaimana perlindungan ozon berkaitan dengan keputusan sehari-hari di rumah, tempat kerja, dan industri.",
+      "btn": "Mulai Belajar"
+    },
+    "popNew": {
+      "a": "Buka di tab baru"
+    },
+    "popClose": {
+      "aria_label": "Tutup"
+    },
+    "js": {
+      "loading": "Memuat interaksi…",
+      "captions": [
+        [
+          3.5,
+          11.9,
+          "Pernahkah Anda membayangkan ada perisai tak kasatmata yang melindungi kita dari matahari setiap hari?"
+        ],
+        [
+          13.7,
+          20.18,
+          "Kita membutuhkan sinar matahari untuk menopang kehidupan, tetapi sebagian radiasi ultraviolet atau UV yang dipancarkannya"
+        ],
+        [
+          20.18,
+          25.98,
+          "dapat membahayakan manusia dan lingkungan bila terlalu banyak yang mencapai permukaan Bumi."
+        ],
+        [
+          26.0,
+          31.2,
+          "Di sinilah lapisan ozon memegang peran penting."
+        ],
+        [
+          32.65,
+          36.6,
+          "Di bagian ini, Anda akan mengetahui apa itu lapisan ozon,"
+        ],
+        [
+          36.75,
+          42.2,
+          "di mana letaknya, dan mengapa ia sangat penting bagi kehidupan di Bumi."
+        ]
+      ]
+    }
+  },
+  "bk": {
+    "meta": {
+      "content": "Unduh buku panduan pengawasan BPO dan HFC, panduan lapangan bagi pegawai Bea dan Cukai.",
+      "title": "Buku Panduan Pengawasan Bahan Perusak Ozon & HFC"
+    },
+    "top": {
+      "tagpill": "Buku Panduan · Panduan lapangan",
+      "h1": "Pengawasan Bahan Perusak Ozon &amp; HFC",
+      "cb_sub": "Panduan lapangan bagi petugas di perbatasan.",
+      "cb_lead": "Dari sains di balik lubang ozon hingga label tabung, pengawasan impor, dan studi kasus nyata: satu buku praktis bagi pegawai Bea dan Cukai, pelaku industri, dan semua pihak yang ikut melindungi lapisan ozon.",
+      "btn": "Unduh buku panduan",
+      "btn2": "Baca flipbook",
+      "span": "3 bagian",
+      "span2": "77 halaman",
+      "span3": "Flipbook daring gratis"
+    },
+    "bookwrap": {
+      "aria_label": "Sampul buku panduan. Arahkan penunjuk ke atasnya untuk memutar buku; pilih untuk membuka flipbook di jendela pop-up.",
+      "book_tag": "Bahasa Indonesia",
+      "book_hint": "Seret atau arahkan untuk memutar · ketuk untuk pratinjau"
+    },
+    "book": {
+      "b": "Pengawasan BPO &amp; HFC",
+      "alt": "Sampul buku panduan: Pengawasan Bahan Perusak Ozon dan Hidrofluorokarbon, dengan Bumi dilihat dari luar angkasa"
+    },
+    "why": {
+      "h2": "Dari lubang ozon hingga tugas di perbatasan.",
+      "lede": "Pada 1985, ekspedisi Inggris yang dipimpin Joe Farman menemukan lubang pada lapisan ozon di atas Antarktika. Data mereka membuktikan dampak CFC dan mendorong lahirnya Protokol Montreal. Indonesia terikat pada protokol itu, dan pegawai Bea dan Cukai berperan menegakkannya di pintu masuk barang.",
+      "h3": "Dari Kata Pengantar",
+      "p": "“Buku ini dirancang sebagai panduan komprehensif bagi petugas Bea dan Cukai di garda terdepan, pelaku industri, serta seluruh pemangku kepentingan dalam memahami urgensi perlindungan atmosfer Bumi.”",
+      "cite": "Hanik Rustiningsih · Koordinator Tim Penulis",
+      "span": "Tim Farman melaporkan lubang ozon Antarktika di jurnal <i>Nature</i>",
+      "span2": "penurunan konsentrasi ozon di atas Halley Bay pada musim semi kutub",
+      "strong": "±27 juta km²",
+      "span3": "luas lubang ozon yang dilaporkan tim",
+      "span4": "Protokol Montreal ditandatangani pada 16 September"
+    },
+    "inside": {
+      "h2": "Tiga bagian, dari<br/>atmosfer hingga pemeriksaan.",
+      "lede": "Pilih satu bagian untuk melihat bab di dalamnya dan halaman awal tiap bab.",
+      "aria_label": "Bagian buku"
+    },
+    "t1": {
+      "tab": "Bagian I"
+    },
+    "t2": {
+      "tab": "Bagian II"
+    },
+    "t3": {
+      "tab": "Bagian III"
+    },
+    "p1": {
+      "part_no": "BAGIAN I · HALAMAN 03",
+      "h3": "Lapisan Ozon &amp; Bahan Perusak Ozon",
+      "p": "Kisah penemuan lubang ozon, alasan atmosfer perlu dilindungi, serta zat-zat penyebab kerusakannya.",
+      "li": "Latar belakang<b>04</b>",
+      "li2": "Mengapa kita harus melindungi atmosfer?<b>11</b>",
+      "li3": "Bahan perusak ozon<b>20</b>"
+    },
+    "p2": {
+      "part_no": "BAGIAN II · HALAMAN 31",
+      "h3": "Mengenal &amp; Mengidentifikasi BPO dan HFC",
+      "p": "Lembar identifikasi bergambar untuk setiap zat, ditambah aturan keselamatan dalam menangani tabung dan bahan kimia.",
+      "li": "Mengenal jenis-jenis BPO<b>32</b>",
+      "li2": "Mengidentifikasi BPO dan HFC<b>55</b>",
+      "li3": "Keselamatan dalam menangani BPO<b>61</b>"
+    },
+    "p3": {
+      "part_no": "BAGIAN III · HALAMAN 64",
+      "h3": "Pengawasan &amp; Modus Pelanggaran",
+      "p": "Bagaimana impor BPO, HFC, dan barang yang mengandung BPO diawasi, bagaimana pelanggaran disamarkan, dan pelajaran dari dua kasus nyata.",
+      "li": "Pengawasan BPO<b>65</b>",
+      "li2": "Modus pelanggaran<b>73</b>",
+      "li3": "Studi kasus<b>76</b>"
+    },
+    "pages": {
+      "h2": "Intip isi bukunya.",
+      "lede": "Tujuh halaman ganda langsung dari buku. Pilih salah satu, lalu klik halamannya untuk membukanya dalam ukuran penuh.",
+      "stage_hint": "Klik untuk memperbesar"
+    },
+    "thumbs": {
+      "aria_label": "Halaman ganda buku"
+    },
+    "stageBtn": {
+      "aria_label": "Buka halaman ganda ini dalam ukuran penuh"
+    },
+    "substances": {
+      "h2": "Tidak semua refrigeran merusak ozon.<br/>Petugas tetap perlu membedakannya.",
+      "lede": "Buku ini mengelompokkan zat yang diawasi ke dalam golongan. Pilih salah satu untuk melihat penjelasan buku tentangnya."
+    },
+    "chips": {
+      "aria_label": "Zat"
+    },
+    "page": {
+      "h2": "Dari Wina ke Kigali.",
+      "lede": "Buku ini mengaitkan setiap zat dengan perjanjian internasional yang mengaturnya.",
+      "strong": "Konvensi Wina",
+      "p": "Disahkan pada 22 Maret 1985 setelah lubang ozon terdokumentasi. Berlaku sejak 1987.",
+      "strong2": "Protokol Montreal",
+      "p2": "Ditandatangani 16 September 1987. Mengendalikan produksi dan konsumsi BPO.",
+      "strong3": "Amandemen Kigali",
+      "p3": "Memasukkan HFC ke dalam pengendalian karena potensi pemanasan globalnya yang sangat tinggi, bukan karena merusak ozon.",
+      "strong4": "Mulai berlaku",
+      "p4": "Amandemen Kigali berlaku sejak 1 Januari 2019.",
+      "h22": "Untuk siapa buku ini?",
+      "span": "Pegawai Bea dan Cukai yang memeriksa dokumen dan barang di perbatasan.",
+      "span2": "Pelaku industri yang mengimpor, menyimpan, atau menservis refrigeran dan peralatan pemadam kebakaran.",
+      "span3": "Pegawai bidang lingkungan dan regulasi yang menangani komitmen ozon dan iklim.",
+      "span4": "Pengajar dan peserta yang membutuhkan rujukan pendamping course e-learning.",
+      "faq_title": "Jawaban singkat",
+      "summary": "Buku ini berbahasa apa?",
+      "p5": "Buku panduan ini ditulis dalam Bahasa Indonesia. Halaman ini memperkenalkannya dalam Bahasa Indonesia dan Inggris.",
+      "summary2": "Apakah HFC merusak lapisan ozon?",
+      "p6": "Tidak. Menurut buku ini, HFC diatur melalui Amandemen Kigali (2016) karena potensi pemanasan globalnya yang sangat tinggi, bukan karena merusak ozon.",
+      "summary3": "Zat apa saja yang dibahas buku ini?",
+      "p7": "Halon, CFC, metil bromida, HCFC, dan HFC, yaitu golongan yang diatur Protokol Montreal dan Amandemen Kigali, lengkap dengan lembar identifikasi tiap zat.",
+      "summary4": "Apakah ada studi kasus?",
+      "p8": "Ada. Bagian III ditutup dengan dua kasus bergambar: barang yang diselipkan dalam sebuah kiriman, dan gas yang disembunyikan di balik muatan jas hujan."
+    },
+    "get": {
+      "h2": "Bawa panduan lapangan ini ke mana pun.",
+      "p": "Buka buku panduan lengkap di ponsel atau laptop, dan gunakan sebagai rujukan saat melakukan pemeriksaan.",
+      "small": "Flipbook daring · Bahasa Indonesia · Unduh PDF",
+      "btn": "Buka flipbook"
+    },
+    "lb": {
+      "aria_label": "Halaman ganda buku yang diperbesar"
+    },
+    "lbZoom": {
+      "aria_label": "Perbesar atau perkecil"
+    },
+    "lbClose": {
+      "aria_label": "Tutup"
+    },
+    "js": {
+      "spreads": [
+        {
+          "t": "Protokol Montreal & Kigali",
+          "p": "Halaman 06–07",
+          "d": "Ringkasan bergambar tentang zat yang dikendalikan setiap perjanjian, serta pembagian tanggung jawab setiap pihak."
+        },
+        {
+          "t": "HCFC-22 dan HCFC-123",
+          "p": "Halaman 36–37",
+          "d": "Lembar identifikasi: data utama, ciri fisik tabungnya, kegunaan zat, dan hal yang perlu diwaspadai."
+        },
+        {
+          "t": "HFC dan HFC-134a",
+          "p": "Halaman 40–41",
+          "d": "Uraian tentang HFC di samping lembar identifikasi HFC-134a, refrigeran yang umum dipakai."
+        },
+        {
+          "t": "Halon 1211 dan 1301",
+          "p": "Halaman 46–47",
+          "d": "Bahan pemadam api dengan potensi perusakan ozon sangat tinggi, ditampilkan bersama peralatannya dan dampak lingkungannya."
+        },
+        {
+          "t": "Modus pelanggaran",
+          "p": "Halaman 74–75",
+          "d": "Diagram cara impor BPO dan HFC diberitahukan secara tidak benar, lengkap dengan tanda-tanda yang perlu diwaspadai petugas."
+        },
+        {
+          "t": "Dua studi kasus",
+          "p": "Halaman 76–77",
+          "d": "Kasus bergambar: barang yang diselipkan ke dalam kiriman, dan ketidaksesuaian antara muatan yang diberitahukan dan yang sebenarnya."
+        },
+        {
+          "t": "Daftar isi & pembuka Bagian I",
+          "p": "Halaman 02–03",
+          "d": "Daftar isi dan tim penulis, berhadapan dengan halaman pembuka Bagian I."
+        }
+      ],
+      "spread_alt": "Halaman ganda buku, {p}: {t}",
+      "family_tag": "Golongan {name}",
+      "fams": {
+        "Halon": {
+          "h": "Bahan pemadam api",
+          "p": "Digunakan pada alat pemadam kebakaran. Buku ini memuat lembar identifikasi terpisah untuk Halon 1211, 1301, dan 2402.",
+          "z": [
+            "Dikendalikan Protokol Montreal",
+            "Merusak ozon"
+          ]
+        },
+        "CFC": {
+          "h": "Klorofluorokarbon",
+          "p": "Dahulu ada di hampir setiap AC, kulkas, dan kaleng aerosol. Kandungan klorin dalam CFC inilah yang merusak lapisan ozon.",
+          "z": [
+            "Dikendalikan Protokol Montreal",
+            "Merusak ozon"
+          ]
+        },
+        "Methyl bromide": {
+          "h": "Pestisida pertanian dan karantina",
+          "p": "Digunakan sebagai pestisida di pertanian dan perlakuan karantina, sehingga dapat ditemukan pada fumigasi tanaman dan kargo.",
+          "z": [
+            "Dikendalikan Protokol Montreal",
+            "Merusak ozon"
+          ]
+        },
+        "HCFC": {
+          "h": "Hidroklorofluorokarbon",
+          "p": "Pengganti sementara CFC. Daya rusaknya lebih rendah tetapi tetap berbahaya, sehingga kini juga dihapus secara bertahap.",
+          "z": [
+            "Dikendalikan Protokol Montreal",
+            "Merusak ozon, lebih rendah dari CFC"
+          ]
+        },
+        "HFC": {
+          "h": "Hidrofluorokarbon",
+          "p": "Diatur sejak Amandemen Kigali (2016), bukan karena merusak ozon, tetapi karena potensi pemanasan globalnya sangat tinggi.",
+          "z": [
+            "Dikendalikan Amandemen Kigali",
+            "Tidak merusak ozon"
+          ]
+        }
+      },
+      "chip_names": {
+        "Methyl bromide": "Metil bromida"
+      }
+    }
+  },
+  "timeline": {
+    "start": "Mulai menjelajah →",
+    "eyebrow": "Perlindungan lapisan ozon",
+    "title": "Perjalanan HPMP di Indonesia",
+    "subtitle": "Jelajahi tahapan upaya Indonesia untuk mengurangi dan menghentikan penggunaan HCFC secara bertahap, sekaligus mempersiapkan peralihan menuju teknologi yang lebih ramah lingkungan.",
+    "timelineHeading": "Jelajahi garis waktu",
+    "timelineSub": "Pilih tahun untuk melihat fokus dan dampak setiap tahap.",
+    "actionsHeading": "Apa yang dilakukan?",
+    "impactHeading": "Mengapa ini penting?",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "hint": "Tip: Anda juga dapat memilih tahun pada garis waktu.",
+    "takeawayTitle": "Pesan utama",
+    "takeawayText": "Pengurangan HCFC perlu dilakukan secara terencana. Pemerintah, industri, teknisi, dan masyarakat berperan dalam mendukung peralihan teknologi yang aman dan lebih ramah lingkungan.",
+    "milestone": "Tonggak {n} dari {total}",
+    "events": [
+      {
+        "year": "2012",
+        "label": "HPMP dimulai",
+        "phase": "Tahap I",
+        "title": "Memulai peralihan teknologi",
+        "description": "Indonesia mulai melaksanakan HPMP dengan dukungan pendanaan internasional. Tahap awal berfokus pada perubahan proses produksi agar penggunaan HCFC dapat dikurangi.",
+        "actions": [
+          "Mendorong konversi teknologi di sektor manufaktur",
+          "Memperkuat pengendalian penggunaan dan impor HCFC"
+        ],
+        "impact": "Menyiapkan industri untuk beralih dari bahan perusak ozon."
+      },
+      {
+        "year": "2013",
+        "label": "Pengendalian HCFC",
+        "phase": "Tonggak kebijakan",
+        "title": "Mengendalikan konsumsi HCFC",
+        "description": "Indonesia membekukan konsumsi HCFC mulai 1 Januari 2013 sesuai komitmen pengendalian dalam Protokol Montreal.",
+        "actions": [
+          "Memperkuat kerangka regulasi",
+          "Membatasi impor HCFC melalui ketentuan yang berlaku"
+        ],
+        "impact": "Membangun dasar pengendalian konsumsi HCFC secara bertahap."
+      },
+      {
+        "year": "2017",
+        "label": "Tahap II",
+        "phase": "Tahap II",
+        "title": "Memperluas peralihan ke sektor servis",
+        "description": "Tahap II memperluas upaya pengurangan HCFC, khususnya pada sektor servis refrigerasi dan tata udara, serta aplikasi pemadam kebakaran tertentu.",
+        "actions": [
+          "Memberikan bantuan teknis dan pelatihan",
+          "Memperkuat kompetensi teknisi dan penerapan regulasi"
+        ],
+        "impact": "Mendukung penanganan refrigeran yang lebih baik serta mengurangi ketergantungan pada HCFC."
+      },
+      {
+        "year": "2023",
+        "label": "Tahap III dimulai",
+        "phase": "Tahap III",
+        "title": "Mempercepat penghapusan HCFC",
+        "description": "Tahap III dirancang untuk periode 2023–2030. Fokusnya adalah memenuhi target pengendalian HCFC berikutnya dan menuju penghapusan konsumsi HCFC sesuai komitmen Indonesia.",
+        "actions": [
+          "Melanjutkan pengendalian konsumsi dan impor",
+          "Mendukung peralihan teknologi dan penguatan kapasitas sektor terkait"
+        ],
+        "impact": "Mengarahkan upaya nasional menuju penghentian penggunaan HCFC."
+      },
+      {
+        "year": "2025",
+        "label": "Target pengendalian",
+        "phase": "Tonggak Protokol Montreal",
+        "title": "Memenuhi target pengurangan berikutnya",
+        "description": "Tahun 2025 merupakan salah satu tonggak pengendalian HCFC dalam jadwal Protokol Montreal. Pelaksanaannya bergantung pada pengendalian konsumsi, kebijakan, dan kemajuan peralihan teknologi.",
+        "actions": [
+          "Memantau kepatuhan terhadap target",
+          "Melanjutkan penyesuaian teknologi dan praktik sektor terkait"
+        ],
+        "impact": "Menjaga kemajuan pengurangan HCFC menuju target 2030."
+      },
+      {
+        "year": "2030",
+        "label": "Target penghapusan",
+        "phase": "Target utama",
+        "title": "Menuju penghapusan HCFC",
+        "description": "Indonesia berkomitmen untuk menghentikan konsumsi HCFC dan melarang impornya mulai 1 Januari 2030, dengan pengecualian terbatas untuk kebutuhan servis yang diperbolehkan berdasarkan ketentuan Protokol Montreal.",
+        "actions": [
+          "Memastikan kepatuhan pada ketentuan nasional dan internasional",
+          "Mengelola kebutuhan servis yang masih diizinkan sesuai aturan"
+        ],
+        "impact": "Memperkuat perlindungan lapisan ozon melalui pengurangan HCFC secara menyeluruh sesuai komitmen."
+      }
+    ],
+    "page_title": "Lini Masa Interaktif HPMP | Kementerian Keuangan",
+    "lang_group": "Pilihan bahasa",
+    "close_intro": "Tutup pengantar",
+    "timeline_label": "Lini masa HPMP"
+  }
+}
